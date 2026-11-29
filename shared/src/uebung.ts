@@ -47,6 +47,18 @@ export function feldMitte(field: Field): Point {
   };
 }
 
+/** so nah sehen sich Jäger und Mister X (Straßenecken, Häuser dazwischen) */
+export const SICHT_M = 150;
+/** Mister X schaut sich um und merkt Jäger etwas früher */
+const MRX_SICHT_M = 250;
+/** wer jemanden sieht, rennt: Jäger etwas schneller als Mister X, sonst fängt nie jemand */
+const SPRINT_JAEGER = 1.4;
+const SPRINT_MRX = 1.2;
+/** unter diesem Abstand läuft ein Jäger direkt auf Mister X zu */
+const NAH_M = 60;
+/** so schnell kann Mister X seit der Meldung weg sein (m/s) – so weit wächst der Suchkreis */
+const SUCH_MS = 1.5;
+
 const RAND_M = 15;
 /** erst geradeaus, dann immer weiter abdrehen – so gleitet ein Team an der Grenze entlang statt hin und her */
 const DREH = [0, 30, -30, 60, -60, 90, -90, 120, -120, 150, -150, 180];
@@ -54,16 +66,28 @@ const norm = (g: number) => ((g % 360) + 360) % 360;
 
 export function botSchritt(l: BotLage): { p: Point; richtung: number } {
   let richtung = l.richtung + (l.zufall() - 0.5) * 60; // bummeln: leicht schwanken
-  if (!l.mrx && l.ziel && distanceM(l.p, l.ziel) > 30) richtung = bearingDeg(l.p, l.ziel) + (l.zufall() - 0.5) * 40;
+  let schritt = l.schritt;
+  // Mister X in Sicht: direkt hin und rennen – wie auf dem Straßennetz, sonst fängt ohne Netz nie jemand (E-85)
+  const sicht = !l.mrx && l.mrxJetzt && distanceM(l.p, l.mrxJetzt) < SICHT_M ? l.mrxJetzt : null;
+  if (sicht) {
+    richtung = bearingDeg(l.p, sicht);
+    schritt = Math.min(schritt * SPRINT_JAEGER, distanceM(l.p, sicht));
+  } else if (!l.mrx && l.ziel && distanceM(l.p, l.ziel) > 30) richtung = bearingDeg(l.p, l.ziel) + (l.zufall() - 0.5) * 40;
   if (l.mrx && l.jaeger?.length) {
     const naechster = l.jaeger.reduce((a, b) => (distanceM(l.p, a) <= distanceM(l.p, b) ? a : b));
-    if (distanceM(l.p, naechster) < 400) richtung = bearingDeg(naechster, l.p) + (l.zufall() - 0.5) * 50;
+    if (distanceM(l.p, naechster) < MRX_SICHT_M) {
+      richtung = bearingDeg(naechster, l.p) + (l.zufall() - 0.5) * 50;
+      schritt *= SPRINT_MRX;
+    }
   }
-  // streng: ohne die Toleranz jenseits der Linie, und Abstand zu Grenze und Sperrgebieten
+  // streng: ohne die Toleranz jenseits der Linie, und Abstand zu Grenze und Sperrgebieten – nur wer Mister X sieht,
+  // darf bis an die Linie (er steht vielleicht genau dort)
   const streng = { ...l.field, toleranceM: 0 };
+  const gut = (p: Point) =>
+    sicht ? zoneStatus(p, streng, l.locked, 0) !== "draussen" : zoneStatus(p, streng, l.locked, RAND_M) === "drinnen";
   for (const d of DREH) {
-    const p = versetzt(l.p, richtung + d, l.schritt);
-    if (zoneStatus(p, streng, l.locked, RAND_M) === "drinnen") return { p, richtung: norm(richtung + d) };
+    const p = versetzt(l.p, richtung + d, schritt);
+    if (gut(p)) return { p, richtung: norm(richtung + d) };
   }
   // eingeklemmt (etwa Start direkt am Rand): zur Mitte
   richtung = bearingDeg(l.p, feldMitte(l.field));
@@ -236,18 +260,6 @@ export interface NetzBot {
   /** Jäger: wo Mister X zuletzt gesehen wurde */
   gesehen?: (Point & { t: number }) | undefined;
 }
-
-/** so nah sehen sich Jäger und Mister X (Straßenecken, Häuser dazwischen) */
-export const SICHT_M = 150;
-/** Mister X schaut sich um und merkt Jäger etwas früher */
-const MRX_SICHT_M = 250;
-/** wer jemanden sieht, rennt: Jäger etwas schneller als Mister X, sonst fängt nie jemand */
-const SPRINT_JAEGER = 1.4;
-const SPRINT_MRX = 1.2;
-/** unter diesem Abstand läuft ein Jäger direkt auf Mister X zu */
-const NAH_M = 60;
-/** so schnell kann Mister X seit der Meldung weg sein (m/s) – so weit wächst der Suchkreis */
-const SUCH_MS = 1.5;
 
 const zweck0 = (z: string) => z.startsWith("jagd");
 

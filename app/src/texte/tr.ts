@@ -66,8 +66,6 @@ export default {
     zeigen: "Şifreyi göster",
     verbergen: "Şifreyi gizle",
     los: "Katıl",
-    fehlerPasswort: "Şifre yanlış. Lütfen oyun yönetimine sorun.",
-    fehlerZuOft: "Çok fazla deneme. Lütfen 10 dakika sonra tekrar deneyin.",
     zweitgeraet: (team: string) => `„${team}“ zaten katıldı. Bu telefon yedek cihaz olarak eklensin mi?`,
     ersatzTitel: "Bu takım zaten var",
     alsErsatz: "Yedek cihaz olarak katıl",
@@ -109,7 +107,6 @@ export default {
     ],
   },
   lobby: {
-    titel: "Bekleme odası",
     angemeldet: "Oyundasınız!",
     warten: "Başlangıç bekleniyor",
     startGeplant: (uhr: string) => `Başlangıç saati: ${uhr}`,
@@ -167,7 +164,6 @@ export default {
     frei: (bereich: string) => `${bereich} yeniden açık`,
     warnTitel: (bereich: string, min: number) => `${bereich} ${min} dk sonra kapanıyor!`,
     warnText: "Lütfen taralı alandan zamanında çıkın.",
-    abgesagt: (bereich: string) => `Tehlike geçti: ${bereich} kapatılmayacak`,
   },
   wartezeit: {
     titel: "Lütfen olduğunuz yerde durun",
@@ -228,7 +224,6 @@ export default {
     karten: "Google Haritalar'da aç",
     da: "Vardınız!",
     richtung: ["kuzey", "kuzeydoğu", "doğu", "güneydoğu", "güney", "güneybatı", "batı", "kuzeybatı"],
-    entfernung: "Mesafe",
   },
   gefangen: {
     knopf: "Yakalandık",
@@ -243,7 +238,6 @@ export default {
     draussen: "Oyun alanının dışındasınız! Lütfen hemen geri dönün.",
   },
   notfall: {
-    knopf: "Acil durum",
     titel: "Acil durum bildirilsin mi?",
     text: "Oyun yönetimi ve hakemler hemen uyarılır ve nerede olduğunuzu görür. Sadece gerçek bir acil durumda – sorular için lütfen sohbeti kullanın.",
     melden: "Acil durum bildir",
@@ -259,7 +253,6 @@ export default {
   },
   sammelruf: {
     titel: (ort: string) => `Toplanma çağrısı: herkes buluşma noktasına: ${ort}`,
-    text: "Lütfen şimdi doğrudan buluşma noktasına gelin.",
     kompass: "Yolu göster",
     daKnopf: "Geldik",
     angekommen: "Geldiniz – teşekkürler!",
@@ -343,8 +336,6 @@ export default {
     gesamtstrecke: "Tüm takımların toplam mesafesi",
     dauer: "Oyun süresi",
     zeitstrahl: "Kim ne zaman Mister X'ti?",
-    zurKarte: "Harita ve sohbet",
-    auswertung: "Sonuçlar",
   },
   archiv: {
     titel: "Arşiv",
@@ -360,7 +351,6 @@ export default {
     drucken: "Yazdır",
     notstopp: "acil durdurma ile bitti",
     chatGeloescht: "Sohbet yok (30 gün sonra otomatik silinir).",
-    nichtGefunden: "Bu tur arşivde yok (artık yok).",
     teams: (n: number) => `${n} takım`,
     waermekarte: "Isı haritası: takımların en çok yürüdüğü yerler",
     video: "Video",
@@ -609,7 +599,6 @@ export default {
     mrxImSperrgebiet: (bereich: string) => `Mister X kapalı alanda (${bereich})!`,
     uebergabePruefen: (alt: string, neu: string, distM?: number) =>
       `Devir teslimi kontrol et: ${alt} → ${neu} – ${distM === undefined ? "güncel konum yok" : `${distM} m uzakta`}`,
-    neueWarnung: "Yeni uyarı",
     vorlagenDurchsage: "Duyuru şablonları",
     personenGesamt: (n: number, teams: number) => `${teams} takımda ${n} kişi`,
     ohneAngabe: (n: number) => `${n} takım bilgisiz`,
@@ -749,7 +738,6 @@ export default {
     schiriCode: "Hakem kodu",
     adminPasswort: "Yönetim şifresi",
     passwortNeu: "Yeniden belirle",
-    drucken: "Yazdır",
     grossbildLink: "Büyük ekran bağlantısı",
     neueRunde: "Yeni turu hazırla",
     neueRundeText:
@@ -784,7 +772,6 @@ export default {
   zonen: {
     titel: "Oyun alanı düzenleyicisi",
     spielfeld: "Oyun alanı",
-    sperrbereiche: "Kapatılabilir alanlar",
     toleranz: "Sınır sokaklarında tolerans",
     treffpunkt: "Buluşma noktası",
     treffpunktName: "Buluşma noktası",
@@ -808,7 +795,6 @@ export default {
     umkreis: "Yarıçap",
     ortHinzu: "Haritanın ortasına yer",
     ortWeg: "Yeri sil",
-    punktHinzu: "Nokta ekle",
     punktWeg: "Noktayı sil",
     importieren: "GeoJSON içe aktar",
     exportieren: "GeoJSON dışa aktar",
@@ -840,7 +826,6 @@ export default {
   grossbild: {
     rangliste: "Sıralama",
     zeitAlsMrx: "Mister X olarak süre",
-    faenge: "Yakalamalar",
     ereignisse: "Olaylar",
     karte: "Büyük ekran oyun alanı",
     gleich: "Birazdan başlıyoruz!",
@@ -852,8 +837,6 @@ export default {
     evUebergabe: (neu: string, alt: string) => `${neu} takımı ${alt} takımını yakaladı`,
     evSperre: (bereich: string) => `Kapatıldı: ${bereich}`,
     evFrei: (bereich: string) => `Yeniden açık: ${bereich}`,
-    oeffnen: "Büyük ekranı aç",
-    hinweis: "Oyunu merkezdeki dizüstü veya projeksiyon için büyük gösterir – tüm konumlarla. Bu cihaz oyun yönetiminde kalır.",
     zurueck: "Oyun yönetimine dön",
     ausblenden: "Gizle",
     beamer: "Büyük ekranı projeksiyonda aç",
@@ -1106,9 +1089,7 @@ export default {
   warten: {
     rolle: { team: "Takım", schiri: "Hakem", admin: "Oyun yönetimi", screen: "Büyük ekran", viewer: "İzleyici" },
     angemeldetAls: (rolle: string, name: string) => `${rolle} olarak giriş yapıldı: ${name}`,
-    bald: "Oyun yakında başlıyor. Harita burada görünecek.",
     abmelden: "Çıkış yap",
-    zugaenge: "Bu oyun için erişimler",
   },
   datenschutz: {
     kurz: "Sadece oyunun ihtiyaç duyduğunu kaydediyoruz: takım adı, sohbet ve oyun sırasında konumunuz. Canlı konumları sadece oyun yönetimi görür; oyun bitince sadece tekrar için takımların yolları 30 gün saklanır. Takip yok, reklam yok.",

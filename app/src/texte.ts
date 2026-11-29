@@ -14,7 +14,6 @@ export const T = {
   },
 
   app: {
-    name: "Mister X",
     voll: "Mister X – das Live-Geländespiel",
   },
 
@@ -74,8 +73,6 @@ export const T = {
     zeigen: "Passwort anzeigen",
     verbergen: "Passwort verbergen",
     los: "Beitreten",
-    fehlerPasswort: "Das Passwort stimmt nicht. Fragt bei der Spielleitung nach.",
-    fehlerZuOft: "Zu viele Versuche. Bitte in 10 Minuten noch einmal.",
     zweitgeraet: (team: string) => `„${team}“ ist schon angemeldet. Dieses Handy als Ersatzgerät dazunehmen?`,
     ersatzTitel: "Team gibt es schon",
     alsErsatz: "Als Ersatzgerät beitreten",
@@ -131,7 +128,6 @@ export const T = {
   },
 
   lobby: {
-    titel: "Warteraum",
     angemeldet: "Ihr seid dabei!",
     warten: "Warten auf den Start",
     startGeplant: (uhr: string) => `Start geplant um ${uhr}`,
@@ -194,7 +190,6 @@ export const T = {
     frei: (bereich: string) => `${bereich} ist wieder frei`,
     warnTitel: (bereich: string, min: number) => `${bereich} wird in ${min} Min gesperrt!`,
     warnText: "Bitte rechtzeitig aus dem schraffierten Bereich gehen.",
-    abgesagt: (bereich: string) => `Entwarnung: ${bereich} wird doch nicht gesperrt`,
   },
 
   wartezeit: {
@@ -363,7 +358,6 @@ export const T = {
     karten: "In Google Maps öffnen",
     da: "Ihr seid da!",
     richtung: ["Norden", "Nordosten", "Osten", "Südosten", "Süden", "Südwesten", "Westen", "Nordwesten"],
-    entfernung: "Entfernung",
   },
 
   gefangen: {
@@ -381,7 +375,6 @@ export const T = {
   },
 
   notfall: {
-    knopf: "Notfall",
     titel: "Notfall melden?",
     text: "Spielleitung und Schiris werden sofort alarmiert und sehen, wo ihr seid. Nur im echten Notfall – bei Fragen bitte den Chat nutzen.",
     melden: "Notfall melden",
@@ -398,7 +391,6 @@ export const T = {
 
   sammelruf: {
     titel: (ort: string) => `Sammelruf: alle zum Treffpunkt ${ort}`,
-    text: "Bitte jetzt direkt zum Treffpunkt kommen.",
     kompass: "Weg zeigen",
     daKnopf: "Wir sind da",
     angekommen: "Angekommen – danke!",
@@ -604,7 +596,6 @@ export const T = {
     mrxImSperrgebiet: (bereich: string) => `Mister X steht im Sperrgebiet (${bereich})!`,
     uebergabePruefen: (alt: string, neu: string, distM?: number) =>
       `Übergabe prüfen: ${alt} → ${neu} – ${distM === undefined ? "ohne aktuelle Standorte" : `${distM} m auseinander`}`,
-    neueWarnung: "Neue Warnung",
     vorlagenDurchsage: "Durchsage-Vorlagen",
     personenGesamt: (n: number, teams: number) => `${n} Personen in ${teams} Teams`,
     ohneAngabe: (n: number) => `${n} ${n === 1 ? "Team" : "Teams"} ohne Angabe`,
@@ -743,7 +734,6 @@ export const T = {
     schiriCode: "Schiri-Code",
     adminPasswort: "Admin-Passwort",
     passwortNeu: "Neu festlegen",
-    drucken: "Drucken",
     grossbildLink: "Großbild-Link",
     neueRunde: "Neue Runde vorbereiten",
     neueRundeText:
@@ -779,7 +769,6 @@ export const T = {
   zonen: {
     titel: "Spielfeld-Editor",
     spielfeld: "Spielfeld",
-    sperrbereiche: "Sperrbereiche",
     toleranz: "Toleranz an Grenzstraßen",
     treffpunkt: "Treffpunkt",
     treffpunktName: "Treffpunkt",
@@ -803,7 +792,6 @@ export const T = {
     umkreis: "Umkreis",
     ortHinzu: "Ort in Kartenmitte",
     ortWeg: "Ort löschen",
-    punktHinzu: "Punkt einfügen",
     punktWeg: "Punkt löschen",
     importieren: "GeoJSON importieren",
     exportieren: "GeoJSON exportieren",
@@ -836,7 +824,6 @@ export const T = {
   grossbild: {
     rangliste: "Rangliste",
     zeitAlsMrx: "Zeit als Mister X",
-    faenge: "Fänge",
     ereignisse: "Ereignisse",
     karte: "Spielfeld Großbild",
     gleich: "Gleich geht's los!",
@@ -848,8 +835,6 @@ export const T = {
     evUebergabe: (neu: string, alt: string) => `${neu} hat ${alt} gefangen`,
     evSperre: (bereich: string) => `Gesperrt: ${bereich}`,
     evFrei: (bereich: string) => `Wieder frei: ${bereich}`,
-    oeffnen: "Großbild öffnen",
-    hinweis: "Zeigt das Spiel groß für Laptop oder Beamer in der Zentrale – mit allen Positionen. Dieses Gerät bleibt dabei Spielleitung.",
     zurueck: "Zurück zur Spielleitung",
     ausblenden: "Ausblenden",
     /** nur in der Desktop-App: eigenes Vollbild-Fenster auf dem Beamer */
@@ -883,8 +868,6 @@ export const T = {
     dauer: "Spieldauer",
     zeitstrahl: "Wer war wann Mister X?",
     archiv: "Zum Archiv",
-    zurKarte: "Karte & Chat",
-    auswertung: "Auswertung",
   },
 
   urkunde: {
@@ -917,7 +900,6 @@ export const T = {
     drucken: "Drucken",
     notstopp: "durch Notstopp beendet",
     chatGeloescht: "Kein Chat (nach 30 Tagen automatisch gelöscht).",
-    nichtGefunden: "Dieser Lauf ist nicht (mehr) im Archiv.",
     teams: (n: number) => `${n} Teams`,
     waermekarte: "Wärmekarte: wo am meisten gelaufen wurde",
     video: "Video",
@@ -1092,8 +1074,6 @@ export const T = {
   warten: {
     rolle: { team: "Team", schiri: "Schiri", admin: "Spielleitung", screen: "Großbild", viewer: "Zuschauer" },
     angemeldetAls: (rolle: string, name: string) => `Angemeldet als ${rolle}: ${name}`,
-    bald: "Das Spiel startet bald. Hier erscheint dann die Karte.",
-    zugaenge: "Zugänge für dieses Spiel",
     abmelden: "Abmelden",
   },
 
@@ -1176,7 +1156,6 @@ export const T = {
   datenschutz: {
     kurz: "Wir speichern nur, was das Spiel braucht: Teamname, Chat und euren Standort während des Spiels. Live-Standorte sieht nur die Spielleitung; nach Spielende bleiben nur die Wege der Teams für die Wiederholung, 30 Tage lang. Kein Tracking, keine Werbung.",
     voll: "Vollständiger Datenschutzhinweis",
-    kontakt: "petermayrhofer08@gmail.com",
     /** DSGVO Art. 13 – kurz und verständlich; Fristen wie im Server umgesetzt (docs/KONZEPT.md, Löschfristen) */
     abschnitte: [
       {

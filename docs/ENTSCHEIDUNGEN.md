@@ -943,3 +943,41 @@ Die E-Mail ist nur der Anmeldename und später für das Abo (Rechnung) nötig. D
 vergessen), Grenzen pro Konto, mehrere Organisatoren pro Spiel.
 **Getestet:** `tests/konten.test.ts` (Codes, Anmeldung, eigene Spiele und Vorlagen, Ablauf und Verlängern, Verwaltung
 durch den Eigentümer), `tests/e2e-konto.test.ts` (ganzer Ablauf in der App).
+
+### E-85 Dritte Fehlersuche (nach E-81 bis E-84)
+**Entscheidung:** Alles seit E-80 gezielt durchgesehen (dazu ein unabhängiger Prüf-Helfer für die Konten) und die App
+am Handy systematisch geprüft. Behoben, jeweils mit Test, der ohne die Korrektur fehlschlägt:
+- **Fehlversuch-Sperre ließ sich leeren:** Alle Anmeldungen teilten sich einen Zähler je IP, und jeder Erfolg löschte
+  ihn. Wer ein eigenes Konto hat, hätte das Organisator-Passwort so unbegrenzt raten können (4 Versuche, eigene
+  Anmeldung, wieder 4 …). Jetzt zählt jedes Ziel für sich (Organisator-Passwort, je E-Mail, Gratis-Codes). Abgelaufene
+  Zähler räumt ein Alarm der Zentrale weg, statt dass jede Anmeldung alle durchgeht.
+- **Gesperrtes Konto blieb Spielleitung:** Wer über ein Konto (ohne Admin-Passwort) ein Spiel als Spielleitung
+  öffnete, behielt diese Sitzung nach Sperren, Löschen oder neuem Passwort. Der Spielraum merkt sich jetzt solche
+  Geräte (`secrets.kontoGeraete`) und meldet sie dann ab. Wer mit dem Admin-Passwort drin ist, bleibt.
+- **Gelöschtes Konto im Spiel:** Der Spielraum behielt das Konto als Besitzer, Vorlagen wurden unsichtbar. Jetzt gehört
+  das Spiel wieder dem Eigentümer.
+- **E-Mails durchprobieren:** Mit einem gültigen Gratis-Code ließ sich ohne Grenze prüfen, ob eine E-Mail ein Konto
+  hat. Das zählt jetzt als Fehlversuch.
+- **Eigenes Konto:** Der Eigentümer konnte sein gerade benutztes Konto sperren oder löschen (sofort abgemeldet). Jetzt
+  nur unter „Mein Konto“, der Server lehnt es ab.
+- **Passwort ändern und gleichzeitig gesperrt:** Eine Sperre während des Passwortwechsels ging verloren. Jetzt wird
+  vor dem Speichern neu gelesen.
+- **Verwaltung nach dem Abmelden** zeigte bis zum Neuladen noch Spiele und Namen des vorigen Kontos.
+- **Übungsspiel ohne Straßenkarte:** In den ersten Sekunden und wenn die Kartenkacheln nicht laden, fing nie jemand
+  Mister X (die geraden Notschritte kannten keine Sicht). Jetzt rennen Jäger auch dort hin. Der Fang-Test sperrt den
+  Kartendienst absichtlich und hängt damit nicht mehr an einem fremden Server.
+- **Übungsspiel mit leerem Spielfeld:** Die Computer-Teams landeten bei 0°/0°. Jetzt warten sie auf ein Spielfeld.
+- **Aufgeräumt:** 21 Texte, die nirgends mehr benutzt wurden, in allen Sprachen gelöscht; Doku nachgezogen
+  (README, ABNAHME, CLOUDFLARE-LIMITS).
+
+**Neuer Dauertest:** `tests/e2e-handy.test.ts` öffnet alle Prototyp-Bildschirme in allen fünf Sprachen bei 360 px.
+Die Seite darf nie breiter sein als der Bildschirm. Ergebnis jetzt: nichts zu breit. Der Fehler aus der Verwaltung ist
+schon behoben und hat seinen eigenen Test.
+
+**Bewusst nicht geändert:**
+- Zwei Konten legen im selben Augenblick ein Spiel mit demselben Spiel-Code an. Das ist praktisch ausgeschlossen, die
+  Absicherung wäre aufwendiger als der Nutzen.
+- Ein Jäger, der Mister X auf unter 60 m sieht, geht gerade auf ihn zu und könnte dabei eine Ecke eines Sperrgebiets
+  schneiden. Das gibt es nur im Übungsspiel.
+
+**Getestet:** `tests/konten.test.ts`, `tests/e2e-uebung.test.ts`, `shared/test/uebung.test.ts`, `tests/e2e-handy.test.ts`.

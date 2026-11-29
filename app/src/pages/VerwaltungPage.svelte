@@ -27,6 +27,11 @@
   }
   $effect(() => {
     if (session.superAdmin) void load();
+    else {
+      // abgemeldet: nichts vom vorigen Konto stehen lassen (gemeinsamer Laptop, E-85)
+      list = [];
+      wer = undefined;
+    }
   });
 
   const games = $derived<GameRow[]>(

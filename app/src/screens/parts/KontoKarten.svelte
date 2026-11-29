@@ -169,17 +169,18 @@
           <Pill tone={k.gesperrt ? "warn" : k.rolle === "eigentuemer" ? "info" : "ok"} dot
             >{k.gesperrt ? K.gesperrt : k.rolle === "eigentuemer" ? K.eigentuemer : K.organisator}</Pill
           >
-          <span class="knoepfe">
-            <Button size="m" variant="secondary" icon={KeyRound} onclick={() => (pwFuer = k)}>{K.neuesPasswort}</Button>
-            <Button
-              size="m"
-              variant="secondary"
-              icon={Ban}
-              onclick={() => tu(() => call({ action: "kontoSetzen", id: k.id, gesperrt: !k.gesperrt }), K.gespeichert)}
-              >{k.gesperrt ? K.entsperren : K.sperren}</Button
-            >
-            <Button size="m" variant="danger" icon={Trash} onclick={() => (loeschen = k)}>{T.allgemein.loeschen}</Button>
-          </span>
+          <!-- das eigene Konto nur unter „Mein Konto“ – sich selbst sperren oder löschen meldet sofort ab (E-85) -->
+          {#if k.id !== konto?.id}<span class="knoepfe">
+              <Button size="m" variant="secondary" icon={KeyRound} onclick={() => (pwFuer = k)}>{K.neuesPasswort}</Button>
+              <Button
+                size="m"
+                variant="secondary"
+                icon={Ban}
+                onclick={() => tu(() => call({ action: "kontoSetzen", id: k.id, gesperrt: !k.gesperrt }), K.gespeichert)}
+                >{k.gesperrt ? K.entsperren : K.sperren}</Button
+              >
+              <Button size="m" variant="danger" icon={Trash} onclick={() => (loeschen = k)}>{T.allgemein.loeschen}</Button>
+            </span>{/if}
         </li>
       {:else}
         <li class="muted">{K.keineKonten}</li>

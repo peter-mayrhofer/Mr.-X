@@ -60,6 +60,14 @@ Annahmen (bewusst großzügig): 30 Teams mit zusammen **36 Handys**, **10 Schiri
 | Alarme | Meldungen 24 + Wartezeiten ≈ 60 + Push-Versand ≈ 60 + Spielende 1 | ≈ **150** DO-Anfragen |
 | **Summe** | | **≈ 1 100 Worker-Anfragen (1 %)**, **≈ 4 000 DO-Anfragen (4 %)** |
 
+**Organisator-Konten (E-84):** Jede Anfrage mit Organisator-Token (Organisator-Passwort oder Konto, also nur die
+Verwaltung) fragt zusätzlich einmal die Zentrale – eine DO-Anfrage mehr. Am Spieltag spielt das keine Rolle: Die
+Spielleitung arbeitet dann mit der Sitzung des Spiels, nicht mit dem Konto. Sperren, Löschen oder ein neues Passwort
+eines Kontos wecken einmal jeden Spielraum dieses Kontos (E-85).
+
+**Übungsspiel (E-78, E-82):** Der Browser der Spielleitung schickt alle 5 s eine Anfrage für alle Computer-Teams
+(≈ 720 pro Stunde) und lädt einmal pro Spielfeld die Kartenkacheln von OpenFreeMap (nicht Cloudflare).
+
 ### 3.2 Fall B – alle Team-Handys mit der Android-App in der Hosentasche (schlimmster Fall)
 
 Im Hintergrund sendet die Android-App per HTTP (`/api/pos`) und **nur alle 30 s** (`app/src/lib/gps.svelte.ts`):

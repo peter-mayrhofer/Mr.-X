@@ -15,8 +15,12 @@ das Großbild zeigt die Jagd am Beamer.
 - **Schiris:** alle Teams live, Übergabe nach Nähe, Rückgängig.
 - **Spielleitung:** Start (gewählt oder ausgelost), Pause, Notstopp, Verkleinerung des Spielfelds, Sofort-Meldung,
   Durchsagen mit Vorlagen, Sammelruf, Warnungen (Akku, Funkstille, Übergabe prüfen), Teams und Zugänge, Protokoll,
-  Probelauf, Spiel-Vorlagen.
-- **Großbild** für den Beamer, **Archiv** mit Wiederholung, **GPS-Tracker** (OsmAnd/Traccar) als Standortquelle.
+  Probelauf mit Übungsspiel (Computer-Teams gehen auf Straßen, suchen und fangen), Spiel-Vorlagen, Bonus-Posten,
+  Spieltag-Checkliste, Tabelle der Teams.
+- **Organisatoren:** Verwaltung mit eigenem Konto (E-Mail + Passwort, erstellt mit einem Gratis-Code des Eigentümers –
+  später als Abo), nur die eigenen Spiele und Vorlagen; der Eigentümer verwaltet Codes und Konten.
+- **Großbild** für den Beamer, **Archiv** mit Wiederholung aller Teams, Wärmekarte und Video, **GPS-Tracker**
+  (OsmAnd/Traccar) als Standortquelle.
 - **Benachrichtigungen** über Web Push und die Android-App, auch bei ausgeschaltetem Bildschirm.
 
 ## Anleitungen

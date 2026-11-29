@@ -91,6 +91,8 @@ export interface Data {
     posten?: Record<string, string[]>;
     /** Organisator-Konto, dem das Spiel gehört (E-84); fehlt = Eigentümer */
     konto?: string;
+    /** Geräte, die über ein Konto (ohne Admin-Passwort) Spielleitung wurden: uid → Konto (E-85) */
+    kontoGeraete?: Record<string, string>;
   };
   /** Fehlversuche beim Beitritt je IP (gehasht) */
   rate: Record<string, { n: number; since: number }>;
@@ -317,6 +319,20 @@ export class GameRoom extends DurableObject<Env> {
     if (this.istOrganisator(a)) return { uid: "super", name: "Organisator", role: "superadmin" };
     if ((a.uid && !m) || a.badToken) fail("session", "Sitzung abgelaufen – bitte neu anmelden");
     fail(a.uid || a.konto ? "forbidden" : "unauthenticated");
+  }
+
+  /**
+   * Organisator-Konto gesperrt, gelöscht oder mit neuem Passwort (E-85): Geräte, die über das Konto Spielleitung wurden,
+   * abmelden – sonst behielte z. B. ein gestohlenes Konto über die Spiel-Sitzung die Kontrolle. Gelöscht → das Spiel
+   * gehört wieder dem Eigentümer (auch seine Vorlagen).
+   */
+  kontoWeg(id: string, geloescht: boolean) {
+    const { kontoGeraete = {}, ...s } = this.d.secrets;
+    for (const [uid, k] of Object.entries(kontoGeraete)) if (k === id && this.d.members[uid]) this.removeMember(uid, "session");
+    const rest = Object.fromEntries(Object.entries(kontoGeraete).filter(([uid, k]) => k !== id && this.d.members[uid]));
+    const { konto, ...ohneKonto } = s;
+    this.set("secrets", { ...(geloescht && konto === id ? ohneKonto : s), kontoGeraete: rest });
+    this.commit();
   }
 
   /** Gerät aus dem Spiel nehmen; offene Verbindungen bekommen den Grund und werden geschlossen */
