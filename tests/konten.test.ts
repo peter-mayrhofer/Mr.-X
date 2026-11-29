@@ -1,7 +1,7 @@
 // Organisator-Konten (E-84): mit Gratis-Code erstellen, Anmeldung mit E-Mail + Passwort, nur eigene Spiele und Vorlagen,
 // Ablauf und Verlängern, Verwaltung durch den Eigentümer (Codes, Konten, Eigentümer-Konto).
 import { beforeAll, describe, expect, it } from "vitest";
-import { call, join, kontoAendern, reason, resetServer, superAdminToken } from "./helpers.ts";
+import { call, join, kontoAendern, reason, resetServer, SUPER_PW, superAdminToken, val } from "./helpers.ts";
 
 let eig = ""; // Eigentümer (Organisator-Passwort)
 let codeA = "";
@@ -64,6 +64,13 @@ describe("Gratis-Codes", () => {
     expect(reason(await erstellen("kurz@beispiel.at", codeA, undefined, "kurz"))).toBe("invalid");
   });
 
+  it("E-Mails durchprobieren (mit gültigem Code) zählt als Fehlversuch (E-85)", async () => {
+    const ip = "198.51.100.78";
+    const c = await code(100, 1);
+    for (let i = 0; i < 5; i++) expect(reason(await erstellen("verein-a@beispiel.at", c, ip))).toBe("emailTaken");
+    expect(reason(await erstellen("verein-a@beispiel.at", c, ip))).toBe("tooMany");
+  });
+
   it("Code aufgebraucht, falsch oder gesperrt", async () => {
     b = (await ok(null, { action: "kontoErstellen", email: "verein-b@beispiel.at", passwort: PW, code: codeA })).token as string;
     expect(reason(await erstellen("verein-c@beispiel.at", codeA))).toBe("badCode"); // 2 von 2 benutzt
@@ -84,6 +91,15 @@ describe("Gratis-Codes", () => {
 });
 
 describe("Anmeldung", () => {
+  it("die eigene Anmeldung leert nicht den Zähler fürs Organisator-Passwort (E-85)", async () => {
+    const ip = "198.51.100.77";
+    for (let i = 0; i < 4; i++)
+      expect(reason(await call(null, { action: "superLogin", password: `falsch-${i}-xxxx` }, ip))).toBe("wrongSecret");
+    expect(reason(await call(null, { action: "kontoLogin", email: "verein-a@beispiel.at", passwort: PW }, ip))).toBeUndefined();
+    expect(reason(await call(null, { action: "superLogin", password: "falsch-5-xxxx" }, ip))).toBe("wrongSecret");
+    expect(reason(await call(null, { action: "superLogin", password: SUPER_PW }, ip))).toBe("tooMany");
+  });
+
   it("richtig; falsches Passwort und unbekannte E-Mail sehen gleich aus", async () => {
     expect(typeof (await ok(null, { action: "kontoLogin", email: " VEREIN-A@beispiel.at ", passwort: PW })).token).toBe("string");
     expect(reason(await call(null, { action: "kontoLogin", email: "verein-a@beispiel.at", passwort: "falsch-falsch" }))).toBe(
@@ -168,6 +184,10 @@ describe("Verwaltung durch den Eigentümer", () => {
     expect(await ok(p, { action: "kontoInfo" })).toMatchObject({ eigentuemer: true, konto: { rolle: "eigentuemer", bisAt: null } });
     expect(await spiele(p)).toEqual(["eigentuemer-1", "verein-a-1", "verein-a-2", "verein-b-1"]);
     expect(typeof (await code(1, 12))).toBe("string");
+    // sich selbst sperren/löschen/Passwort setzen nur unter „Mein Konto“ (E-85)
+    const ich = ((await ok(p, { action: "kontoInfo" })).konto as { id: string }).id;
+    expect(reason(await call(p, { action: "kontoSetzen", id: ich, gesperrt: true }))).toBe("invalid");
+    expect(reason(await call(p, { action: "kontoLoeschen", id: ich }))).toBe("invalid");
     expect((await call(p, { action: "archiveGame", gameId: "verein-b-1" })).error).toBeUndefined();
   });
 
@@ -188,8 +208,17 @@ describe("Verwaltung durch den Eigentümer", () => {
 
   it("Eigentümer setzt ein neues Passwort; sperren beendet Sitzungen und Anmeldung", async () => {
     const id = await kontoAendern("verein-a@beispiel.at", {});
+    // Spielleitung über das Konto (ohne Admin-Passwort) und eine mit dem Admin-Passwort
+    const g = { gameId: "verein-a-1" };
+    const ueberKonto = (await ok(a, { action: "join", ...g, role: "admin", name: "Anna" })).token as string;
+    const mitPasswort = await join("verein-a-1", "admin", "Bea", "admin1234");
+    const aendern = (t: string) => call(t, { action: "setSecret", ...g, kind: "schiriCode", value: "pfiff42" });
+    expect(reason(await aendern(ueberKonto))).toBeUndefined();
     await ok(eig, { action: "kontoSetzen", id, passwort: "vom-eigentuemer-1" });
     expect(reason(await call(a, { action: "listGames" }))).toBe("session");
+    // neues Passwort beendet auch die Spiel-Sitzung über das Konto (E-85); die mit Admin-Passwort bleibt
+    expect(reason(await aendern(ueberKonto))).toBe("session");
+    expect(reason(await aendern(mitPasswort.token))).toBeUndefined();
     a = (await ok(null, { action: "kontoLogin", email: "verein-a@beispiel.at", passwort: "vom-eigentuemer-1" })).token as string;
     await ok(eig, { action: "kontoSetzen", id, gesperrt: true });
     expect(reason(await call(a, { action: "listGames" }))).toBe("session");
@@ -204,8 +233,11 @@ describe("Verwaltung durch den Eigentümer", () => {
 
   it("Konto löschen: Anmeldung weg, seine Spiele bleiben beim Eigentümer", async () => {
     const id = await kontoAendern("verein-b@beispiel.at", {});
+    expect(await val("secrets/verein-b-1/konto")).toBe(id);
     await ok(eig, { action: "kontoLoeschen", id });
     expect(reason(await call(null, { action: "kontoLogin", email: "verein-b@beispiel.at", passwort: PW }))).toBe("wrongSecret");
+    // auch im Spiel selbst gehört es jetzt dem Eigentümer (Vorlagen!) (E-85)
+    expect(await val("secrets/verein-b-1/konto")).toBeNull();
     expect(reason(await call(b, { action: "listGames" }))).toBe("session");
     expect(await spiele(eig)).toContain("verein-b-1");
     const k = (await ok(eig, { action: "kontoListe" })).konten as { email: string }[];

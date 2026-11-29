@@ -100,20 +100,37 @@ const info = (id: string, k: Konto): KontoInfo => ({
 });
 
 export class Zentrale extends DurableObject<Env> {
-  async #tooMany(ip: string): Promise<{ key: string; hit: () => Promise<void> }> {
-    const key = `fail:${await hashKey(ip)}`;
+  /**
+   * Fehlversuche je IP **und Ziel** („super“ = Organisator-Passwort, ein Konto, „code“ = Gratis-Codes). Ein Erfolg setzt
+   * nur den Zähler seines Ziels zurück – sonst könnte man mit dem eigenen Konto zwischendurch den Zähler fürs
+   * Organisator-Passwort leeren und unbegrenzt raten (E-85). Nur der eigene Schlüssel wird gelesen; abgelaufene räumt
+   * der Alarm weg (viele angreifende IPs = viele Schlüssel, die sonst jeder Aufruf durchgehen müsste).
+   */
+  async #tooMany(ip: string, ziel: string): Promise<{ key: string; hit: () => Promise<void> }> {
+    const st = this.ctx.storage;
+    const key = `fail:${await hashKey(`${ip}|${ziel}`)}`;
     const now = Date.now();
-    // Datensparsamkeit: Prüfsummen von IP-Adressen nur so lange aufheben wie die Sperre (10 Min)
-    const old = await this.ctx.storage.list<{ since: number }>({ prefix: "fail:" });
-    const gone = [...old].filter(([, v]) => now - v.since >= WINDOW_MS).map(([k]) => k);
-    if (gone.length) await this.ctx.storage.delete(gone);
-    const cur = gone.includes(key) ? undefined : await this.ctx.storage.get<{ n: number; since: number }>(key);
-    if (cur && now - cur.since < WINDOW_MS && cur.n >= MAX_FAILS) fail("tooMany", "Zu viele Versuche – bitte 10 Minuten warten");
+    const cur = await st.get<{ n: number; since: number }>(key);
+    const frisch = cur && now - cur.since < WINDOW_MS ? cur : undefined;
+    if (frisch && frisch.n >= MAX_FAILS) fail("tooMany", "Zu viele Versuche – bitte 10 Minuten warten");
     return {
       key,
-      hit: () =>
-        this.ctx.storage.put(key, !cur || now - cur.since >= WINDOW_MS ? { n: 1, since: now } : { n: cur.n + 1, since: cur.since }),
+      hit: async () => {
+        await st.put(key, frisch ? { n: frisch.n + 1, since: frisch.since } : { n: 1, since: now });
+        if ((await st.getAlarm()) === null) await st.setAlarm(now + WINDOW_MS);
+      },
     };
+  }
+
+  /** Datensparsamkeit: Prüfsummen von IP-Adressen nur so lange aufheben wie die Sperre (10 Min) */
+  override async alarm() {
+    const st = this.ctx.storage;
+    const now = Date.now();
+    const alle = [...(await st.list<{ since: number }>({ prefix: "fail:" }))];
+    const weg = alle.filter(([, v]) => now - v.since >= WINDOW_MS).map(([k]) => k);
+    for (let i = 0; i < weg.length; i += 128) await st.delete(weg.slice(i, i + 128)); // höchstens 128 auf einmal
+    const rest = alle.filter(([, v]) => now - v.since < WINDOW_MS);
+    if (rest.length) await st.setAlarm(Math.min(...rest.map(([, v]) => v.since)) + WINDOW_MS);
   }
 
   async #token(version: number) {
@@ -124,7 +141,7 @@ export class Zentrale extends DurableObject<Env> {
   setup(setupSecret: unknown, password: unknown, ip: string): Promise<ApiReply<{ token: string }>> {
     return reply(async () => {
       if (!this.env.SETUP_SECRET) fail("forbidden", "Setup-Geheimnis ist am Server nicht eingerichtet (docs/BETRIEB.md)");
-      const limit = await this.#tooMany(ip);
+      const limit = await this.#tooMany(ip, "super");
       if (typeof setupSecret !== "string" || !sameText(setupSecret, this.env.SETUP_SECRET)) {
         await limit.hit();
         fail("wrongSecret", "Setup-Geheimnis falsch");
@@ -143,7 +160,7 @@ export class Zentrale extends DurableObject<Env> {
     return reply(async () => {
       const s = await this.ctx.storage.get<Super>("super");
       if (!s) fail("notFound", "Noch kein Organisator-Passwort – zuerst mit dem Setup-Geheimnis einrichten");
-      const limit = await this.#tooMany(ip);
+      const limit = await this.#tooMany(ip, "super");
       if (typeof password !== "string" || !(await verifySecret(password, s.hash))) {
         await limit.hit();
         fail("wrongSecret", "Passwort falsch");
@@ -162,6 +179,18 @@ export class Zentrale extends DurableObject<Env> {
 
   #kontoToken(id: string, k: Konto) {
     return sign(this.env.TOKEN_SECRET, { k: id, v: k.version, e: Date.now() + SESSION_MS });
+  }
+
+  /**
+   * Konto gesperrt, gelöscht oder mit neuem Passwort (E-85): auch die Spielleitungs-Sitzungen beenden, die über das
+   * Konto geöffnet wurden. Ein Eigentümer-Konto kann in jedem Spiel sein, ein Organisator-Konto nur in seinen.
+   */
+  async #spieleAbmelden(id: string, rolle: KontoRolle, geloescht: boolean) {
+    await ensureSchema(this.env.DB);
+    const db = this.env.DB;
+    const q = rolle === "eigentuemer" ? db.prepare("SELECT id FROM games") : db.prepare("SELECT id FROM games WHERE konto = ?1").bind(id);
+    const spiele = (await q.all<{ id: string }>()).results;
+    await Promise.all(spiele.map((g) => this.env.ROOM.get(this.env.ROOM.idFromName(g.id)).kontoWeg(id, geloescht)));
   }
 
   /** für who(): Stand des Kontos (null = gibt es nicht) */
@@ -198,7 +227,7 @@ export class Zentrale extends DurableObject<Env> {
 
       switch (d.action) {
         case "kontoErstellen": {
-          const limit = await this.#tooMany(ip);
+          const limit = await this.#tooMany(ip, "code");
           const n = await anlegen("organisator");
           // ab hier nur Speicherzugriffe: der Spielraum-Lock (input gate) lässt dazwischen nichts anderes laufen
           const c = await code();
@@ -206,7 +235,11 @@ export class Zentrale extends DurableObject<Env> {
             await limit.hit();
             fail("badCode", "Code ungültig, gesperrt oder aufgebraucht");
           }
-          if (await st.get(`email:${n.e}`)) fail("emailTaken", "Für diese E-Mail gibt es schon ein Konto");
+          if (await st.get(`email:${n.e}`)) {
+            // zählt mit: sonst ließe sich mit einem gültigen Code beliebig prüfen, welche E-Mails ein Konto haben (E-85)
+            await limit.hit();
+            fail("emailTaken", "Für diese E-Mail gibt es schon ein Konto");
+          }
           const [key, cd] = c;
           const id = randomId(9);
           const k: Konto = {
@@ -224,8 +257,8 @@ export class Zentrale extends DurableObject<Env> {
           return { token: await this.#kontoToken(id, k) } satisfies ApiResults["kontoErstellen"];
         }
         case "kontoLogin": {
-          const limit = await this.#tooMany(ip);
           const e = typeof d.email === "string" ? d.email.trim().toLowerCase() : "";
+          const limit = await this.#tooMany(ip, `email:${e}`);
           const id = await st.get<string>(`email:${e}`);
           const k = id ? await st.get<Konto>(`konto:${id}`) : undefined;
           const pw = typeof d.passwort === "string" ? d.passwort : "";
@@ -245,18 +278,23 @@ export class Zentrale extends DurableObject<Env> {
         }
         case "kontoPasswort": {
           const [id, k] = await meins();
-          const limit = await this.#tooMany(ip);
+          const limit = await this.#tooMany(ip, `konto:${id}`);
           if (typeof d.alt !== "string" || !(await verifySecret(d.alt, k.hash))) {
             await limit.hit();
             fail("wrongSecret", "Bisheriges Passwort falsch");
           }
-          const neu: Konto = { ...k, hash: await hashSecret(passwort(d.neu)), version: k.version + 1 };
+          const hash = await hashSecret(passwort(d.neu));
+          // neu lesen: während des Hashens kann der Eigentümer das Konto gesperrt haben – das darf nicht verloren gehen
+          const jetzt = await st.get<Konto>(`konto:${id}`);
+          if (!jetzt) fail("session", "Konto gibt es nicht mehr");
+          const neu: Konto = { ...jetzt, hash, version: jetzt.version + 1 };
           await st.put(`konto:${id}`, neu);
+          await this.#spieleAbmelden(id, neu.rolle, false);
           return { token: await this.#kontoToken(id, neu) } satisfies ApiResults["kontoPasswort"];
         }
         case "codeEinloesen": {
           await meins();
-          const limit = await this.#tooMany(ip);
+          const limit = await this.#tooMany(ip, "code");
           const c = await code();
           // neu lesen: zwischen meins() und hier könnte das Konto geändert worden sein
           const k = await st.get<Konto>(`konto:${a.konto}`);
@@ -315,21 +353,24 @@ export class Zentrale extends DurableObject<Env> {
         case "kontoSetzen": {
           eigentuemer();
           const id = String(d.id ?? "");
+          if (id === a.konto) fail("invalid", "Das eigene Konto bitte unter „Mein Konto“ ändern");
           const pw = d.passwort === undefined ? undefined : await hashSecret(passwort(d.passwort));
           const k = await st.get<Konto>(`konto:${id}`);
           if (!k) fail("notFound", "Konto nicht gefunden");
           const gesperrt = typeof d.gesperrt === "boolean" ? d.gesperrt : k.gesperrt;
           await st.put(`konto:${id}`, { ...k, ...(pw ? { hash: pw } : {}), gesperrt, version: k.version + 1 } satisfies Konto);
+          if (pw || gesperrt) await this.#spieleAbmelden(id, k.rolle, false);
           return {} satisfies ApiResults["kontoSetzen"];
         }
         case "kontoLoeschen": {
           eigentuemer();
           const id = String(d.id ?? "");
+          if (id === a.konto) fail("invalid", "Das eigene Konto kann nur ein anderer Eigentümer-Zugang löschen");
           const k = await st.get<Konto>(`konto:${id}`);
           if (!k) return {} satisfies ApiResults["kontoLoeschen"];
           await st.delete([`konto:${id}`, `email:${k.email}`]);
-          // Spiele und Vorlagen bleiben – sie gehören jetzt dem Eigentümer
-          await ensureSchema(this.env.DB);
+          // Spiele und Vorlagen bleiben – sie gehören jetzt dem Eigentümer (vor dem Umschreiben, sonst findet es sie nicht)
+          await this.#spieleAbmelden(id, k.rolle, true);
           await this.env.DB.batch([
             this.env.DB.prepare("UPDATE games SET konto = NULL WHERE konto = ?1").bind(id),
             this.env.DB.prepare("UPDATE templates SET konto = NULL WHERE konto = ?1").bind(id),

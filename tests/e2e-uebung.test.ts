@@ -118,6 +118,8 @@ describe("Übungsspiel", { timeout: 60_000 }, () => {
       .toBe(HP.lat);
     await run("startGame", { mrx });
     const q = await (await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: "reduce" })).newPage();
+    // ohne Kartendienst (kein Straßennetz): gefangen wird trotzdem – der Test hängt so nicht an einem fremden Server (E-85)
+    await q.route("https://tiles.openfreemap.org/**", (r) => r.abort());
     await q.goto(`http://127.0.0.1:${PORT}/#/staff/admin?g=${G}`);
     await q.getByLabel(T.staffLogin.name).fill("Peter");
     await q.getByLabel(T.staffLogin.adminPasswort).fill("admin1234");
@@ -129,6 +131,24 @@ describe("Übungsspiel", { timeout: 60_000 }, () => {
       (await val(`games/${G}/handovers`)) as Record<string, { type: string; from: string; to: string; byName: string }>,
     );
     expect(h.find((x) => x.type === "fang")).toMatchObject({ from: mrx, to: jaeger, byName: "Peter" });
+    await q.getByRole("button", { name: T.uebung.anhalten }).click();
+  });
+
+  it("leeres Spielfeld: Computer-Teams warten, statt bei 0°/0° zu landen (E-85)", async () => {
+    const L = "leer-uebung";
+    await call(await superAdminToken(), { action: "createGame", gameId: L, name: "Leer", template: "leer", adminPassword: "admin1234" });
+    const adm = await join(L, "admin", "Vorab", "admin1234");
+    await call(adm.token, { action: "setConfig", gameId: L, config: { trial: true } });
+    await call(adm.token, { action: "uebungTeams", gameId: L, anzahl: 2 });
+    const q = await (await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: "reduce" })).newPage();
+    await q.goto(`http://127.0.0.1:${PORT}/#/staff/admin?g=${L}`);
+    await q.getByLabel(T.staffLogin.name).fill("Peter");
+    await q.getByLabel(T.staffLogin.adminPasswort).fill("admin1234");
+    await q.getByRole("button", { name: T.staffLogin.los, exact: true }).click();
+    await q.getByRole("link", { name: T.admin.nav.steuerung }).click();
+    await q.getByRole("button", { name: T.uebung.loslaufen }).click();
+    await q.waitForTimeout(6000); // länger als ein Takt (5 s)
+    expect(Object.keys((await val(`games/${L}/positions`)) ?? {})).toEqual([]);
     await q.getByRole("button", { name: T.uebung.anhalten }).click();
   });
 });

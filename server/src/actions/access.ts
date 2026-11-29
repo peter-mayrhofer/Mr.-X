@@ -142,6 +142,9 @@ export async function join(room: GameRoom, d: D, a: Auth): Promise<ApiResults["j
   const uid = randomId();
   const m: Member = { role, name, joinedAt: now, ...(teamId ? { teamId } : {}) };
   room.put("members", uid, m);
+  // Spielleitung über ein Organisator-Konto: merken – wird das Konto gesperrt oder gelöscht, endet auch diese Sitzung (E-85)
+  if (role === "admin" && a.konto && room.istOrganisator(a))
+    room.set("secrets", { ...room.d.secrets, kontoGeraete: { ...room.d.secrets.kontoGeraete, [uid]: a.konto } });
   room.audit({ uid, name, role }, P.beigetreten, role === "team" ? P.team(name) : (P_ROLLE[role] ?? role));
   const token = await sign(room.env.TOKEN_SECRET, { g: room.d.gid, u: uid, e: now + SESSION_MS });
   return { status: "joined", role, ...(teamId ? { teamId } : {}), token, uid };

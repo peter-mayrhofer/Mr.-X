@@ -68,8 +68,6 @@ export default {
     zeigen: "Mostrar contraseña",
     verbergen: "Ocultar contraseña",
     los: "Unirse",
-    fehlerPasswort: "La contraseña no es correcta. Pregunten a la organización.",
-    fehlerZuOft: "Demasiados intentos. Vuelvan a intentarlo en 10 minutos.",
     zweitgeraet: (team: string) => `«${team}» ya se ha unido. ¿Añadir este móvil como dispositivo de reserva?`,
     ersatzTitel: "El equipo ya existe",
     alsErsatz: "Unirse como dispositivo de reserva",
@@ -111,7 +109,6 @@ export default {
     ],
   },
   lobby: {
-    titel: "Sala de espera",
     angemeldet: "¡Están dentro!",
     warten: "Esperando el inicio",
     startGeplant: (uhr: string) => `Inicio previsto a las ${uhr}`,
@@ -169,7 +166,6 @@ export default {
     frei: (bereich: string) => `${bereich} vuelve a estar abierto`,
     warnTitel: (bereich: string, min: number) => `¡${bereich} se cierra en ${min} min!`,
     warnText: "Salgan de la zona rayada a tiempo.",
-    abgesagt: (bereich: string) => `Falsa alarma: ${bereich} no se cierra`,
   },
   wartezeit: {
     titel: "Por favor, quédense quietos",
@@ -231,7 +227,6 @@ export default {
     karten: "Abrir en Google Maps",
     da: "¡Han llegado!",
     richtung: ["norte", "noreste", "este", "sureste", "sur", "suroeste", "oeste", "noroeste"],
-    entfernung: "Distancia",
   },
   gefangen: {
     knopf: "Nos han atrapado",
@@ -246,7 +241,6 @@ export default {
     draussen: "¡Están fuera del campo de juego! Vuelvan enseguida.",
   },
   notfall: {
-    knopf: "Emergencia",
     titel: "¿Avisar de una emergencia?",
     text: "La organización y los árbitros reciben la alerta al instante y ven dónde están. Solo en una emergencia real; para preguntas usen el chat.",
     melden: "Avisar de emergencia",
@@ -262,7 +256,6 @@ export default {
   },
   sammelruf: {
     titel: (ort: string) => `Llamada de reunión: todos al punto de encuentro ${ort}`,
-    text: "Vengan ahora directamente al punto de encuentro.",
     kompass: "Mostrar el camino",
     daKnopf: "Ya estamos",
     angekommen: "Han llegado, ¡gracias!",
@@ -350,8 +343,6 @@ export default {
     dauer: "Duración del juego",
     zeitstrahl: "¿Quién fue Mister X y cuándo?",
     archiv: "Al archivo",
-    zurKarte: "Mapa y chat",
-    auswertung: "Resultados",
   },
   archiv: {
     titel: "Archivo",
@@ -367,7 +358,6 @@ export default {
     drucken: "Imprimir",
     notstopp: "terminado por parada de emergencia",
     chatGeloescht: "Sin chat (se borra automáticamente a los 30 días).",
-    nichtGefunden: "Esta partida no está (o ya no está) en el archivo.",
     teams: (n: number) => `${n} equipos`,
     waermekarte: "Mapa de calor: dónde más caminaron los equipos",
     video: "Vídeo",
@@ -618,7 +608,6 @@ export default {
     mrxImSperrgebiet: (bereich: string) => `¡Mister X está en una zona cerrada (${bereich})!`,
     uebergabePruefen: (alt: string, neu: string, distM?: number) =>
       `Revisar relevo: ${alt} → ${neu} – ${distM === undefined ? "sin ubicaciones actuales" : `a ${distM} m de distancia`}`,
-    neueWarnung: "Nueva alerta",
     vorlagenDurchsage: "Plantillas de avisos",
     personenGesamt: (n: number, teams: number) => `${n} personas en ${teams} equipos`,
     ohneAngabe: (n: number) => `${n} ${n === 1 ? "equipo" : "equipos"} sin dato`,
@@ -760,7 +749,6 @@ export default {
     schiriCode: "Código de árbitro",
     adminPasswort: "Contraseña de administración",
     passwortNeu: "Establecer nueva",
-    drucken: "Imprimir",
     grossbildLink: "Enlace de la pantalla grande",
     neueRunde: "Preparar nueva ronda",
     neueRundeText:
@@ -795,7 +783,6 @@ export default {
   zonen: {
     titel: "Editor del campo de juego",
     spielfeld: "Campo de juego",
-    sperrbereiche: "Zonas para cerrar",
     toleranz: "Tolerancia en las calles límite",
     treffpunkt: "Punto de encuentro",
     treffpunktName: "Punto de encuentro",
@@ -819,7 +806,6 @@ export default {
     umkreis: "Radio",
     ortHinzu: "Sitio en el centro del mapa",
     ortWeg: "Borrar sitio",
-    punktHinzu: "Insertar punto",
     punktWeg: "Borrar punto",
     importieren: "Importar GeoJSON",
     exportieren: "Exportar GeoJSON",
@@ -851,7 +837,6 @@ export default {
   grossbild: {
     rangliste: "Clasificación",
     zeitAlsMrx: "Tiempo como Mister X",
-    faenge: "Capturas",
     ereignisse: "Sucesos",
     karte: "Campo de juego en pantalla grande",
     gleich: "¡Enseguida empezamos!",
@@ -863,9 +848,6 @@ export default {
     evUebergabe: (neu: string, alt: string) => `${neu} ha atrapado a ${alt}`,
     evSperre: (bereich: string) => `Cerrado: ${bereich}`,
     evFrei: (bereich: string) => `Abierto de nuevo: ${bereich}`,
-    oeffnen: "Abrir pantalla grande",
-    hinweis:
-      "Muestra el juego en grande para un portátil o proyector en la central, con todas las posiciones. Este dispositivo sigue siendo de la organización.",
     zurueck: "Volver a la organización",
     ausblenden: "Ocultar",
     beamer: "Abrir la pantalla grande en el proyector",
@@ -1123,9 +1105,7 @@ export default {
   warten: {
     rolle: { team: "Equipo", schiri: "Árbitro", admin: "Organización", screen: "Pantalla grande", viewer: "Espectador" },
     angemeldetAls: (rolle: string, name: string) => `Sesión iniciada como ${rolle}: ${name}`,
-    bald: "El juego empieza pronto. Aquí aparecerá el mapa.",
     abmelden: "Cerrar sesión",
-    zugaenge: "Accesos para este juego",
   },
   datenschutz: {
     kurz: "Solo guardamos lo que el juego necesita: nombre del equipo, chat y su ubicación durante el juego. Las ubicaciones en vivo solo las ve la organización; al terminar el juego solo se guardan los recorridos de los equipos para la repetición, durante 30 días. Sin rastreo, sin publicidad.",

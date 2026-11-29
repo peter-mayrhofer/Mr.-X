@@ -45,7 +45,9 @@ verschickt keine Mails).
   oder unbegrenzt) wählen → **Code erstellen** → **Kopieren** und weitergeben. Die Liste zeigt „x von y benutzt“; ein
   Code lässt sich sperren und wieder entsperren.
 - **Organisator-Konten:** E-Mail, Gültigkeit, Anzahl Spiele. **Neues Passwort setzen** (sag es der Person selbst),
-  **Sperren** (meldet sofort überall ab) oder **Löschen** – die Spiele eines gelöschten Kontos bleiben bei dir.
+  **Sperren** (meldet sofort überall ab – auch als Spielleitung in den Spielen, die über das Konto geöffnet wurden)
+  oder **Löschen** – die Spiele eines gelöschten Kontos bleiben bei dir. Dein eigenes Konto änderst du nur unter
+  **Mein Konto**.
 - **Eigentümer-Konto anlegen** (einmal, angemeldet mit dem Organisator-Passwort): danach meldest du dich auch mit E-Mail
   und Passwort an.
 

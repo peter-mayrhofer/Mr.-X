@@ -66,8 +66,6 @@ export default {
     zeigen: "Show password",
     verbergen: "Hide password",
     los: "Join",
-    fehlerPasswort: "The password is wrong. Please ask the organisers.",
-    fehlerZuOft: "Too many attempts. Please try again in 10 minutes.",
     zweitgeraet: (team: string) => `“${team}” has already joined. Add this phone as a backup device?`,
     ersatzTitel: "Team already exists",
     alsErsatz: "Join as backup device",
@@ -109,7 +107,6 @@ export default {
     ],
   },
   lobby: {
-    titel: "Waiting room",
     angemeldet: "You're in!",
     warten: "Waiting for the start",
     startGeplant: (uhr: string) => `Start planned at ${uhr}`,
@@ -167,7 +164,6 @@ export default {
     frei: (bereich: string) => `${bereich} is open again`,
     warnTitel: (bereich: string, min: number) => `${bereich} closes in ${min} min!`,
     warnText: "Please leave the hatched area in time.",
-    abgesagt: (bereich: string) => `All clear: ${bereich} will not be closed after all`,
   },
   wartezeit: {
     titel: "Please stay where you are",
@@ -228,7 +224,6 @@ export default {
     karten: "Open in Google Maps",
     da: "You're there!",
     richtung: ["north", "north-east", "east", "south-east", "south", "south-west", "west", "north-west"],
-    entfernung: "Distance",
   },
   gefangen: {
     knopf: "We were caught",
@@ -243,7 +238,6 @@ export default {
     draussen: "You are outside the playing area! Please go back right away.",
   },
   notfall: {
-    knopf: "Emergency",
     titel: "Report an emergency?",
     text: "The organisers and referees are alerted immediately and see where you are. Only in a real emergency – for questions please use the chat.",
     melden: "Report emergency",
@@ -259,7 +253,6 @@ export default {
   },
   sammelruf: {
     titel: (ort: string) => `Gathering call: everyone to the meeting point ${ort}`,
-    text: "Please come straight to the meeting point now.",
     kompass: "Show the way",
     daKnopf: "We're here",
     angekommen: "Arrived – thank you!",
@@ -347,8 +340,6 @@ export default {
     gesamtstrecke: "Total distance of all teams",
     dauer: "Game duration",
     zeitstrahl: "Who was Mister X when?",
-    zurKarte: "Map & chat",
-    auswertung: "Results",
   },
   archiv: {
     titel: "Archive",
@@ -364,7 +355,6 @@ export default {
     drucken: "Print",
     notstopp: "ended by emergency stop",
     chatGeloescht: "No chat (deleted automatically after 30 days).",
-    nichtGefunden: "This round is not (or no longer) in the archive.",
     teams: (n: number) => `${n} teams`,
     waermekarte: "Heat map: where the teams walked most",
     video: "Video",
@@ -615,7 +605,6 @@ export default {
     mrxImSperrgebiet: (bereich: string) => `Mister X is in a closed area (${bereich})!`,
     uebergabePruefen: (alt: string, neu: string, distM?: number) =>
       `Check handover: ${alt} → ${neu} – ${distM === undefined ? "no current locations" : `${distM} m apart`}`,
-    neueWarnung: "New warning",
     vorlagenDurchsage: "Announcement templates",
     personenGesamt: (n: number, teams: number) => `${n} people in ${teams} teams`,
     ohneAngabe: (n: number) => `${n} ${n === 1 ? "team" : "teams"} without a number`,
@@ -756,7 +745,6 @@ export default {
     schiriCode: "Referee code",
     adminPasswort: "Admin password",
     passwortNeu: "Set new",
-    drucken: "Print",
     grossbildLink: "Big-screen link",
     neueRunde: "Prepare new round",
     neueRundeText:
@@ -791,7 +779,6 @@ export default {
   zonen: {
     titel: "Playing area editor",
     spielfeld: "Playing area",
-    sperrbereiche: "Closable areas",
     toleranz: "Tolerance at border streets",
     treffpunkt: "Meeting point",
     treffpunktName: "Meeting point",
@@ -815,7 +802,6 @@ export default {
     umkreis: "Radius",
     ortHinzu: "Place in the map centre",
     ortWeg: "Delete place",
-    punktHinzu: "Insert point",
     punktWeg: "Delete point",
     importieren: "Import GeoJSON",
     exportieren: "Export GeoJSON",
@@ -847,7 +833,6 @@ export default {
   grossbild: {
     rangliste: "Ranking",
     zeitAlsMrx: "Time as Mister X",
-    faenge: "Catches",
     ereignisse: "Events",
     karte: "Big-screen playing area",
     gleich: "Starting soon!",
@@ -859,9 +844,6 @@ export default {
     evUebergabe: (neu: string, alt: string) => `${neu} caught ${alt}`,
     evSperre: (bereich: string) => `Closed: ${bereich}`,
     evFrei: (bereich: string) => `Open again: ${bereich}`,
-    oeffnen: "Open big screen",
-    hinweis:
-      "Shows the game large for a laptop or projector at headquarters – with all positions. This device stays the organisers' device.",
     zurueck: "Back to the organisers",
     ausblenden: "Hide",
     beamer: "Open big screen on projector",
@@ -1112,9 +1094,7 @@ export default {
   warten: {
     rolle: { team: "Team", schiri: "Referee", admin: "Organisers", screen: "Big screen", viewer: "Spectator" },
     angemeldetAls: (rolle: string, name: string) => `Logged in as ${rolle}: ${name}`,
-    bald: "The game starts soon. The map will appear here.",
     abmelden: "Log out",
-    zugaenge: "Access for this game",
   },
   datenschutz: {
     kurz: "We only store what the game needs: team name, chat and your location during the game. Only the organisers see live locations; after the game only the teams' routes are kept for the replay, for 30 days. No tracking, no advertising.",

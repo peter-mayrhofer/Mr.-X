@@ -94,6 +94,8 @@ let fangt = false;
 export function uebungTakt(view: StaffView, api: Api) {
   const st = view.state;
   if (st.phase === "pause" || st.phase === "beendet") return;
+  // ohne Spielfeld (leere Vorlage, noch nicht gezeichnet) gibt es keine Mitte – sonst landeten die Teams bei 0°/0° (E-85)
+  if (view.field.base.length < 4) return;
   const now = Date.now();
   const locked = Object.keys(st.cuts ?? {});
   const wartet = (id: string) => (view.locks[id]?.until ?? 0) > now;

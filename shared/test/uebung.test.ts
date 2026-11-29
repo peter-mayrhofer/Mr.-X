@@ -36,6 +36,28 @@ describe("Computer-Teams", () => {
     const r = botSchritt(lage(mitte, { mrx: true, jaeger }));
     expect(distanceM(r.p, jaeger[0]!)).toBeGreaterThan(distanceM(mitte, jaeger[0]!) + 14);
   });
+  it("ohne Straßennetz: Jäger mit Sicht rennt hin und holt Mister X ein (E-85)", () => {
+    let mrx = mitte;
+    let j = { lat: mitte.lat - 0.0008, lng: mitte.lng }; // knapp 90 m südlich – in Sicht
+    let richtung = 0;
+    for (let k = 0; k < 20 && distanceM(j, mrx) > 20; k++) {
+      mrx = { lat: mrx.lat + 15 / 111_320, lng: mrx.lng }; // Mister X geht normal schnell nach Norden
+      const vorher = j;
+      ({ p: j, richtung } = botSchritt({ ...lage(j), richtung, mrxJetzt: mrx }));
+      expect(distanceM(vorher, j)).toBeGreaterThan(15); // rennt
+      expect(distanceM(vorher, j)).toBeLessThanOrEqual(21.1);
+    }
+    expect(distanceM(j, mrx)).toBeLessThanOrEqual(20);
+  });
+
+  it("ohne Straßennetz: nicht in Sicht → normal gehen, nicht über das Ziel hinaus", () => {
+    const weit = { lat: mitte.lat + 0.004, lng: mitte.lng }; // gut 400 m
+    expect(distanceM(mitte, botSchritt({ ...lage(mitte), mrxJetzt: weit }).p)).toBeCloseTo(15, 0);
+    // 5 m daneben: der letzte Schritt endet bei Mister X, nicht dahinter
+    const nah = { lat: mitte.lat + 5 / 111_320, lng: mitte.lng };
+    expect(distanceM(botSchritt({ ...lage(mitte), mrxJetzt: nah }).p, nah)).toBeLessThan(1);
+  });
+
   it("bleibt diesseits der Grenzlinie: 500 Schritte mit Zufall, auch Mister X auf der Flucht zum Rand", () => {
     let s = 7;
     const zufall = () => (s = (s * 16807) % 2147483647) / 2147483647;
