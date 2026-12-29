@@ -1,8 +1,8 @@
-<!-- Verwaltung (E-84): „Mein Konto“ (Gültigkeit, Code einlösen, Passwort ändern) und für den Eigentümer Gratis-Codes,
-     Organisator-Konten und das eigene Eigentümer-Konto. Holt sich seine Daten selbst. -->
+<!-- Verwaltung (E-84): „Mein Konto“ (Gültigkeit, Code einlösen, Passwort ändern), Abo (E-87) und für den Eigentümer
+     Gratis-Codes, Organisator-Konten und das eigene Eigentümer-Konto. Holt sich seine Daten selbst. -->
 <script lang="ts">
-  import { Ban, Copy, KeyRound, Plus, Ticket, Trash, UserRound, Users } from "@lucide/svelte";
-  import { CODE_MONATE, type CodeEntry, type CodeMonate, type KontoInfo, type KontoListEntry } from "@mrx/shared";
+  import { Ban, CalendarSync, Copy, KeyRound, Plus, Ticket, Trash, UserRound, Users } from "@lucide/svelte";
+  import { CODE_MONATE, type AboPlan, type CodeEntry, type CodeMonate, type KontoInfo, type KontoListEntry } from "@mrx/shared";
   import Banner from "../../ui/Banner.svelte";
   import BottomSheet from "../../ui/BottomSheet.svelte";
   import Button from "../../ui/Button.svelte";
@@ -11,12 +11,14 @@
   import Pill from "../../ui/Pill.svelte";
   import Segmented from "../../ui/Segmented.svelte";
   import Stepper from "../../ui/Stepper.svelte";
+  import Switch from "../../ui/Switch.svelte";
   import TextField from "../../ui/TextField.svelte";
   import { toast } from "../../ui/toast.svelte.ts";
   import { call, fehlerText } from "../../lib/api.ts";
   import { datum } from "../../lib/format.ts";
   import { kontoPasswort } from "../../lib/session.svelte.ts";
   import { T } from "../../texte.ts";
+  import AboWahl from "./AboWahl.svelte";
 
   interface Props {
     /** wer angemeldet ist – für die Zeile oben */
@@ -30,16 +32,19 @@
   let eigentuemer = $state(false);
   let codes = $state<CodeEntry[]>([]);
   let konten = $state<KontoListEntry[]>([]);
+  let aboOffen = $state(false);
 
   async function laden() {
     try {
       const i = await call({ action: "kontoInfo" });
       konto = i.konto;
       eigentuemer = i.eigentuemer;
+      if (i.konto?.abo) plan = i.konto.abo.plan;
       onwer?.(i.konto ? K.angemeldetAls(i.konto.email) : K.angemeldetEigentuemer);
       if (i.eigentuemer) {
         codes = (await call({ action: "codeListe" })).codes;
         konten = (await call({ action: "kontoListe" })).konten;
+        aboOffen = (await call({ action: "aboStand" })).offen;
       }
     } catch (e) {
       toast(fehlerText(e), "warn");
@@ -68,7 +73,17 @@
   }
 
   const abgelaufen = $derived(!!konto && konto.bisAt !== null && konto.bisAt < Date.now());
-  const gilt = (bisAt: number | null) => (bisAt === null ? K.unbegrenzt : K.gueltigBis(datum(bisAt)));
+  const gilt = ({ bisAt, abo }: KontoInfo) =>
+    bisAt === null
+      ? K.unbegrenzt
+      : abo
+        ? T.abo[abo.gekuendigt ? "gekuendigt" : "laeuft"](T.abo.plan[abo.plan], datum(bisAt))
+        : K.gueltigBis(datum(bisAt));
+
+  // Abo
+  let plan = $state<AboPlan>("monat");
+  let kuendigen = $state(false);
+  const laeuft = $derived(!!konto?.abo && !konto.abo.gekuendigt);
 
   // Mein Konto
   let einCode = $state("");
@@ -94,7 +109,7 @@
 {#if konto}
   <Card label={K.meinKonto} icon={UserRound}>
     <div class="stack">
-      <p><strong>{konto.email}</strong> · {gilt(konto.bisAt)}</p>
+      <p><strong>{konto.email}</strong> · {gilt(konto)}</p>
       {#if abgelaufen}<Banner tone="warn">{K.abgelaufen}</Banner>{/if}
       <form
         class="reihe"
@@ -103,7 +118,7 @@
           if (await tu(() => call({ action: "codeEinloesen", code: einCode }), K.eingeloest)) einCode = "";
         }}
       >
-        <TextField label={K.code} bind:value={einCode} autocomplete="off" autocapitalize="characters" placeholder="MRX-…" />
+        <TextField label={K.code} bind:value={einCode} autocomplete="off" autocapitalize="characters" placeholder="AGN-…" />
         <Button type="submit" size="m" variant="secondary" icon={Ticket} disabled={!einCode.trim()}>{K.einloesen}</Button>
       </form>
       <Button size="m" variant="secondary" icon={KeyRound} onclick={() => (pwOffen = true)}>{K.passwortAendern}</Button>
@@ -111,9 +126,32 @@
   </Card>
 {/if}
 
+{#if konto && konto.bisAt !== null}
+  <Card label={T.abo.titel} icon={CalendarSync}>
+    <div class="stack">
+      <AboWahl bind:plan />
+      <div class="knoepfe links">
+        {#if !laeuft || plan !== konto.abo?.plan}<Button
+            size="m"
+            icon={CalendarSync}
+            onclick={() => tu(() => call({ action: "aboAbschliessen", plan }), T.abo.abgeschlossen)}
+            >{laeuft ? T.abo.wechseln : T.abo.abschliessen}</Button
+          >{/if}
+        {#if laeuft}<Button size="m" variant="secondary" icon={Ban} onclick={() => (kuendigen = true)}>{T.abo.kuendigen}</Button>{/if}
+      </div>
+    </div>
+  </Card>
+{/if}
+
 {#if eigentuemer}
   <Card label={K.codes} icon={Ticket}>
     <div class="stack">
+      <Switch
+        label={T.abo.offen}
+        hint={T.abo.offenHinweis}
+        bind:checked={aboOffen}
+        onchange={(offen) => tu(() => call({ action: "aboOeffnen", offen }), K.gespeichert)}
+      />
       <p class="muted">{K.codesHinweis}</p>
       <Stepper label={K.anzahl} bind:value={max} unit="×" min={1} max={1000} />
       <Segmented
@@ -165,7 +203,7 @@
       {#each konten as k (k.id)}
         <li>
           <strong>{k.email}</strong>
-          <span class="muted">{gilt(k.bisAt)} · {K.spiele(k.spiele)}</span>
+          <span class="muted">{gilt(k)} · {K.spiele(k.spiele)}</span>
           <Pill tone={k.gesperrt ? "warn" : k.rolle === "eigentuemer" ? "info" : "ok"} dot
             >{k.gesperrt ? K.gesperrt : k.rolle === "eigentuemer" ? K.eigentuemer : K.organisator}</Pill
           >
@@ -249,6 +287,17 @@
 </BottomSheet>
 
 <Modal
+  open={kuendigen}
+  title="{T.abo.kuendigen}?"
+  confirm={T.abo.kuendigen}
+  danger
+  onconfirm={() => void tu(() => call({ action: "aboKuendigen" }), T.abo.kuendigenOk)}
+  onclose={() => (kuendigen = false)}
+>
+  {T.abo.kuendigenFrage(datum(konto?.bisAt ?? 0))}
+</Modal>
+
+<Modal
   open={!!loeschen}
   title="{loeschen?.email} {T.allgemein.loeschen}?"
   confirm={T.allgemein.loeschen}
@@ -311,6 +360,9 @@
     flex-wrap: wrap;
     gap: var(--sp-2);
     margin-left: auto;
+  }
+  .links {
+    margin-left: 0;
   }
   .gross {
     font-size: 1.05rem;

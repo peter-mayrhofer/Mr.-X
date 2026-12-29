@@ -32,7 +32,7 @@ Die Android-App (Adresse `https://localhost`) darf `/api` über CORS aufrufen; a
 - **Organisator-Konten (E-84):** `kontoErstellen` mit E-Mail, Passwort und **Gratis-Code**, danach `kontoLogin`. Das
   Token trägt Konto und Version – neues Passwort, Sperre oder Löschung machen alte Sitzungen ungültig. Ein Konto sieht
   und steuert nur seine eigenen Spiele und Vorlagen; das **Eigentümer-Konto** hat dieselben Rechte wie das
-  Organisator-Passwort.
+  Organisator-Passwort. Ein **Abo** (E-87, in der Testphase 0 €) verlängert das Konto von selbst.
 - Tokens sind mit `TOKEN_SECRET` (HMAC-SHA-256) unterschrieben, Passwörter/Codes nur als **PBKDF2-Hash** gespeichert
   (100 000 Runden, Salz, Vergleich in konstanter Zeit).
 
@@ -75,12 +75,16 @@ einem Netzabbruch nochmal, antwortet der Spielraum mit dem gespeicherten Ergebni
 | `listGames` | Eigentümer (alle) / Konto (eigene) | – | `{ games: [{ id, name, createdAt, archived, phase, teams }] }` |
 | `createGame` | Eigentümer / gültiges Konto (sonst `expired`) | `gameId`, `name`, `template` (`linz`/`leer`), `adminPassword` | `{ gameId }` |
 | `archiveGame` / `deleteGame` | Eigentümer / Konto (eigene Spiele) | `gameId`, `archived` | `{}` |
-| `kontoErstellen` | jeder mit Gratis-Code | `email`, `passwort` (≥ 10), `code` | `{ token }` – Fehler `badCode`, `emailTaken` |
+| `kontoErstellen` | jeder mit Gratis-Code; ohne Code nur, wenn `aboStand.offen` | `email`, `passwort` (≥ 10), `code` oder `plan` (`monat`/`jahr`) | `{ token }` – Fehler `badCode`, `emailTaken`; ohne Code höchstens 5 Konten je IP in 10 Min. (`tooMany`) |
 | `kontoLogin` | Konto | `email`, `passwort` | `{ token }` |
-| `kontoInfo` | Konto / Eigentümer | – | `{ konto: { id, email, rolle, bisAt, gesperrt, codes, createdAt } \| null, eigentuemer }` |
+| `kontoInfo` | Konto / Eigentümer | – | `{ konto: { id, email, rolle, bisAt, abo: { plan, seit, gekuendigt } \| null, gesperrt, codes, createdAt } \| null, eigentuemer }` |
 | `kontoPasswort` | Konto | `alt`, `neu` | `{ token }` (alte Sitzungen ungültig) |
 | `codeEinloesen` | Konto | `code` | `{ bisAt }` (null = unbegrenzt); jeden Code nur einmal pro Konto |
-| `codeErstellen` | Eigentümer | `max` (1–1000), `monate` (1, 3, 6, 12; 0 = unbegrenzt) | `{ code }` (`MRX-XXXX-XXXX`) |
+| `aboStand` | jeder | – | `{ offen }` – Konto ohne Gratis-Code möglich? |
+| `aboAbschliessen` | Konto | `plan` (`monat`/`jahr`) | `{}` (auch zum Wechseln; `invalid`, wenn das Konto unbegrenzt gilt) |
+| `aboKuendigen` | Konto | – | `{}` – gilt noch bis `bisAt` |
+| `aboOeffnen` | Eigentümer | `offen` | `{}` |
+| `codeErstellen` | Eigentümer | `max` (1–1000), `monate` (1, 3, 6, 12; 0 = unbegrenzt) | `{ code }` (`AGN-XXXX-XXXX`) |
 | `codeListe` / `codeSperren` | Eigentümer | – / `code`, `aktiv` | `{ codes: [{ code, max, benutzt, monate, aktiv, createdAt }] }` / `{}` |
 | `kontoListe` | Eigentümer | – | `{ konten: [… wie kontoInfo, spiele] }` |
 | `kontoSetzen` / `kontoLoeschen` | Eigentümer | `id`, `passwort?`, `gesperrt?` / `id` | `{}` (Spiele eines gelöschten Kontos gehören dann dem Eigentümer) |

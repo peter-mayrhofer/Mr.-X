@@ -22,13 +22,20 @@ export type ApiRequest =
   | { action: "listGames" }
   | { action: "createGame"; gameId: string; name: string; template: Template; adminPassword: string }
   // Organisator-Konten (E-84): mit Gratis-Code erstellen, mit E-Mail + Passwort anmelden
-  | { action: "kontoErstellen"; email: string; passwort: string; code: string }
+  // ohne Code nur, wenn der Eigentümer das Abo für alle geöffnet hat (E-87) – dann mit `plan`
+  | { action: "kontoErstellen"; email: string; passwort: string; code?: string; plan?: AboPlan }
   | { action: "kontoLogin"; email: string; passwort: string }
   | { action: "kontoInfo" }
   | { action: "kontoPasswort"; alt: string; neu: string }
   | { action: "codeEinloesen"; code: string }
+  // Abo (E-87), in der Testphase 0 €: abschließen/wechseln, kündigen
+  | { action: "aboAbschliessen"; plan: AboPlan }
+  | { action: "aboKuendigen" }
+  // öffentlich: darf man ohne Gratis-Code ein Konto mit Abo erstellen?
+  | { action: "aboStand" }
   // nur Eigentümer (Organisator-Passwort oder Eigentümer-Konto)
   | { action: "codeErstellen"; max: number; monate: CodeMonate }
+  | { action: "aboOeffnen"; offen: boolean }
   | { action: "codeListe" }
   | { action: "codeSperren"; code: string; aktiv: boolean }
   | { action: "kontoListe" }
@@ -128,12 +135,27 @@ export const CODE_MONATE = [1, 3, 6, 12, 0] as const;
 export type CodeMonate = (typeof CODE_MONATE)[number];
 export type KontoRolle = "eigentuemer" | "organisator";
 
+/**
+ * Abo-Arten (E-87): Laufzeit in Monaten und **späterer** Preis in Euro. In der Testphase kostet alles 0 €, es gibt noch
+ * keine Bezahlung. Kommt sie, darf ein Gratis-Abo nie von selbst kostenpflichtig werden – erst nach neuer Zustimmung.
+ */
+export const ABO = { monat: { monate: 1, preis: 9 }, jahr: { monate: 12, preis: 90 } } as const;
+export type AboPlan = keyof typeof ABO;
+export interface Abo {
+  plan: AboPlan;
+  /** abgeschlossen am (ms) */
+  seit: number;
+  /** gekündigt: das Konto gilt noch bis `bisAt`, danach keine Verlängerung */
+  gekuendigt: boolean;
+}
+
 export interface KontoInfo {
   id: string;
   email: string;
   rolle: KontoRolle;
-  /** gültig bis (ms), null = unbegrenzt */
+  /** gültig bis (ms), null = unbegrenzt; mit laufendem Abo: verlängert sich an diesem Tag von selbst */
   bisAt: number | null;
+  abo: Abo | null;
   gesperrt: boolean;
   /** eingelöste Gratis-Codes */
   codes: string[];
@@ -203,6 +225,10 @@ export interface ApiResults {
   kontoInfo: { konto: KontoInfo | null; eigentuemer: boolean };
   kontoPasswort: { token: string };
   codeEinloesen: { bisAt: number | null };
+  aboAbschliessen: Record<string, never>;
+  aboKuendigen: Record<string, never>;
+  aboStand: { offen: boolean };
+  aboOeffnen: Record<string, never>;
   codeErstellen: { code: string };
   codeListe: { codes: CodeEntry[] };
   codeSperren: Record<string, never>;
@@ -286,7 +312,7 @@ export type ApiReason =
   | "session"
   /** Gratis-Code falsch, gesperrt oder aufgebraucht */
   | "badCode"
-  /** Konto abgelaufen – neuen Code einlösen */
+  /** Konto abgelaufen – Abo abschließen oder Code einlösen */
   | "expired"
   /** für diese E-Mail gibt es schon ein Konto */
   | "emailTaken";

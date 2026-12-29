@@ -2,7 +2,7 @@
 // eine Live-Verbindung zum Spielraum (Snapshot + Änderungen, shared/client.ts). Wird ein Gerät entfernt (Admin, neue
 // Runde) oder ist die Sitzung abgelaufen, sagt der Server den Grund – die App erklärt es freundlich (Screen 23).
 import { Live, type ByeReason } from "@mrx/shared/client";
-import type { GameInfo, JoinResult, Note, PositionIn, Role, View, ViewKey } from "@mrx/shared";
+import type { AboPlan, GameInfo, JoinResult, Note, PositionIn, Role, View, ViewKey } from "@mrx/shared";
 import { WS_URL } from "./server.ts";
 import { tokens } from "./tokens.ts";
 import { call } from "./api.ts";
@@ -147,9 +147,9 @@ export const superLogout = () => setSuper(null);
 export async function kontoLogin(email: string, passwort: string) {
   setSuper((await call({ action: "kontoLogin", email, passwort })).token);
 }
-/** Organisator-Konto mit Gratis-Code erstellen – danach gleich angemeldet */
-export async function kontoErstellen(email: string, passwort: string, code: string) {
-  setSuper((await call({ action: "kontoErstellen", email, passwort, code })).token);
+/** Organisator-Konto mit Gratis-Code oder (ohne Code) mit Abo erstellen – danach gleich angemeldet */
+export async function kontoErstellen(email: string, passwort: string, code: string, plan: AboPlan) {
+  setSuper((await call({ action: "kontoErstellen", email, passwort, code, plan })).token);
 }
 /** eigenes Passwort geändert: neue Sitzung, die alten sind ungültig */
 export async function kontoPasswort(alt: string, neu: string) {

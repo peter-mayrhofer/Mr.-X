@@ -933,7 +933,7 @@ export default {
     email: "E-posta",
     passwort: "Şifre",
     code: "Ücretsiz kod",
-    codeHinweis: "Kodu uygulamayı işleten kişiden alırsınız. %100 indirim sayılır – hesaplar ileride abonelik olarak sunulacak.",
+    codeHinweis: "Kodu uygulamayı işleten kişiden alırsınız. %100 indirim sayılır.",
     anmelden: "Giriş yap",
     erstellen: "Hesap oluştur",
     falsch: "E-posta veya şifre yanlış.",
@@ -947,7 +947,7 @@ export default {
     meinKonto: "Hesabım",
     gueltigBis: (datum) => `${datum} tarihine kadar geçerli`,
     unbegrenzt: "Süresiz geçerli",
-    abgelaufen: "Hesabın süresi doldu. Mevcut oyunlar devam eder – yeni oyunlar için lütfen yeni bir kod kullan.",
+    abgelaufen: "Hesabın süresi doldu. Mevcut oyunlar devam eder – yeni oyunlar için lütfen abonelik başlat veya bir kod kullan.",
     einloesen: "Kodu kullan",
     eingeloest: "Kod kullanıldı – hesap uzatıldı.",
     passwortAendern: "Şifreyi değiştir",
@@ -983,6 +983,30 @@ export default {
     eigentuemerKonto: "Sahip hesabı oluştur",
     eigentuemerHinweis: "Böylece e-posta ve şifreyle giriş yaparsın – organizatör şifresiyle aynı haklarla.",
     eigentuemerAngelegt: "Sahip hesabı oluşturuldu",
+  },
+
+  abo: {
+    titel: "Abonelik",
+    plan: { monat: "Aylık abonelik", jahr: "Yıllık abonelik" },
+    preis: {
+      monat: (euro) => `Şimdi 0 € (test aşaması) – ileride ayda ${euro} €`,
+      jahr: (euro) => `Şimdi 0 € (test aşaması) – ileride yılda ${euro} €`,
+    },
+    hinweis:
+      "Hiçbir şey ödemezsin ve ödeme bilgisi vermezsin. Ücretsiz abonelik hiçbir zaman kendiliğinden ücretli olmaz – önce sana sorulur.",
+    abschliessen: "0 € karşılığında abone ol",
+    abgeschlossen: "Abonelik başladı – ücretsiz",
+    wechseln: "Aboneliği değiştir",
+    laeuft: (plan, datum) => `${plan} · ${datum} tarihinde 0 € ile yenilenir`,
+    gekuendigt: (plan, datum) => `${plan} iptal edildi · ${datum} tarihine kadar geçerli`,
+    kuendigen: "Aboneliği iptal et",
+    kuendigenFrage: (datum) =>
+      `Hesabın ${datum} tarihine kadar geçerli. Sonrasında mevcut oyunlar devam eder, ama yeni oyun oluşturamazsın.`,
+    kuendigenOk: "Abonelik iptal edildi",
+    starten: "Henüz hesabın yok mu? Ücretsiz abonelik başlat",
+    codeOptional: "Ücretsiz kod (varsa)",
+    offen: "Kodsuz aboneliğe izin ver",
+    offenHinweis: "Açık: Herkes kodsuz olarak abonelikli (0 €) bir hesap ve oyun oluşturabilir. Kapalı: Yeni hesaplar için kod gerekir.",
   },
 
   verwaltung: {
@@ -1086,7 +1110,7 @@ export default {
     tooLate: "Çok geç – geri alma sadece devir teslimden hemen sonra mümkün.",
     archived: "Bu oyun arşivlendi. Yeni bir oyun için lütfen yeni QR kodunu kullanın.",
     badCode: "Kod yanlış, engelli ya da kullanım hakkı bitmiş.",
-    expired: "Hesabın süresi doldu. Lütfen „Hesabım“ bölümünde yeni bir kod kullan.",
+    expired: "Hesabın süresi doldu. Lütfen yönetim sayfasında abonelik başlat veya yeni bir kod kullan.",
     emailTaken: "Bu e-posta için zaten bir hesap var.",
     network: "Sunucuya bağlantı yok. Lütfen tekrar deneyin.",
   },
@@ -1105,7 +1129,7 @@ export default {
       },
       {
         titel: "Hangi veriler?",
-        text: "Takım adınız, hakemler ve oyun yönetimi için ise ön ad; oyun sırasında telefonun konumu (konum, doğruluk, yön, pil seviyesi); sohbet mesajları; hangi bildirimleri istediğiniz. E-posta adresi yok, telefon numarası yok, hesap yok. Yalnızca organizatör olarak oyun oluşturanların bir hesabı vardır: e-posta adresi, şifre (yalnızca sağlama toplamı olarak) ve hesabın ne kadar geçerli olduğu. Yanlış bir şifreden sonra, şifre tahminine karşı korumak için IP adresinin bir sağlama toplamı en fazla 10 dakika saklanır. Uygulamada bir şey ters giderse, teknik bir hata mesajı (cihaz türü ve uygulama sürümüyle) oyun yönetiminin kaydına gider.",
+        text: "Takım adınız, hakemler ve oyun yönetimi için ise ön ad; oyun sırasında telefonun konumu (konum, doğruluk, yön, pil seviyesi); sohbet mesajları; hangi bildirimleri istediğiniz. E-posta adresi yok, telefon numarası yok, hesap yok. Yalnızca organizatör olarak oyun oluşturanların bir hesabı vardır: e-posta adresi, şifre (yalnızca sağlama toplamı olarak), hesabın ne kadar geçerli olduğu ve hangi aboneliği olduğu (ödeme bilgisi yok – abonelik ücretsizdir). Yanlış bir şifreden sonra, şifre tahminine karşı korumak için IP adresinin bir sağlama toplamı en fazla 10 dakika saklanır. Uygulamada bir şey ters giderse, teknik bir hata mesajı (cihaz türü ve uygulama sürümüyle) oyun yönetiminin kaydına gider.",
       },
       {
         titel: "Ne için?",

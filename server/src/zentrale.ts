@@ -3,9 +3,13 @@
 // alten Organisator-Sitzungen ungültig (Version im Token).
 // Organisator-Konten (E-84): E-Mail + Passwort, erstellt mit einem Gratis-Code des Eigentümers. Konten und Codes liegen
 // hier – ein einziges Objekt, darum kann ein Code nie öfter eingelöst werden als erlaubt.
+// Abo (E-87): verlängert sich von selbst, in der Testphase für 0 €. Hier gehört später die Bezahlung hin.
 import { DurableObject } from "cloudflare:workers";
 import {
+  ABO,
   CODE_MONATE,
+  type Abo,
+  type AboPlan,
   type ApiReply,
   type ApiResults,
   type CodeEntry,
@@ -38,6 +42,8 @@ interface Konto {
   /** steigt bei neuem Passwort, Sperre, Löschung – ältere Sitzungen sind ungültig */
   version: number;
   codes: string[];
+  /** fehlt bei Konten ohne Abo */
+  abo?: Abo;
   createdAt: number;
 }
 
@@ -71,7 +77,7 @@ const codeKey = (x: unknown) =>
     : "";
 const codeText = (k: string) => `${k.slice(0, 3)}-${k.slice(3, 7)}-${k.slice(7)}`;
 // 256 ist durch 32 teilbar – jedes Zeichen gleich wahrscheinlich
-const neuerCode = () => "MRX" + [...crypto.getRandomValues(new Uint8Array(8))].map((b) => ZEICHEN[b % 32]).join("");
+const neuerCode = () => "AGN" + [...crypto.getRandomValues(new Uint8Array(8))].map((b) => ZEICHEN[b % 32]).join("");
 
 function email(x: unknown): string {
   const e = typeof x === "string" ? x.trim().toLowerCase() : "";
@@ -82,18 +88,36 @@ function passwort(x: unknown): string {
   if (typeof x !== "string" || x.length < MIN_PW || x.length > 128) fail("invalid", `Passwort: mindestens ${MIN_PW} Zeichen`);
   return x;
 }
+function aboPlan(x: unknown): AboPlan {
+  if (typeof x !== "string" || !Object.hasOwn(ABO, x)) fail("invalid", "Abo-Art ungültig");
+  return x as AboPlan;
+}
+/** Monate dazu; am Monatsende auf den letzten Tag (31. Jänner + 1 Monat = 28./29. Februar, nicht 3. März) */
+function plusMonate(t: number, monate: number): number {
+  const d = new Date(t);
+  const tag = d.getUTCDate();
+  d.setUTCMonth(d.getUTCMonth() + monate);
+  if (d.getUTCDate() !== tag) d.setUTCDate(0);
+  return d.getTime();
+}
 /** neues Ablaufdatum nach Einlösen eines Codes: ab heute bzw. ab dem bisherigen Ende, falls das später ist */
 export function verlaengert(bisAt: number | null | undefined, monate: CodeMonate, now: number): number | null {
   if (monate === 0 || bisAt === null) return null;
-  const d = new Date(Math.max(now, bisAt ?? now));
-  d.setUTCMonth(d.getUTCMonth() + monate);
-  return d.getTime();
+  return plusMonate(Math.max(now, bisAt ?? now), monate);
+}
+/** Wie lange gilt das Konto? Ein laufendes Abo verlängert sich beim Lesen – ohne Zeitplan, der ausfallen könnte (E-87) */
+export function giltBis(k: { bisAt: number | null; abo?: Abo }, now: number): number | null {
+  let bis = k.bisAt;
+  if (bis === null || !k.abo || k.abo.gekuendigt) return bis;
+  while (bis <= now) bis = plusMonate(bis, ABO[k.abo.plan].monate);
+  return bis;
 }
 const info = (id: string, k: Konto): KontoInfo => ({
   id,
   email: k.email,
   rolle: k.rolle,
-  bisAt: k.bisAt,
+  bisAt: giltBis(k, Date.now()),
+  abo: k.abo ?? null,
   gesperrt: k.gesperrt,
   codes: k.codes.map(codeText),
   createdAt: k.createdAt,
@@ -196,7 +220,7 @@ export class Zentrale extends DurableObject<Env> {
   /** für who(): Stand des Kontos (null = gibt es nicht) */
   async stand(id: string): Promise<KontoStand | null> {
     const k = await this.ctx.storage.get<Konto>(`konto:${id}`);
-    return k ? { version: k.version, rolle: k.rolle, bisAt: k.bisAt, gesperrt: k.gesperrt } : null;
+    return k ? { version: k.version, rolle: k.rolle, bisAt: giltBis(k, Date.now()), gesperrt: k.gesperrt } : null;
   }
 
   /** gleich lange Prüfung, auch wenn es die E-Mail nicht gibt – sonst verrät die Antwortzeit, welche Konten es gibt */
@@ -227,11 +251,17 @@ export class Zentrale extends DurableObject<Env> {
 
       switch (d.action) {
         case "kontoErstellen": {
-          const limit = await this.#tooMany(ip, "code");
+          // ohne Code: nur, wenn der Eigentümer das Abo für alle geöffnet hat (E-87)
+          const ohneCode = !codeKey(d.code) && (await st.get("aboOffen")) === true;
+          const plan = ohneCode ? aboPlan(d.plan) : null;
+          const ziel = ohneCode ? "neu" : "code";
+          await this.#tooMany(ip, ziel);
           const n = await anlegen("organisator");
+          // nochmal: viele gleichzeitige Anfragen kämen sonst alle an der ersten Prüfung vorbei, während sie hashen
+          const limit = await this.#tooMany(ip, ziel);
           // ab hier nur Speicherzugriffe: der Spielraum-Lock (input gate) lässt dazwischen nichts anderes laufen
-          const c = await code();
-          if (!c) {
+          const c = plan ? null : await code();
+          if (!plan && !c) {
             await limit.hit();
             fail("badCode", "Code ungültig, gesperrt oder aufgebraucht");
           }
@@ -240,20 +270,25 @@ export class Zentrale extends DurableObject<Env> {
             await limit.hit();
             fail("emailTaken", "Für diese E-Mail gibt es schon ein Konto");
           }
-          const [key, cd] = c;
           const id = randomId(9);
           const k: Konto = {
             email: n.e,
             hash: n.hash,
             rolle: n.rolle,
-            bisAt: verlaengert(undefined, cd.monate, now),
+            bisAt: c ? verlaengert(undefined, c[1].monate, now) : plusMonate(now, ABO[plan!].monate),
             gesperrt: false,
             version: 1,
-            codes: [key],
+            codes: c ? [c[0]] : [],
+            ...(plan ? { abo: { plan, seit: now, gekuendigt: false } } : {}),
             createdAt: now,
           };
-          await st.put({ [`konto:${id}`]: k, [`email:${n.e}`]: id, [`code:${key}`]: { ...cd, benutzt: cd.benutzt + 1 } });
-          await st.delete(limit.key);
+          await st.put({
+            [`konto:${id}`]: k,
+            [`email:${n.e}`]: id,
+            ...(c ? { [`code:${c[0]}`]: { ...c[1], benutzt: c[1].benutzt + 1 } } : {}),
+          });
+          // ohne Code zählt jedes neue Konto mit: höchstens 5 je IP in 10 Minuten
+          await (c ? st.delete(limit.key) : limit.hit());
           return { token: await this.#kontoToken(id, k) } satisfies ApiResults["kontoErstellen"];
         }
         case "kontoLogin": {
@@ -303,13 +338,45 @@ export class Zentrale extends DurableObject<Env> {
             fail("badCode", "Code ungültig, gesperrt, aufgebraucht oder schon eingelöst");
           }
           const [key, cd] = c;
-          const neu: Konto = { ...k, bisAt: verlaengert(k.bisAt, cd.monate, now), codes: [...k.codes, key] };
+          const neu: Konto = { ...k, bisAt: verlaengert(giltBis(k, now), cd.monate, now), codes: [...k.codes, key] };
+          if (neu.bisAt === null) delete neu.abo; // gilt jetzt unbegrenzt – kein Abo mehr nötig
           await st.put({ [`konto:${a.konto}`]: neu, [`code:${key}`]: { ...cd, benutzt: cd.benutzt + 1 } });
           await st.delete(limit.key);
           return { bisAt: neu.bisAt } satisfies ApiResults["codeEinloesen"];
         }
 
+        // ---------- Abo (E-87) ----------
+        case "aboStand":
+          return { offen: (await st.get("aboOffen")) === true } satisfies ApiResults["aboStand"];
+        case "aboAbschliessen": {
+          const [id, k] = await meins();
+          const plan = aboPlan(d.plan);
+          const bis = giltBis(k, now);
+          if (bis === null) fail("invalid", "Das Konto gilt unbegrenzt – kein Abo nötig");
+          // Läuft das Konto noch (Code, gekündigtes oder anderes Abo), beginnt das neue Abo erst danach: Kündigen und neu
+          // Abschließen verschenkt so nie Zeit
+          const neu: Konto = {
+            ...k,
+            bisAt: bis > now ? bis : plusMonate(now, ABO[plan].monate),
+            abo: { plan, seit: now, gekuendigt: false },
+          };
+          await st.put(`konto:${id}`, neu);
+          return {} satisfies ApiResults["aboAbschliessen"];
+        }
+        case "aboKuendigen": {
+          const [id, k] = await meins();
+          // bisAt festhalten: ab jetzt verlängert es sich nicht mehr
+          if (k.abo && !k.abo.gekuendigt)
+            await st.put(`konto:${id}`, { ...k, bisAt: giltBis(k, now), abo: { ...k.abo, gekuendigt: true } } satisfies Konto);
+          return {} satisfies ApiResults["aboKuendigen"];
+        }
+
         // ---------- nur Eigentümer ----------
+        case "aboOeffnen": {
+          eigentuemer();
+          await st.put("aboOffen", d.offen === true);
+          return {} satisfies ApiResults["aboOeffnen"];
+        }
         case "codeErstellen": {
           eigentuemer();
           const max = d.max;
