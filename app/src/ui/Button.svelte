@@ -141,6 +141,10 @@
   .label {
     line-height: 1.1;
   }
+  /* Symbol bleibt gleich groß, auch wenn der Text umbricht */
+  .btn > :global(svg) {
+    flex: none;
+  }
   .spin {
     width: 22px;
     height: 22px;

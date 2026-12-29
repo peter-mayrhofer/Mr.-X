@@ -75,7 +75,7 @@ einem Netzabbruch nochmal, antwortet der Spielraum mit dem gespeicherten Ergebni
 | `listGames` | Eigentümer (alle) / Konto (eigene) | – | `{ games: [{ id, name, createdAt, archived, phase, teams }] }` |
 | `createGame` | Eigentümer / gültiges Konto (sonst `expired`) | `gameId`, `name`, `template` (`linz`/`leer`), `adminPassword` | `{ gameId }` |
 | `archiveGame` / `deleteGame` | Eigentümer / Konto (eigene Spiele) | `gameId`, `archived` | `{}` |
-| `kontoErstellen` | jeder mit Gratis-Code; ohne Code nur, wenn `aboStand.offen` | `email`, `passwort` (≥ 10), `code` oder `plan` (`monat`/`jahr`) | `{ token }` – Fehler `badCode`, `emailTaken`; ohne Code höchstens 5 Konten je IP in 10 Min. (`tooMany`) |
+| `kontoErstellen` | jeder – ohne Code mit Abo, solange `aboStand.offen` (Standard: ja), sonst nur mit Gratis-Code | `email`, `passwort` (≥ 10), `code` oder `plan` (`monat`/`jahr`) | `{ token }` – Fehler `badCode`, `emailTaken`; ohne Code höchstens 5 Konten je IP in 10 Min. (`tooMany`) |
 | `kontoLogin` | Konto | `email`, `passwort` | `{ token }` |
 | `kontoInfo` | Konto / Eigentümer | – | `{ konto: { id, email, rolle, bisAt, abo: { plan, seit, gekuendigt } \| null, gesperrt, codes, createdAt } \| null, eigentuemer }` |
 | `kontoPasswort` | Konto | `alt`, `neu` | `{ token }` (alte Sitzungen ungültig) |

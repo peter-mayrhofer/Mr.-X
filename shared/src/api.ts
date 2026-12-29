@@ -22,7 +22,7 @@ export type ApiRequest =
   | { action: "listGames" }
   | { action: "createGame"; gameId: string; name: string; template: Template; adminPassword: string }
   // Organisator-Konten (E-84): mit Gratis-Code erstellen, mit E-Mail + Passwort anmelden
-  // ohne Code nur, wenn der Eigentümer das Abo für alle geöffnet hat (E-87) – dann mit `plan`
+  // ohne Code mit Abo (`plan`), außer der Eigentümer hat das ausgeschaltet (E-88)
   | { action: "kontoErstellen"; email: string; passwort: string; code?: string; plan?: AboPlan }
   | { action: "kontoLogin"; email: string; passwort: string }
   | { action: "kontoInfo" }

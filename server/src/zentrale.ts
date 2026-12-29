@@ -251,8 +251,8 @@ export class Zentrale extends DurableObject<Env> {
 
       switch (d.action) {
         case "kontoErstellen": {
-          // ohne Code: nur, wenn der Eigentümer das Abo für alle geöffnet hat (E-87)
-          const ohneCode = !codeKey(d.code) && (await st.get("aboOffen")) === true;
+          // ohne Code: mit Abo, außer der Eigentümer hat das ausgeschaltet (E-88)
+          const ohneCode = !codeKey(d.code) && (await st.get("aboOffen")) !== false;
           const plan = ohneCode ? aboPlan(d.plan) : null;
           const ziel = ohneCode ? "neu" : "code";
           await this.#tooMany(ip, ziel);
@@ -347,7 +347,7 @@ export class Zentrale extends DurableObject<Env> {
 
         // ---------- Abo (E-87) ----------
         case "aboStand":
-          return { offen: (await st.get("aboOffen")) === true } satisfies ApiResults["aboStand"];
+          return { offen: (await st.get("aboOffen")) !== false } satisfies ApiResults["aboStand"];
         case "aboAbschliessen": {
           const [id, k] = await meins();
           const plan = aboPlan(d.plan);

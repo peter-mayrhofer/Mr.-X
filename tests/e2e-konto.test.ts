@@ -57,6 +57,9 @@ describe("Organisator-Konten mit Gratis-Code", { timeout: 60_000 }, () => {
     await ek.waitFor({ state: "detached" });
 
     const codes = karte(eig, K.codes);
+    // Standard: Abo für alle offen (E-88) – hier zu, damit der Verein den Weg mit Code geht
+    await codes.getByRole("switch", { name: T.abo.offen }).uncheck();
+    await eig.getByText(K.gespeichert).first().waitFor();
     await codes.getByRole("tab", { name: K.monate(3) }).click();
     await codes.getByRole("button", { name: K.codeErstellen }).click();
     code = (await codes.locator("code").first().innerText()).trim();
@@ -121,7 +124,7 @@ describe("Organisator-Konten mit Gratis-Code", { timeout: 60_000 }, () => {
     await k.getByRole("button", { name: T.abo.abschliessen }).waitFor();
   });
 
-  it("Abo für alle öffnen: Konto ohne Code erstellen", async () => {
+  it("Abo für alle wieder öffnen: Konto ohne Code erstellen", async () => {
     const neu = await seite();
     // noch zu: nur mit Code
     await neu.getByRole("button", { name: K.zumErstellen }).waitFor();

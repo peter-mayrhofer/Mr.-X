@@ -950,10 +950,10 @@ export default {
     anmelden: "Iniciar sesión",
     erstellen: "Crear cuenta",
     falsch: "Correo o contraseña incorrectos.",
-    zumErstellen: "¿Aún no tienes cuenta? Créala con un código gratuito",
+    zumErstellen: "Cuenta nueva con código",
     zumAnmelden: "¿Ya tienes cuenta? Inicia sesión",
-    mitOrganisatorPw: "Entrar con la contraseña de organización (propietario)",
-    mitKonto: "Entrar con correo y contraseña",
+    mitOrganisatorPw: "Entrar como propietario",
+    mitKonto: "Entrar con correo",
     vergessen: "¿Olvidaste la contraseña? Quien gestiona la app te pone una nueva.",
     angemeldetAls: (email) => `Sesión iniciada como ${email}`,
     angemeldetEigentuemer: "Sesión iniciada con la contraseña de organización (propietario)",
@@ -1016,8 +1016,7 @@ export default {
     kuendigenFrage: (datum) =>
       `Tu cuenta es válida hasta el ${datum}. Después, los juegos existentes siguen funcionando, pero no podrás crear nuevos.`,
     kuendigenOk: "Suscripción cancelada",
-    starten: "¿Aún no tienes cuenta? Empieza una suscripción gratuita",
-    codeOptional: "Código gratuito (si tienes)",
+    starten: "Empezar suscripción gratuita",
     offen: "Permitir suscripción sin código",
     offenHinweis:
       "Activado: cualquiera puede crear sin código una cuenta con suscripción (0 €) y juegos. Desactivado: las cuentas nuevas necesitan un código.",

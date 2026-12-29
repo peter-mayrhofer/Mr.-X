@@ -179,12 +179,14 @@ describe("Abo (E-87)", () => {
   const TAG = 24 * 3600_000;
   let c = "";
 
-  it("ohne Code nur, wenn der Eigentümer es öffnet", async () => {
+  it("ohne Code mit Abo – außer der Eigentümer schaltet es aus (E-88)", async () => {
     const neu = { action: "kontoErstellen", email: "abo@beispiel.at", passwort: PW, plan: "monat" };
+    expect(await ok(null, { action: "aboStand" })).toEqual({ offen: true }); // Standard, nie umgeschaltet
+    expect(reason(await call(a, { action: "aboOeffnen", offen: false }))).toBe("forbidden");
+    expect(reason(await call(null, { action: "aboOeffnen", offen: false }))).toBe("forbidden");
+    await ok(eig, { action: "aboOeffnen", offen: false });
     expect(await ok(null, { action: "aboStand" })).toEqual({ offen: false });
     expect(reason(await call(null, neu, "198.51.100.90"))).toBe("badCode");
-    expect(reason(await call(a, { action: "aboOeffnen", offen: true }))).toBe("forbidden");
-    expect(reason(await call(null, { action: "aboOeffnen", offen: true }))).toBe("forbidden");
     await ok(eig, { action: "aboOeffnen", offen: true });
     expect(await ok(null, { action: "aboStand" })).toEqual({ offen: true });
     expect(reason(await call(null, { ...neu, plan: "ewig" }, "198.51.100.91"))).toBe("invalid");

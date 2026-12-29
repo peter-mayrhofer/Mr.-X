@@ -12,7 +12,7 @@
 
 <script lang="ts">
   import type { Snippet } from "svelte";
-  import { Archive, ArchiveRestore, ArrowRight, KeyRound, Link, LogIn, LogOut, Plus, Trash, UserPlus } from "@lucide/svelte";
+  import { Archive, ArchiveRestore, ArrowRight, KeyRound, Link, LogIn, LogOut, Plus, Trash, UserPlus, UserRound } from "@lucide/svelte";
   import { GAME_ID, LIMITS, VORLAGEN, type AboPlan, type Downloads, type System, type Template } from "@mrx/shared";
   import AppBar from "../ui/AppBar.svelte";
   import Button from "../ui/Button.svelte";
@@ -39,7 +39,7 @@
     /** Organisator-Konto: Anmeldung bzw. neu mit Gratis-Code (fehlt beides: nur Organisator-Passwort) */
     onkontologin?: (email: string, passwort: string) => Promise<void>;
     onkontoerstellen?: (email: string, passwort: string, code: string, plan: AboPlan) => Promise<void>;
-    /** Eigentümer hat das Abo für alle geöffnet: neues Konto auch ohne Gratis-Code */
+    /** Abo für alle offen: neues Konto mit Abo statt mit Gratis-Code (einen Code löst man dann unter „Mein Konto“ ein) */
     aboOffen?: boolean;
     /** Zeile „Angemeldet als …“ */
     wer?: string;
@@ -148,7 +148,7 @@
     loginError = undefined;
     try {
       if (art === "konto") await onkontologin?.(email.trim(), loginPw);
-      else if (art === "neu") await onkontoerstellen?.(email.trim(), loginPw, kontoCode.trim(), plan);
+      else if (art === "neu") await onkontoerstellen?.(email.trim(), loginPw, aboOffen ? "" : kontoCode.trim(), plan);
       else if (setupMode) await onsetup(setupSecret.trim(), loginPw);
       else await onlogin(loginPw);
       loginPw = setupSecret = kontoCode = "";
@@ -201,7 +201,7 @@
             void login();
           }}
         >
-          <p>{T.verwaltung.nurOrganisator}</p>
+          {#if art !== "neu"}<p>{T.verwaltung.nurOrganisator}</p>{/if}
           {#if art === "organisator"}
             {#if setupMode}
               <Banner tone="info">{T.verwaltung.setupHinweis}</Banner>
@@ -223,18 +223,25 @@
               disabled={setupMode ? !setupSecret.trim() || loginPw.length < MIN_PW : !loginPw}
               >{setupMode ? T.verwaltung.festlegen : T.verwaltung.anmelden}</Button
             >
-            <button type="button" class="linkish" onclick={() => ((setupMode = !setupMode), (loginError = undefined))}
-              >{setupMode ? T.verwaltung.zurueckZumLogin : T.verwaltung.ersteinrichtung}</button
-            >
-            {#if onkontologin}<button type="button" class="linkish" onclick={() => ((art = "konto"), (loginError = undefined))}
-                >{T.konto.mitKonto}</button
-              >{/if}
+            <div class="andere">
+              {#if onkontologin}<Button
+                  variant="secondary"
+                  size="m"
+                  block
+                  type="button"
+                  icon={UserRound}
+                  onclick={() => ((art = "konto"), (loginError = undefined))}>{T.konto.mitKonto}</Button
+                >{/if}
+              <Button variant="ghost" size="m" block type="button" onclick={() => ((setupMode = !setupMode), (loginError = undefined))}
+                >{setupMode ? T.verwaltung.zurueckZumLogin : T.verwaltung.ersteinrichtung}</Button
+              >
+            </div>
           {:else}
+            {#if art === "neu" && aboOffen}<AboWahl bind:plan />{/if}
             <TextField label={T.konto.email} type="email" bind:value={email} autocomplete="username" autocapitalize="none" />
-            {#if art === "neu"}
-              {#if aboOffen && !kontoCode.trim()}<AboWahl bind:plan />{/if}
+            {#if art === "neu" && !aboOffen}
               <TextField
-                label={aboOffen ? T.abo.codeOptional : T.konto.code}
+                label={T.konto.code}
                 bind:value={kontoCode}
                 hint={T.konto.codeHinweis}
                 autocomplete="off"
@@ -258,19 +265,26 @@
               disabled={!email.includes("@") || (art === "neu" ? loginPw.length < MIN_PW || (!aboOffen && !kontoCode.trim()) : !loginPw)}
               >{art === "neu" ? T.konto.erstellen : T.konto.anmelden}</Button
             >
-            {#if art === "konto"}
-              <p class="muted">{T.konto.vergessen}</p>
-              <button type="button" class="linkish" onclick={() => ((art = "neu"), (loginError = undefined))}
-                >{aboOffen ? T.abo.starten : T.konto.zumErstellen}</button
+            {#if art === "konto"}<p class="muted">{T.konto.vergessen}</p>{/if}
+            <div class="andere">
+              <Button
+                variant="secondary"
+                size="m"
+                block
+                type="button"
+                icon={art === "konto" ? UserPlus : LogIn}
+                onclick={() => ((art = art === "konto" ? "neu" : "konto"), (loginError = undefined))}
+                >{art === "neu" ? T.konto.zumAnmelden : aboOffen ? T.abo.starten : T.konto.zumErstellen}</Button
               >
-            {:else}
-              <button type="button" class="linkish" onclick={() => ((art = "konto"), (loginError = undefined))}
-                >{T.konto.zumAnmelden}</button
+              <Button
+                variant="ghost"
+                size="m"
+                block
+                type="button"
+                icon={KeyRound}
+                onclick={() => ((art = "organisator"), (loginError = undefined))}>{T.konto.mitOrganisatorPw}</Button
               >
-            {/if}
-            <button type="button" class="linkish" onclick={() => ((art = "organisator"), (loginError = undefined))}
-              >{T.konto.mitOrganisatorPw}</button
-            >
+            </div>
           {/if}
         </form>
       </Card>
@@ -398,16 +412,13 @@
     gap: var(--sp-3);
     max-width: 420px;
   }
-  .linkish {
-    justify-self: start;
-    background: none;
-    border: 0;
-    padding: var(--sp-2) 0;
-    color: var(--accent);
-    font: inherit;
-    text-decoration: underline;
-    cursor: pointer;
-    min-height: 44px;
+  /* andere Wege hinein – abgesetzt vom Hauptknopf */
+  .andere {
+    display: grid;
+    gap: var(--sp-2);
+    margin-top: var(--sp-2);
+    padding-top: var(--sp-4);
+    border-top: 1px solid var(--line);
   }
   .who {
     display: flex;

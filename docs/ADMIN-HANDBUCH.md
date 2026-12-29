@@ -25,7 +25,7 @@ ersetzen. Alle Bilder: [`docs/screens/`](screens/) (hell, dunkel und Sonnen-Modu
 ### 1.1 Spiel anlegen (Organisator)
 
 1. `https://mister-x.mr-x-ooe.workers.dev/#/verwaltung` öffnen und anmelden: mit **E-Mail und Passwort** deines
-   Organisator-Kontos oder als Eigentümer über **„Mit Organisator-Passwort anmelden“**.
+   Organisator-Kontos oder als Eigentümer über **„Als Eigentümer anmelden“**.
 2. **Neues Spiel** → Name (z. B. „Agent Nobody Linz 2027“), Spiel-Code (wird vorgeschlagen, z. B. `linz-2027`),
    Vorlage **Linz Innenstadt**, **Steyr**, **Wels** oder ein leeres Feld, **Admin-Passwort** für die Spielleitung
    (mindestens 8 Zeichen) → **Anlegen**.
@@ -33,8 +33,9 @@ ersetzen. Alle Bilder: [`docs/screens/`](screens/) (hell, dunkel und Sonnen-Modu
 
 ![Spiele verwalten](screens/hell/21-laptop.jpg)
 
-**Organisator-Konto (E-84):** Wer Spiele anlegen will, braucht ein Konto. In der Verwaltung **„Noch kein Konto? Mit
-Gratis-Code erstellen“** → E-Mail, Gratis-Code (bekommst du vom Betreiber der App) und Passwort (mindestens 10 Zeichen).
+**Organisator-Konto (E-84):** Wer Spiele anlegen will, braucht ein Konto. In der Verwaltung **„Gratis-Abo
+starten“** → Monats- oder Jahres-Abo wählen, E-Mail und Passwort (mindestens 10 Zeichen) eingeben → **Konto erstellen**.
+Hat der Betreiber das Abo für alle ausgeschaltet, steht dort **„Neues Konto mit Gratis-Code“**; den Code bekommst du von ihm.
 Mit einem Konto siehst du nur **deine eigenen** Spiele und Vorlagen. Unter **Mein Konto** steht, bis wann es gilt; dort
 löst du einen neuen Code ein (verlängert das Konto) und änderst dein Passwort. Ist das Konto abgelaufen, kannst du keine
 neuen Spiele anlegen – bestehende Spiele laufen weiter. Passwort vergessen: Der Betreiber setzt dir ein neues (die App
@@ -45,7 +46,7 @@ kostet es nichts, Zahlungsdaten werden nicht abgefragt. Das Abo verlängert sich
 Konto noch bis zum angezeigten Tag. Gilt es noch durch einen Code, beginnt das Abo erst danach.
 
 **Als Eigentümer** (Organisator-Passwort oder Eigentümer-Konto) siehst du alle Spiele und zusätzlich:
-- **Abo ohne Code erlauben** (Schalter bei den Gratis-Codes, anfangs aus): An – jeder kann auf der Anmeldeseite mit
+- **Abo ohne Code erlauben** (Schalter bei den Gratis-Codes, anfangs **an**): An – jeder kann auf der Anmeldeseite mit
   **„Gratis-Abo starten“** selbst ein Konto erstellen und Spiele anlegen. Aus – neue Konten brauchen einen Code;
   bestehende Konten und Abos laufen weiter. Tipp: vor eurem Spieltag ausschalten, denn fremde Spiele verbrauchen
   dasselbe Gratis-Kontingent bei Cloudflare.

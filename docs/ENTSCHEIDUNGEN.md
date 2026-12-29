@@ -1040,7 +1040,7 @@ von selbst verlängern, wechseln, kündigen), kosten in der Testphase aber 0 €
 - **Restzeit:** Gilt das Konto noch (Code, gekündigtes oder anderes Abo), beginnt das neue Abo erst danach. Ein
   unbegrenztes Konto braucht kein Abo.
 - **Wer:** Neue Konten brauchen weiter einen Gratis-Code (E-84). Der Eigentümer kann das mit dem Schalter **„Abo ohne
-  Code erlauben“** öffnen; er ist anfangs aus. Offen sind höchstens 5 neue Konten je IP-Adresse in 10 Minuten möglich.
+  Code erlauben“** öffnen; er war anfangs aus (seit E-88 an). Offen sind höchstens 5 neue Konten je IP-Adresse in 10 Minuten möglich.
 - **Gratis-Codes** beginnen jetzt mit `AGN-` statt `MRX-` (Rest der Umbenennung, E-86). Alte Codes gelten weiter.
 
 **Warum so:** Wunsch des Organisators: Solange die rechtlichen Fragen offen sind (Name, Gewerbe, Impressum, AGB), darf
@@ -1054,3 +1054,20 @@ der App. Sie enden, und man schließt neu ab.
 
 **Getestet:** `tests/konten.test.ts` (öffnen, Grenze je IP auch bei gleichzeitigen Anfragen, Verlängern, Kündigen,
 Wechseln, mit Code), `tests/e2e-konto.test.ts` (Ablauf in der App). Bildschirme in fünf Sprachen bei 360 px angesehen.
+
+### E-88 Abo für alle offen, Anmeldeseite ohne rote Links
+**Entscheidung:**
+- **Abo ohne Code ist jetzt der Standard:** Auf der Anmeldeseite steht **„Gratis-Abo starten“**. Man wählt Monat oder
+  Jahr, gibt E-Mail und Passwort ein und hat ein Konto. Der Eigentümer kann das mit „Abo ohne Code erlauben“
+  ausschalten, dann braucht es wieder einen Gratis-Code. Ist das Abo offen, fragt die Seite nicht nach einem Code; wer
+  einen hat, löst ihn danach unter „Mein Konto“ ein.
+- **Anmeldeseite:** Statt rot unterstrichener Links gibt es Knöpfe im Stil der übrigen App, mit einer Linie vom
+  Hauptknopf getrennt. Die Texte sind kürzer („Als Eigentümer anmelden“ statt „Mit Organisator-Passwort anmelden
+  (Eigentümer)“). Symbole in Knöpfen schrumpfen nicht mehr, wenn der Text umbricht.
+**Warum:** Wunsch des Organisators (Bildschirmfoto vom Handy): Das Abo fehlte auf der Seite, und die Links sahen billig
+aus. Das dunkle Rot war auf dunklem Grund auch schlecht zu lesen.
+**Bekannte Grenze:** Fremde Spiele verbrauchen dasselbe Gratis-Kontingent bei Cloudflare. Schutz: höchstens 5 neue Konten
+je IP in 10 Minuten und der Schalter – vor dem eigenen Spieltag ausschalten. E-Mail-Adressen werden nicht bestätigt,
+weil die App keine Mails verschickt.
+**Getestet:** `tests/konten.test.ts` (Standard offen, ausschalten), `tests/e2e-konto.test.ts` (beide Wege), alle
+Varianten der Anmeldeseite bei 360 px hell und dunkel angesehen.
