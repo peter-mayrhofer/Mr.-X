@@ -40,7 +40,15 @@ löst du einen neuen Code ein (verlängert das Konto) und änderst dein Passwort
 neuen Spiele anlegen – bestehende Spiele laufen weiter. Passwort vergessen: Der Betreiber setzt dir ein neues (die App
 verschickt keine Mails).
 
+**Abo (E-87):** Unter **Abo** wählst du **Monats-Abo** oder **Jahres-Abo** → **Für 0 € abschließen**. In der Testphase
+kostet es nichts, Zahlungsdaten werden nicht abgefragt. Das Abo verlängert sich von selbst; mit **Abo kündigen** gilt das
+Konto noch bis zum angezeigten Tag. Gilt es noch durch einen Code, beginnt das Abo erst danach.
+
 **Als Eigentümer** (Organisator-Passwort oder Eigentümer-Konto) siehst du alle Spiele und zusätzlich:
+- **Abo ohne Code erlauben** (Schalter bei den Gratis-Codes, anfangs aus): An – jeder kann auf der Anmeldeseite mit
+  **„Gratis-Abo starten“** selbst ein Konto erstellen und Spiele anlegen. Aus – neue Konten brauchen einen Code;
+  bestehende Konten und Abos laufen weiter. Tipp: vor eurem Spieltag ausschalten, denn fremde Spiele verbrauchen
+  dasselbe Gratis-Kontingent bei Cloudflare.
 - **Gratis-Codes:** wie oft einlösbar (z. B. 1 für eine Person, 20 für einen Verein) und Laufzeit (1, 3, 6, 12 Monate
   oder unbegrenzt) wählen → **Code erstellen** → **Kopieren** und weitergeben. Die Liste zeigt „x von y benutzt“; ein
   Code lässt sich sperren und wieder entsperren.

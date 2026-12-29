@@ -4,6 +4,7 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { ViteDevServer } from "vite";
 import { chromium, type Browser, type Page } from "playwright";
+import { ABO } from "@mrx/shared";
 import { T } from "../app/src/texte.ts";
 import { call, resetServer, startApp, SUPER_PW, superAdminToken } from "./helpers.ts";
 
@@ -59,7 +60,7 @@ describe("Organisator-Konten mit Gratis-Code", { timeout: 60_000 }, () => {
     await codes.getByRole("tab", { name: K.monate(3) }).click();
     await codes.getByRole("button", { name: K.codeErstellen }).click();
     code = (await codes.locator("code").first().innerText()).trim();
-    expect(code).toMatch(/^MRX-\w{4}-\w{4}$/);
+    expect(code).toMatch(/^AGN-\w{4}-\w{4}$/);
     expect(await codes.locator("li").first().innerText()).toContain(K.benutzt(0, 1));
   });
 
@@ -103,6 +104,38 @@ describe("Organisator-Konten mit Gratis-Code", { timeout: 60_000 }, () => {
     await verein.getByLabel(K.passwort, { exact: true }).fill("vereinsheim-2026");
     await verein.getByRole("button", { name: K.anmelden, exact: true }).click();
     await verein.getByText(K.angemeldetAls(VEREIN)).waitFor();
+  });
+
+  it("Abo (E-87): abschließen für 0 €, kündigen", async () => {
+    const k = karte(verein, T.abo.titel);
+    await k.getByRole("tab", { name: T.abo.plan.jahr }).click();
+    await k.getByText(T.abo.preis.jahr(ABO.jahr.preis)).waitFor();
+    await k.getByRole("button", { name: T.abo.abschliessen }).click();
+    await verein.getByText(T.abo.abgeschlossen).waitFor();
+    const mein = karte(verein, K.meinKonto);
+    await mein.getByText(/verlängert sich am .* für 0 €/).waitFor();
+    await k.getByRole("button", { name: T.abo.kuendigen }).click();
+    await verein.getByRole("dialog").getByRole("button", { name: T.abo.kuendigen }).click();
+    await mein.getByText(/Jahres-Abo gekündigt/).waitFor();
+    // wieder abschließbar
+    await k.getByRole("button", { name: T.abo.abschliessen }).waitFor();
+  });
+
+  it("Abo für alle öffnen: Konto ohne Code erstellen", async () => {
+    const neu = await seite();
+    // noch zu: nur mit Code
+    await neu.getByRole("button", { name: K.zumErstellen }).waitFor();
+    await karte(eig, K.codes).getByRole("switch", { name: T.abo.offen }).check();
+    await eig.getByText(K.gespeichert).first().waitFor();
+    await neu.reload();
+    await neu.getByRole("button", { name: T.abo.starten }).click();
+    await neu.getByLabel(K.email).fill("neu@beispiel.at");
+    await neu.getByLabel(K.passwort, { exact: true }).fill("vereinsheim-2026");
+    await neu.getByRole("button", { name: K.erstellen, exact: true }).click();
+    await karte(neu, K.meinKonto)
+      .getByText(/Monats-Abo · verlängert sich am/)
+      .waitFor();
+    await neu.close();
   });
 
   it("am Handy (360 px): Seite nie breiter als der Bildschirm – auch mit langer E-Mail-Adresse", async () => {

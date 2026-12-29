@@ -937,8 +937,7 @@ export default {
     email: "Email",
     passwort: "Password",
     code: "Free code",
-    codeHinweis:
-      "You get the code from the app's operator. It counts as a 100 % discount – accounts will later be available as a subscription.",
+    codeHinweis: "You get the code from the app's operator. It counts as a 100 % discount.",
     anmelden: "Log in",
     erstellen: "Create account",
     falsch: "Wrong email or password.",
@@ -952,7 +951,8 @@ export default {
     meinKonto: "My account",
     gueltigBis: (datum) => `Valid until ${datum}`,
     unbegrenzt: "Valid indefinitely",
-    abgelaufen: "The account has expired. Existing games keep running – to create new games, please redeem a new code.",
+    abgelaufen:
+      "The account has expired. Existing games keep running – to create new games, please take out a subscription or redeem a code.",
     einloesen: "Redeem code",
     eingeloest: "Code redeemed – the account has been extended.",
     passwortAendern: "Change password",
@@ -988,6 +988,30 @@ export default {
     eigentuemerKonto: "Create owner account",
     eigentuemerHinweis: "Lets you log in with email and password – with the same rights as the organiser password.",
     eigentuemerAngelegt: "Owner account created",
+  },
+
+  abo: {
+    titel: "Subscription",
+    plan: { monat: "Monthly plan", jahr: "Yearly plan" },
+    preis: {
+      monat: (euro) => `€0 now (test phase) – later €${euro} per month`,
+      jahr: (euro) => `€0 now (test phase) – later €${euro} per year`,
+    },
+    hinweis:
+      "You pay nothing and enter no payment details. The free subscription never becomes a paid one by itself – you will be asked first.",
+    abschliessen: "Subscribe for €0",
+    abgeschlossen: "Subscribed – it costs nothing",
+    wechseln: "Change subscription",
+    laeuft: (plan, datum) => `${plan} · renews on ${datum} for €0`,
+    gekuendigt: (plan, datum) => `${plan} cancelled · still valid until ${datum}`,
+    kuendigen: "Cancel subscription",
+    kuendigenFrage: (datum) =>
+      `Your account is valid until ${datum}. After that, existing games keep running, but you can't create new ones.`,
+    kuendigenOk: "Subscription cancelled",
+    starten: "No account yet? Start a free subscription",
+    codeOptional: "Free code (if you have one)",
+    offen: "Allow subscribing without a code",
+    offenHinweis: "On: anyone can create an account with a subscription (€0) and games without a free code. Off: new accounts need a code.",
   },
 
   verwaltung: {
@@ -1087,7 +1111,7 @@ export default {
     tooLate: "Too late – undo only works right after the handover.",
     archived: "This game has been archived. For a new game please use the new QR code.",
     badCode: "The code is wrong, blocked or already used up.",
-    expired: "The account has expired. Please redeem a new code under “My account”.",
+    expired: "The account has expired. Please take out a subscription or redeem a new code in the administration.",
     emailTaken: "There is already an account for this email.",
     network: "No connection to the server. Please try again.",
   },
@@ -1106,7 +1130,7 @@ export default {
       },
       {
         titel: "Which data?",
-        text: "Your team name, or the first name for referees and organisers; during the game your phone's location (position, accuracy, direction, battery level); chat messages; which notifications you want. No email address, no phone number, no account. Only those who create games as organisers have an account: email address, password (only as a checksum) and how long the account is valid. After a wrong password, a checksum of the IP address is stored for at most 10 minutes to protect against password guessing. If something goes wrong in the app, a technical error message (with device type and app version) goes into the organisers' log.",
+        text: "Your team name, or the first name for referees and organisers; during the game your phone's location (position, accuracy, direction, battery level); chat messages; which notifications you want. No email address, no phone number, no account. Only those who create games as organisers have an account: email address, password (only as a checksum), how long the account is valid and which subscription it has (no payment data – the subscription is free). After a wrong password, a checksum of the IP address is stored for at most 10 minutes to protect against password guessing. If something goes wrong in the app, a technical error message (with device type and app version) goes into the organisers' log.",
       },
       {
         titel: "What for?",

@@ -953,8 +953,7 @@ export default {
     email: "E-mail",
     passwort: "Password",
     code: "Codice gratuito",
-    codeHinweis:
-      "Il codice ve lo dà chi gestisce l'app. Vale come sconto del 100 % – più avanti gli account saranno disponibili in abbonamento.",
+    codeHinweis: "Il codice ve lo dà chi gestisce l'app. Vale come sconto del 100 %.",
     anmelden: "Accedi",
     erstellen: "Crea account",
     falsch: "E-mail o password errate.",
@@ -968,7 +967,7 @@ export default {
     meinKonto: "Il mio account",
     gueltigBis: (datum) => `Valido fino al ${datum}`,
     unbegrenzt: "Valido senza limiti",
-    abgelaufen: "L'account è scaduto. I giochi esistenti continuano – per creare nuovi giochi riscatta un nuovo codice.",
+    abgelaufen: "L'account è scaduto. I giochi esistenti continuano – per creare nuovi giochi attiva un abbonamento o riscatta un codice.",
     einloesen: "Riscatta codice",
     eingeloest: "Codice riscattato – l'account è stato prolungato.",
     passwortAendern: "Cambia password",
@@ -1004,6 +1003,31 @@ export default {
     eigentuemerKonto: "Crea account proprietario",
     eigentuemerHinweis: "Così accedi con e-mail e password – con gli stessi diritti della password dell'organizzatore.",
     eigentuemerAngelegt: "Account proprietario creato",
+  },
+
+  abo: {
+    titel: "Abbonamento",
+    plan: { monat: "Piano mensile", jahr: "Piano annuale" },
+    preis: {
+      monat: (euro) => `Ora 0 € (fase di prova) – in seguito ${euro} € al mese`,
+      jahr: (euro) => `Ora 0 € (fase di prova) – in seguito ${euro} € all'anno`,
+    },
+    hinweis:
+      "Non paghi nulla e non inserisci dati di pagamento. L'abbonamento gratuito non diventa mai a pagamento da solo – prima ti verrà chiesto.",
+    abschliessen: "Abbonati per 0 €",
+    abgeschlossen: "Abbonamento attivato – non costa nulla",
+    wechseln: "Cambia abbonamento",
+    laeuft: (plan, datum) => `${plan} · si rinnova il ${datum} per 0 €`,
+    gekuendigt: (plan, datum) => `${plan} disdetto · valido ancora fino al ${datum}`,
+    kuendigen: "Disdici abbonamento",
+    kuendigenFrage: (datum) =>
+      `Il tuo account è valido fino al ${datum}. Dopo, i giochi esistenti continuano, ma non puoi crearne di nuovi.`,
+    kuendigenOk: "Abbonamento disdetto",
+    starten: "Non hai ancora un account? Inizia un abbonamento gratuito",
+    codeOptional: "Codice gratuito (se ce l'hai)",
+    offen: "Consenti abbonamento senza codice",
+    offenHinweis:
+      "Attivo: chiunque può creare senza codice un account con abbonamento (0 €) e giochi. Disattivo: i nuovi account hanno bisogno di un codice.",
   },
 
   verwaltung: {
@@ -1105,7 +1129,7 @@ export default {
     tooLate: "Troppo tardi – si può annullare solo subito dopo il passaggio.",
     archived: "Questo gioco è archiviato. Per un nuovo gioco usate il nuovo codice QR.",
     badCode: "Il codice non è corretto, è bloccato o è già esaurito.",
-    expired: "L'account è scaduto. Riscatta un nuovo codice in «Il mio account».",
+    expired: "L'account è scaduto. Attiva un abbonamento o riscatta un nuovo codice nell'amministrazione.",
     emailTaken: "Esiste già un account per questa e-mail.",
     network: "Nessuna connessione al server. Riprovate.",
   },
@@ -1124,7 +1148,7 @@ export default {
       },
       {
         titel: "Quali dati?",
-        text: "Il nome della vostra squadra oppure, per arbitri e organizzazione, il nome; durante il gioco la posizione del telefono (posizione, precisione, direzione, livello della batteria); i messaggi della chat; quali notifiche volete. Niente indirizzo e-mail, niente numero di telefono, nessun account. Solo chi crea giochi come organizzatore ha un account: indirizzo e-mail, password (solo come somma di controllo) e per quanto tempo l'account è valido. Dopo una password sbagliata viene salvata per al massimo 10 minuti una somma di controllo dell'indirizzo IP, per proteggere dai tentativi di indovinare la password. Se nell'app qualcosa va storto, un messaggio di errore tecnico (con tipo di dispositivo e versione dell'app) finisce nel registro dell'organizzazione.",
+        text: "Il nome della vostra squadra oppure, per arbitri e organizzazione, il nome; durante il gioco la posizione del telefono (posizione, precisione, direzione, livello della batteria); i messaggi della chat; quali notifiche volete. Niente indirizzo e-mail, niente numero di telefono, nessun account. Solo chi crea giochi come organizzatore ha un account: indirizzo e-mail, password (solo come somma di controllo), per quanto tempo l'account è valido e quale abbonamento ha (nessun dato di pagamento – l'abbonamento è gratuito). Dopo una password sbagliata viene salvata per al massimo 10 minuti una somma di controllo dell'indirizzo IP, per proteggere dai tentativi di indovinare la password. Se nell'app qualcosa va storto, un messaggio di errore tecnico (con tipo di dispositivo e versione dell'app) finisce nel registro dell'organizzazione.",
       },
       {
         titel: "Per cosa?",

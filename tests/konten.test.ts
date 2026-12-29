@@ -1,5 +1,5 @@
 // Organisator-Konten (E-84): mit Gratis-Code erstellen, Anmeldung mit E-Mail + Passwort, nur eigene Spiele und Vorlagen,
-// Ablauf und Verlängern, Verwaltung durch den Eigentümer (Codes, Konten, Eigentümer-Konto).
+// Ablauf und Verlängern, Abo (E-87), Verwaltung durch den Eigentümer (Codes, Konten, Eigentümer-Konto).
 import { beforeAll, describe, expect, it } from "vitest";
 import { call, join, kontoAendern, reason, resetServer, SUPER_PW, superAdminToken, val } from "./helpers.ts";
 
@@ -33,7 +33,7 @@ describe("Gratis-Codes", () => {
     expect(reason(await call(eig, { action: "codeErstellen", max: 0, monate: 3 }))).toBe("invalid");
     expect(reason(await call(eig, { action: "codeErstellen", max: 1, monate: 2 }))).toBe("invalid");
     codeA = await code(2, 3);
-    expect(codeA).toMatch(/^MRX-[2-9A-HJ-NP-Z]{4}-[2-9A-HJ-NP-Z]{4}$/);
+    expect(codeA).toMatch(/^AGN-[2-9A-HJ-NP-Z]{4}-[2-9A-HJ-NP-Z]{4}$/);
   });
 
   it("Konto erstellen: gilt so lange wie der Code sagt, Code wird mitgezählt", async () => {
@@ -173,6 +173,81 @@ describe("Ablauf und Verlängern", () => {
   });
 });
 
+describe("Abo (E-87)", () => {
+  const abo = async (token: string) =>
+    (await ok(token, { action: "kontoInfo" })).konto as { bisAt: number | null; abo: { plan: string; gekuendigt: boolean } | null };
+  const TAG = 24 * 3600_000;
+  let c = "";
+
+  it("ohne Code nur, wenn der Eigentümer es öffnet", async () => {
+    const neu = { action: "kontoErstellen", email: "abo@beispiel.at", passwort: PW, plan: "monat" };
+    expect(await ok(null, { action: "aboStand" })).toEqual({ offen: false });
+    expect(reason(await call(null, neu, "198.51.100.90"))).toBe("badCode");
+    expect(reason(await call(a, { action: "aboOeffnen", offen: true }))).toBe("forbidden");
+    expect(reason(await call(null, { action: "aboOeffnen", offen: true }))).toBe("forbidden");
+    await ok(eig, { action: "aboOeffnen", offen: true });
+    expect(await ok(null, { action: "aboStand" })).toEqual({ offen: true });
+    expect(reason(await call(null, { ...neu, plan: "ewig" }, "198.51.100.91"))).toBe("invalid");
+    expect(reason(await call(null, { ...neu, plan: "toString" }, "198.51.100.91"))).toBe("invalid");
+    c = (await ok(null, neu, "198.51.100.91")).token as string;
+    const i = await abo(c);
+    expect(i.abo).toMatchObject({ plan: "monat", gekuendigt: false });
+    expect(i.bisAt! - Date.now()).toBeGreaterThan(27 * TAG);
+    expect(i.bisAt! - Date.now()).toBeLessThan(32 * TAG);
+    // falscher Code bleibt falsch, auch wenn es ohne ginge
+    expect(reason(await erstellen("abo2@beispiel.at", "AGN-AAAA-AAAA", "198.51.100.92"))).toBe("badCode");
+  });
+
+  it("höchstens 5 neue Konten ohne Code je IP – auch gleichzeitig", async () => {
+    const r = await Promise.all(
+      Array.from({ length: 8 }, (_, i) =>
+        call(null, { action: "kontoErstellen", email: `viele${i}@beispiel.at`, passwort: PW, plan: "jahr" }, "198.51.100.93"),
+      ),
+    );
+    expect(r.filter((x) => !x.error)).toHaveLength(5);
+    expect(r.filter((x) => reason(x) === "tooMany")).toHaveLength(3);
+    await ok(eig, { action: "aboOeffnen", offen: false });
+  });
+
+  it("verlängert sich von selbst", async () => {
+    // vom 31. Jänner 2020 an: am Monatsende auf den letzten Tag, nie in den übernächsten Monat (dann wäre es der 1.–3.)
+    await kontoAendern("abo@beispiel.at", { bisAt: Date.UTC(2020, 0, 31, 12) });
+    expect(new Date((await abo(c)).bisAt!).getUTCDate()).toBe(28);
+    await kontoAendern("abo@beispiel.at", { bisAt: Date.now() - 40 * TAG });
+    const i = await abo(c);
+    expect(i.bisAt).toBeGreaterThan(Date.now());
+    expect(i.bisAt! - Date.now()).toBeLessThan(32 * TAG);
+    expect((await spiel(c, "abo-1")).error).toBeUndefined();
+  });
+
+  it("gekündigt: gilt bis zum Ende, dann abgelaufen; neu abschließen verschenkt keine Zeit", async () => {
+    const bis = (await abo(c)).bisAt!;
+    await ok(c, { action: "aboKuendigen" });
+    expect(await abo(c)).toMatchObject({ bisAt: bis, abo: { gekuendigt: true } });
+    // solange es noch gilt: neues Abo beginnt erst danach
+    await ok(c, { action: "aboAbschliessen", plan: "jahr" });
+    expect(await abo(c)).toMatchObject({ bisAt: bis, abo: { plan: "jahr", gekuendigt: false } });
+    await ok(c, { action: "aboKuendigen" });
+    await kontoAendern("abo@beispiel.at", { bisAt: Date.now() - 1000 });
+    expect(reason(await spiel(c, "abo-2"))).toBe("expired");
+    await ok(c, { action: "aboAbschliessen", plan: "jahr" });
+    expect((await abo(c)).bisAt! - Date.now()).toBeGreaterThan(364 * TAG);
+    expect((await spiel(c, "abo-2")).error).toBeUndefined();
+  });
+
+  it("Code im laufenden Abo verlängert; ein unbegrenzter Code ersetzt das Abo", async () => {
+    const bis = (await abo(c)).bisAt!;
+    await ok(c, { action: "codeEinloesen", code: await code(1, 1) });
+    const i = await abo(c);
+    expect(i.bisAt! - bis).toBeGreaterThan(27 * TAG);
+    expect(i.abo).toMatchObject({ plan: "jahr", gekuendigt: false });
+    await ok(c, { action: "codeEinloesen", code: await code(1, 0) });
+    expect(await abo(c)).toMatchObject({ bisAt: null, abo: null });
+    expect(reason(await call(c, { action: "aboAbschliessen", plan: "jahr" }))).toBe("invalid");
+    expect(reason(await call(null, { action: "aboAbschliessen", plan: "jahr" }))).toBe("unauthenticated");
+  });
+});
+
 describe("Verwaltung durch den Eigentümer", () => {
   it("Organisator-Passwort: kein Konto, aber Eigentümer", async () =>
     expect(await ok(eig, { action: "kontoInfo" })).toEqual({ konto: null, eigentuemer: true }));
@@ -182,7 +257,7 @@ describe("Verwaltung durch den Eigentümer", () => {
     await ok(eig, { action: "eigentuemerAnlegen", email: "peter@beispiel.at", passwort: PW });
     const p = (await ok(null, { action: "kontoLogin", email: "peter@beispiel.at", passwort: PW })).token as string;
     expect(await ok(p, { action: "kontoInfo" })).toMatchObject({ eigentuemer: true, konto: { rolle: "eigentuemer", bisAt: null } });
-    expect(await spiele(p)).toEqual(["eigentuemer-1", "verein-a-1", "verein-a-2", "verein-b-1"]);
+    expect(await spiele(p)).toEqual(["abo-1", "abo-2", "eigentuemer-1", "verein-a-1", "verein-a-2", "verein-b-1"]);
     expect(typeof (await code(1, 12))).toBe("string");
     // sich selbst sperren/löschen/Passwort setzen nur unter „Mein Konto“ (E-85)
     const ich = ((await ok(p, { action: "kontoInfo" })).konto as { id: string }).id;

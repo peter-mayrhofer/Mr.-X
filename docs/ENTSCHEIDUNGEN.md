@@ -923,7 +923,8 @@ Meldung, neuer Agent Nobody flieht), `tests/e2e-uebung.test.ts` (Computer-Team f
   mit einem **Gratis-Code** (100 % Rabatt) des Eigentümers; später sollen Konten ein Abo werden.
 - **Codes:** Der Eigentümer wählt je Code, wie oft er eingelöst werden darf (1–1000) und wie lange ein Konto damit gilt
   (1, 3, 6, 12 Monate oder unbegrenzt). Einlösen in einem bestehenden Konto verlängert es (ab dem bisherigen Ende);
-  jeden Code nur einmal pro Konto. Codes lassen sich sperren. Format `MRX-XXXX-XXXX` ohne 0/O/1/I.
+  jeden Code nur einmal pro Konto. Codes lassen sich sperren. Format `AGN-XXXX-XXXX`
+  (bis E-86 `MRX-…`, diese gelten weiter) ohne 0/O/1/I.
 - **Konten und Codes** liegen in der Zentrale (ein Durable Object): Einlösen ist dort nur Speicherzugriff hintereinander,
   darum wird ein Code nie öfter benutzt als erlaubt. Passwörter wie bisher als PBKDF2-Hash; 5 Fehlversuche (Anmeldung,
   falscher Code) je IP in 10 Min. Gleich lange Prüfung für unbekannte E-Mails.
@@ -1027,3 +1028,29 @@ Abos den Namen trotzdem beim Patentamt oder bei einem Markenanwalt prüfen lasse
 - Alle Tests, angepasst auf die neuen Texte.
 - Startseite mit Animation, Urkunde und Druckblatt per Bildschirmfoto angesehen.
 - Die Handy-Prüfung aller Bildschirme in fünf Sprachen bei 360 px (`tests/e2e-handy.test.ts`).
+
+### E-87 Abo für Organisator-Konten – vorerst für 0 €
+**Entscheidung:** Es gibt ein **Monats-Abo** und ein **Jahres-Abo**. Sie laufen schon wie ein echtes Abo (abschließen,
+von selbst verlängern, wechseln, kündigen), kosten in der Testphase aber 0 €. Es werden keine Zahlungsdaten abgefragt.
+- **Preis:** Angezeigt wird „Jetzt 0 € (Testphase) – später 9 € im Monat“ bzw. „90 € im Jahr“. Die Beträge stehen an
+  einer Stelle (`ABO` in `shared/src/api.ts`) und sind ein Vorschlag, bis der Organisator sie festlegt. Kein
+  durchgestrichener „Statt-Preis“, weil dieser Preis nie verlangt wurde.
+- **Verlängern:** Beim Lesen gerechnet (`giltBis` in `server/src/zentrale.ts`), nicht über einen Zeitplan. So kann keine
+  Verlängerung ausfallen.
+- **Restzeit:** Gilt das Konto noch (Code, gekündigtes oder anderes Abo), beginnt das neue Abo erst danach. Ein
+  unbegrenztes Konto braucht kein Abo.
+- **Wer:** Neue Konten brauchen weiter einen Gratis-Code (E-84). Der Eigentümer kann das mit dem Schalter **„Abo ohne
+  Code erlauben“** öffnen; er ist anfangs aus. Offen sind höchstens 5 neue Konten je IP-Adresse in 10 Minuten möglich.
+- **Gratis-Codes** beginnen jetzt mit `AGN-` statt `MRX-` (Rest der Umbenennung, E-86). Alte Codes gelten weiter.
+
+**Warum so:** Wunsch des Organisators: Solange die rechtlichen Fragen offen sind (Name, Gewerbe, Impressum, AGB), darf
+nichts kosten. Der Ablauf soll aber schon fertig sein. Der Schalter ist anfangs aus, weil fremde Spiele dasselbe
+Gratis-Kontingent bei Cloudflare verbrauchen wie der eigene Spieltag.
+
+**Wenn das Bezahlen kommt:** Es fehlt nur noch die Zahlung selbst: ein Zahlungsanbieter, der Bestellknopf mit
+Zahlungspflicht, Rechnungen, AGB und Widerruf. `aboAbschliessen` leitet dann zum Anbieter, und `giltBis` verlängert erst
+nach dessen Bestätigung. **Bestehende Gratis-Abos dürfen nie von selbst kostenpflichtig werden** – das versprechen wir in
+der App. Sie enden, und man schließt neu ab.
+
+**Getestet:** `tests/konten.test.ts` (öffnen, Grenze je IP auch bei gleichzeitigen Anfragen, Verlängern, Kündigen,
+Wechseln, mit Code), `tests/e2e-konto.test.ts` (Ablauf in der App). Bildschirme in fünf Sprachen bei 360 px angesehen.

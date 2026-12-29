@@ -17,8 +17,8 @@ das Großbild zeigt die Jagd am Beamer.
   Durchsagen mit Vorlagen, Sammelruf, Warnungen (Akku, Funkstille, Übergabe prüfen), Teams und Zugänge, Protokoll,
   Probelauf mit Übungsspiel (Computer-Teams gehen auf Straßen, suchen und fangen), Spiel-Vorlagen, Bonus-Posten,
   Spieltag-Checkliste, Tabelle der Teams.
-- **Organisatoren:** Verwaltung mit eigenem Konto (E-Mail + Passwort, erstellt mit einem Gratis-Code des Eigentümers –
-  später als Abo), nur die eigenen Spiele und Vorlagen; der Eigentümer verwaltet Codes und Konten.
+- **Organisatoren:** Verwaltung mit eigenem Konto (E-Mail + Passwort, erstellt mit einem Gratis-Code des Eigentümers;
+  Monats- oder Jahres-Abo, in der Testphase 0 €), nur die eigenen Spiele und Vorlagen; der Eigentümer verwaltet Codes und Konten.
 - **Großbild** für den Beamer, **Archiv** mit Wiederholung aller Teams, Wärmekarte und Video, **GPS-Tracker**
   (OsmAnd/Traccar) als Standortquelle.
 - **Benachrichtigungen** über Web Push und die Android-App, auch bei ausgeschaltetem Bildschirm.

@@ -1066,7 +1066,7 @@ export const T = {
     tooLate: "Zu spät – Rückgängig geht nur kurz nach der Übergabe.",
     archived: "Dieses Spiel ist archiviert. Für ein neues Spiel bitte den neuen QR-Code verwenden.",
     badCode: "Der Code stimmt nicht, ist gesperrt oder schon aufgebraucht.",
-    expired: "Das Konto ist abgelaufen. Bitte unter „Mein Konto“ einen neuen Code einlösen.",
+    expired: "Das Konto ist abgelaufen. Bitte in der Verwaltung ein Abo abschließen oder einen neuen Code einlösen.",
     emailTaken: "Für diese E-Mail gibt es schon ein Konto.",
     network: "Keine Verbindung zum Server. Bitte nochmal versuchen.",
   },
@@ -1081,7 +1081,7 @@ export const T = {
     email: "E-Mail",
     passwort: "Passwort",
     code: "Gratis-Code",
-    codeHinweis: "Den Code bekommt ihr vom Betreiber der App. Er gilt als 100 % Rabatt – später gibt es Konten als Abo.",
+    codeHinweis: "Den Code bekommt ihr vom Betreiber der App. Er gilt als 100 % Rabatt.",
     anmelden: "Anmelden",
     erstellen: "Konto erstellen",
     falsch: "E-Mail oder Passwort falsch.",
@@ -1095,7 +1095,8 @@ export const T = {
     meinKonto: "Mein Konto",
     gueltigBis: (datum: string) => `Gültig bis ${datum}`,
     unbegrenzt: "Unbegrenzt gültig",
-    abgelaufen: "Das Konto ist abgelaufen. Bestehende Spiele laufen weiter – für neue Spiele bitte einen neuen Code einlösen.",
+    abgelaufen:
+      "Das Konto ist abgelaufen. Bestehende Spiele laufen weiter – für neue Spiele bitte ein Abo abschließen oder einen Code einlösen.",
     einloesen: "Code einlösen",
     eingeloest: "Code eingelöst – das Konto ist verlängert.",
     passwortAendern: "Passwort ändern",
@@ -1133,6 +1134,32 @@ export const T = {
     eigentuemerAngelegt: "Eigentümer-Konto angelegt",
   },
 
+  /** Abo der Organisator-Konten (E-87) – Preise in shared/api.ts (ABO) */
+  abo: {
+    titel: "Abo",
+    plan: { monat: "Monats-Abo", jahr: "Jahres-Abo" },
+    preis: {
+      monat: (euro: number) => `Jetzt 0 € (Testphase) – später ${euro} € im Monat`,
+      jahr: (euro: number) => `Jetzt 0 € (Testphase) – später ${euro} € im Jahr`,
+    },
+    hinweis:
+      "Du zahlst nichts und gibst keine Zahlungsdaten an. Das Gratis-Abo wird nie von selbst kostenpflichtig – vorher wirst du gefragt.",
+    abschliessen: "Für 0 € abschließen",
+    abgeschlossen: "Abo abgeschlossen – kostet nichts",
+    wechseln: "Abo wechseln",
+    laeuft: (plan: string, datum: string) => `${plan} · verlängert sich am ${datum} für 0 €`,
+    gekuendigt: (plan: string, datum: string) => `${plan} gekündigt · gilt noch bis ${datum}`,
+    kuendigen: "Abo kündigen",
+    kuendigenFrage: (datum: string) =>
+      `Dein Konto gilt noch bis ${datum}. Danach laufen bestehende Spiele weiter, neue kannst du nicht mehr anlegen.`,
+    kuendigenOk: "Abo gekündigt",
+    starten: "Noch kein Konto? Gratis-Abo starten",
+    codeOptional: "Gratis-Code (falls vorhanden)",
+    offen: "Abo ohne Code erlauben",
+    offenHinweis:
+      "An: Jeder kann ohne Gratis-Code ein Konto mit Abo (0 €) erstellen und Spiele anlegen. Aus: Neue Konten brauchen einen Code.",
+  },
+
   verwaltung: {
     anmelden: "Anmelden",
     nurOrganisator: "Diese Seite ist nur für den Organisator.",
@@ -1164,7 +1191,7 @@ export const T = {
       },
       {
         titel: "Welche Daten?",
-        text: "Euer Teamname bzw. bei Schiris und Spielleitung der Vorname; während des Spiels der Standort des Handys (Position, Genauigkeit, Richtung, Akkustand); Chat-Nachrichten; welche Benachrichtigungen ihr wollt. Keine E-Mail-Adresse, keine Telefonnummer, kein Konto. Nur wer als Organisator Spiele anlegt, hat ein Konto: E-Mail-Adresse, Passwort (nur als Prüfsumme) und wie lange das Konto gilt. Nach einem falschen Passwort wird zum Schutz vor Passwort-Raten eine Prüfsumme der IP-Adresse höchstens 10 Minuten lang gespeichert. Läuft in der App etwas schief, geht eine technische Fehlermeldung (mit Gerätetyp und App-Version) ins Protokoll der Spielleitung.",
+        text: "Euer Teamname bzw. bei Schiris und Spielleitung der Vorname; während des Spiels der Standort des Handys (Position, Genauigkeit, Richtung, Akkustand); Chat-Nachrichten; welche Benachrichtigungen ihr wollt. Keine E-Mail-Adresse, keine Telefonnummer, kein Konto. Nur wer als Organisator Spiele anlegt, hat ein Konto: E-Mail-Adresse, Passwort (nur als Prüfsumme), wie lange das Konto gilt und welches Abo es hat (keine Zahlungsdaten – das Abo ist gratis). Nach einem falschen Passwort wird zum Schutz vor Passwort-Raten eine Prüfsumme der IP-Adresse höchstens 10 Minuten lang gespeichert. Läuft in der App etwas schief, geht eine technische Fehlermeldung (mit Gerätetyp und App-Version) ins Protokoll der Spielleitung.",
       },
       {
         titel: "Wofür?",

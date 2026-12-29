@@ -946,8 +946,7 @@ export default {
     email: "Correo electrónico",
     passwort: "Contraseña",
     code: "Código gratuito",
-    codeHinweis:
-      "El código os lo da quien gestiona la app. Cuenta como un descuento del 100 %; más adelante las cuentas estarán disponibles como suscripción.",
+    codeHinweis: "El código os lo da quien gestiona la app. Cuenta como un descuento del 100 %.",
     anmelden: "Iniciar sesión",
     erstellen: "Crear cuenta",
     falsch: "Correo o contraseña incorrectos.",
@@ -961,7 +960,8 @@ export default {
     meinKonto: "Mi cuenta",
     gueltigBis: (datum) => `Válida hasta el ${datum}`,
     unbegrenzt: "Válida sin límite",
-    abgelaufen: "La cuenta ha caducado. Los juegos existentes siguen funcionando; para crear juegos nuevos, canjea un código nuevo.",
+    abgelaufen:
+      "La cuenta ha caducado. Los juegos existentes siguen funcionando; para crear juegos nuevos, contrata una suscripción o canjea un código.",
     einloesen: "Canjear código",
     eingeloest: "Código canjeado: la cuenta se ha prolongado.",
     passwortAendern: "Cambiar contraseña",
@@ -997,6 +997,30 @@ export default {
     eigentuemerKonto: "Crear cuenta de propietario",
     eigentuemerHinweis: "Así entras con correo y contraseña, con los mismos derechos que con la contraseña de organización.",
     eigentuemerAngelegt: "Cuenta de propietario creada",
+  },
+
+  abo: {
+    titel: "Suscripción",
+    plan: { monat: "Plan mensual", jahr: "Plan anual" },
+    preis: {
+      monat: (euro) => `Ahora 0 € (fase de prueba); más adelante ${euro} € al mes`,
+      jahr: (euro) => `Ahora 0 € (fase de prueba); más adelante ${euro} € al año`,
+    },
+    hinweis: "No pagas nada ni das datos de pago. La suscripción gratuita nunca pasa a ser de pago por sí sola: antes se te preguntará.",
+    abschliessen: "Suscribirse por 0 €",
+    abgeschlossen: "Suscripción activada: no cuesta nada",
+    wechseln: "Cambiar de suscripción",
+    laeuft: (plan, datum) => `${plan} · se renueva el ${datum} por 0 €`,
+    gekuendigt: (plan, datum) => `${plan} cancelado · válido hasta el ${datum}`,
+    kuendigen: "Cancelar suscripción",
+    kuendigenFrage: (datum) =>
+      `Tu cuenta es válida hasta el ${datum}. Después, los juegos existentes siguen funcionando, pero no podrás crear nuevos.`,
+    kuendigenOk: "Suscripción cancelada",
+    starten: "¿Aún no tienes cuenta? Empieza una suscripción gratuita",
+    codeOptional: "Código gratuito (si tienes)",
+    offen: "Permitir suscripción sin código",
+    offenHinweis:
+      "Activado: cualquiera puede crear sin código una cuenta con suscripción (0 €) y juegos. Desactivado: las cuentas nuevas necesitan un código.",
   },
 
   verwaltung: {
@@ -1102,7 +1126,7 @@ export default {
     tooLate: "Demasiado tarde: solo se puede anular justo después del relevo.",
     archived: "Este juego está archivado. Para un juego nuevo usen el nuevo código QR.",
     badCode: "El código no es correcto, está bloqueado o ya se ha agotado.",
-    expired: "La cuenta ha caducado. Canjea un código nuevo en «Mi cuenta».",
+    expired: "La cuenta ha caducado. Contrata una suscripción o canjea un código nuevo en la administración.",
     emailTaken: "Ya existe una cuenta con este correo.",
     network: "No hay conexión con el servidor. Vuelvan a intentarlo.",
   },
@@ -1121,7 +1145,7 @@ export default {
       },
       {
         titel: "¿Qué datos?",
-        text: "El nombre de su equipo o, en el caso de árbitros y organización, el nombre de pila; durante el juego, la ubicación del móvil (posición, precisión, dirección, nivel de batería); los mensajes del chat; qué notificaciones quieren. Sin correo electrónico, sin número de teléfono, sin cuenta. Solo quien crea juegos como organización tiene una cuenta: correo electrónico, contraseña (solo como suma de comprobación) y cuánto tiempo es válida la cuenta. Tras una contraseña incorrecta se guarda como máximo 10 minutos una suma de comprobación de la dirección IP para proteger contra la adivinación de contraseñas. Si algo falla en la app, se envía un mensaje de error técnico (con tipo de dispositivo y versión de la app) al registro de la organización.",
+        text: "El nombre de su equipo o, en el caso de árbitros y organización, el nombre de pila; durante el juego, la ubicación del móvil (posición, precisión, dirección, nivel de batería); los mensajes del chat; qué notificaciones quieren. Sin correo electrónico, sin número de teléfono, sin cuenta. Solo quien crea juegos como organización tiene una cuenta: correo electrónico, contraseña (solo como suma de comprobación), cuánto tiempo es válida la cuenta y qué suscripción tiene (sin datos de pago: la suscripción es gratuita). Tras una contraseña incorrecta se guarda como máximo 10 minutos una suma de comprobación de la dirección IP para proteger contra la adivinación de contraseñas. Si algo falla en la app, se envía un mensaje de error técnico (con tipo de dispositivo y versión de la app) al registro de la organización.",
       },
       {
         titel: "¿Para qué?",

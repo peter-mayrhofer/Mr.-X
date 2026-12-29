@@ -15,6 +15,16 @@
   let downloads = $state<Downloads>({});
   void ladeDownloads().then((d) => (downloads = d));
 
+  // Konto ohne Gratis-Code? (Schalter des Eigentümers, E-87) – ohne Antwort bleibt es beim Code
+  let aboOffen = $state(false);
+  $effect(() => {
+    if (!session.superAdmin)
+      void call({ action: "aboStand" }).then(
+        (r) => (aboOffen = r.offen),
+        () => {},
+      );
+  });
+
   let list = $state<GameListEntry[]>([]);
   let wer = $state<string | undefined>();
   async function load() {
@@ -59,6 +69,7 @@
   onsetup={superSetup}
   onkontologin={kontoLogin}
   onkontoerstellen={kontoErstellen}
+  {aboOffen}
   {wer}
   onlogout={superLogout}
   oncreate={async (v) => {

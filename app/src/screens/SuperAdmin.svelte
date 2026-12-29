@@ -1,4 +1,4 @@
-<!-- Screen 21: Verwaltung – Anmeldung mit Organisator-Konto (E-Mail + Passwort, neu mit Gratis-Code, E-84) oder mit dem
+<!-- Screen 21: Verwaltung – Anmeldung mit Organisator-Konto (E-Mail + Passwort, neu mit Gratis-Code, E-84, oder Abo, E-87) oder mit dem
      Organisator-Passwort (Ersteinrichtung mit dem Setup-Geheimnis), Spiele anlegen, Spiel-Admins vergeben
      (Passwort/Einladungslink), archivieren, löschen. -->
 <script module lang="ts">
@@ -13,7 +13,7 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
   import { Archive, ArchiveRestore, ArrowRight, KeyRound, Link, LogIn, LogOut, Plus, Trash, UserPlus } from "@lucide/svelte";
-  import { GAME_ID, LIMITS, VORLAGEN, type Downloads, type System, type Template } from "@mrx/shared";
+  import { GAME_ID, LIMITS, VORLAGEN, type AboPlan, type Downloads, type System, type Template } from "@mrx/shared";
   import AppBar from "../ui/AppBar.svelte";
   import Button from "../ui/Button.svelte";
   import Card from "../ui/Card.svelte";
@@ -27,6 +27,7 @@
   import { ApiError, fehlerText } from "../lib/api.ts";
   import { T } from "../texte.ts";
   import AmbientBackdrop from "../ui/AmbientBackdrop.svelte";
+  import AboWahl from "./parts/AboWahl.svelte";
   import DownloadKarte from "./parts/DownloadKarte.svelte";
 
   interface Props {
@@ -37,7 +38,9 @@
     onsetup: (setupSecret: string, password: string) => Promise<void>;
     /** Organisator-Konto: Anmeldung bzw. neu mit Gratis-Code (fehlt beides: nur Organisator-Passwort) */
     onkontologin?: (email: string, passwort: string) => Promise<void>;
-    onkontoerstellen?: (email: string, passwort: string, code: string) => Promise<void>;
+    onkontoerstellen?: (email: string, passwort: string, code: string, plan: AboPlan) => Promise<void>;
+    /** Eigentümer hat das Abo für alle geöffnet: neues Konto auch ohne Gratis-Code */
+    aboOffen?: boolean;
     /** Zeile „Angemeldet als …“ */
     wer?: string;
     /** Karten für Konto, Gratis-Codes und Konten über der Spieleliste */
@@ -63,6 +66,7 @@
     onsetup,
     onkontologin,
     onkontoerstellen,
+    aboOffen = false,
     wer,
     konto,
     onlogout,
@@ -85,6 +89,7 @@
   let art = $state<"konto" | "neu" | "organisator">(onkontologin ? "konto" : "organisator");
   let email = $state("");
   let kontoCode = $state("");
+  let plan = $state<AboPlan>("monat");
   let loginPw = $state("");
   let setupMode = $state(false);
   let setupSecret = $state("");
@@ -143,7 +148,7 @@
     loginError = undefined;
     try {
       if (art === "konto") await onkontologin?.(email.trim(), loginPw);
-      else if (art === "neu") await onkontoerstellen?.(email.trim(), loginPw, kontoCode.trim());
+      else if (art === "neu") await onkontoerstellen?.(email.trim(), loginPw, kontoCode.trim(), plan);
       else if (setupMode) await onsetup(setupSecret.trim(), loginPw);
       else await onlogin(loginPw);
       loginPw = setupSecret = kontoCode = "";
@@ -227,13 +232,14 @@
           {:else}
             <TextField label={T.konto.email} type="email" bind:value={email} autocomplete="username" autocapitalize="none" />
             {#if art === "neu"}
+              {#if aboOffen && !kontoCode.trim()}<AboWahl bind:plan />{/if}
               <TextField
-                label={T.konto.code}
+                label={aboOffen ? T.abo.codeOptional : T.konto.code}
                 bind:value={kontoCode}
                 hint={T.konto.codeHinweis}
                 autocomplete="off"
                 autocapitalize="characters"
-                placeholder="MRX-…"
+                placeholder="AGN-…"
               />
             {/if}
             <TextField
@@ -249,12 +255,13 @@
               size="l"
               icon={art === "neu" ? UserPlus : LogIn}
               loading={loginBusy}
-              disabled={!email.includes("@") || (art === "neu" ? loginPw.length < MIN_PW || !kontoCode.trim() : !loginPw)}
+              disabled={!email.includes("@") || (art === "neu" ? loginPw.length < MIN_PW || (!aboOffen && !kontoCode.trim()) : !loginPw)}
               >{art === "neu" ? T.konto.erstellen : T.konto.anmelden}</Button
             >
             {#if art === "konto"}
               <p class="muted">{T.konto.vergessen}</p>
-              <button type="button" class="linkish" onclick={() => ((art = "neu"), (loginError = undefined))}>{T.konto.zumErstellen}</button
+              <button type="button" class="linkish" onclick={() => ((art = "neu"), (loginError = undefined))}
+                >{aboOffen ? T.abo.starten : T.konto.zumErstellen}</button
               >
             {:else}
               <button type="button" class="linkish" onclick={() => ((art = "konto"), (loginError = undefined))}
