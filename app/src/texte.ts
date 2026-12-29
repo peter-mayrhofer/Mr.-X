@@ -1085,10 +1085,10 @@ export const T = {
     anmelden: "Anmelden",
     erstellen: "Konto erstellen",
     falsch: "E-Mail oder Passwort falsch.",
-    zumErstellen: "Noch kein Konto? Mit Gratis-Code erstellen",
+    zumErstellen: "Neues Konto mit Gratis-Code",
     zumAnmelden: "Schon ein Konto? Anmelden",
-    mitOrganisatorPw: "Mit Organisator-Passwort anmelden (Eigentümer)",
-    mitKonto: "Mit E-Mail und Passwort anmelden",
+    mitOrganisatorPw: "Als Eigentümer anmelden",
+    mitKonto: "Mit E-Mail anmelden",
     vergessen: "Passwort vergessen? Der Betreiber der App setzt dir ein neues.",
     angemeldetAls: (email: string) => `Angemeldet als ${email}`,
     angemeldetEigentuemer: "Angemeldet mit Organisator-Passwort (Eigentümer)",
@@ -1153,8 +1153,7 @@ export const T = {
     kuendigenFrage: (datum: string) =>
       `Dein Konto gilt noch bis ${datum}. Danach laufen bestehende Spiele weiter, neue kannst du nicht mehr anlegen.`,
     kuendigenOk: "Abo gekündigt",
-    starten: "Noch kein Konto? Gratis-Abo starten",
-    codeOptional: "Gratis-Code (falls vorhanden)",
+    starten: "Gratis-Abo starten",
     offen: "Abo ohne Code erlauben",
     offenHinweis:
       "An: Jeder kann ohne Gratis-Code ein Konto mit Abo (0 €) erstellen und Spiele anlegen. Aus: Neue Konten brauchen einen Code.",

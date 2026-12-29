@@ -957,10 +957,10 @@ export default {
     anmelden: "Accedi",
     erstellen: "Crea account",
     falsch: "E-mail o password errate.",
-    zumErstellen: "Non hai ancora un account? Crealo con un codice gratuito",
+    zumErstellen: "Nuovo account con codice",
     zumAnmelden: "Hai già un account? Accedi",
-    mitOrganisatorPw: "Accedi con la password dell'organizzatore (proprietario)",
-    mitKonto: "Accedi con e-mail e password",
+    mitOrganisatorPw: "Accedi come proprietario",
+    mitKonto: "Accedi con e-mail",
     vergessen: "Password dimenticata? Chi gestisce l'app te ne imposta una nuova.",
     angemeldetAls: (email) => `Accesso come ${email}`,
     angemeldetEigentuemer: "Accesso con la password dell'organizzatore (proprietario)",
@@ -1023,8 +1023,7 @@ export default {
     kuendigenFrage: (datum) =>
       `Il tuo account è valido fino al ${datum}. Dopo, i giochi esistenti continuano, ma non puoi crearne di nuovi.`,
     kuendigenOk: "Abbonamento disdetto",
-    starten: "Non hai ancora un account? Inizia un abbonamento gratuito",
-    codeOptional: "Codice gratuito (se ce l'hai)",
+    starten: "Inizia abbonamento gratuito",
     offen: "Consenti abbonamento senza codice",
     offenHinweis:
       "Attivo: chiunque può creare senza codice un account con abbonamento (0 €) e giochi. Disattivo: i nuovi account hanno bisogno di un codice.",

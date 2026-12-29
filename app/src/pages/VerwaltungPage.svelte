@@ -15,8 +15,8 @@
   let downloads = $state<Downloads>({});
   void ladeDownloads().then((d) => (downloads = d));
 
-  // Konto ohne Gratis-Code? (Schalter des Eigentümers, E-87) – ohne Antwort bleibt es beim Code
-  let aboOffen = $state(false);
+  // Konto ohne Gratis-Code? (Schalter des Eigentümers, E-87/E-88) – Standard: ja
+  let aboOffen = $state(true);
   $effect(() => {
     if (!session.superAdmin)
       void call({ action: "aboStand" }).then(

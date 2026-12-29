@@ -122,7 +122,7 @@ Im Browser öffnen:
 5. **Öffnen** → du bist Spielleitung dieses Spiels → unter **Teams & Zugänge** Team-Passwort und Schiri-Code festlegen,
    QR-Code drucken.
 
-Danach meldest du dich auf anderen Geräten mit dem **Organisator-Passwort** an (Link **„Mit Organisator-Passwort
+Danach meldest du dich auf anderen Geräten mit dem **Organisator-Passwort** an (Knopf **„Als Eigentümer
 anmelden“**). Passwort vergessen → Schritt 2–3 mit dem Setup-Geheimnis wiederholen (alle alten Organisator-Anmeldungen
 werden dabei ungültig).
 
