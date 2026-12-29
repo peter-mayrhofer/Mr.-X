@@ -33,9 +33,9 @@ export function pushTargets(members: Record<string, Member>, regs: Record<string
 
 /** Überschriften der Benachrichtigungen; der Text ist meist die System-Meldung aus dem Chat */
 export const PUSH_TITLE = {
-  meldung: "Mister X gemeldet",
+  meldung: "Agent Nobody gemeldet",
   uebergabe: "Übergabe!",
-  neuerMrx: "Ihr seid Mister X!",
+  neuerMrx: "Ihr seid Agent Nobody!",
   warten: "Bitte stehen bleiben",
   weiter: "Ihr dürft weiter!",
   durchsage: "Durchsage",

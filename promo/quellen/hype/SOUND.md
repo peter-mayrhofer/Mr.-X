@@ -55,17 +55,17 @@ Music: "Tech House vibes" by Alejandro Magaña (A. M.), Mixkit #130, https://mix
 - 1.97s (reveal: Rote Flut, Drop) - check beat sync
 - 3.93s (scene_cut: JAGEN.) - check beat sync
 - 4.92s (scene_cut: FANGEN.) - check beat sync
-- 5.90s (scene_cut: Mister X werden.) - check beat sync
+- 5.90s (scene_cut: Agent Nobody werden.) - check beat sync
 - 13.28s (reveal: Punkt landet, Endkarte) - check beat sync
 
 Not claiming it sounds good: listen to these.
 ## Nachmessung Beat-Abgleich (Kick-Einsatz statt Hüllkurven-Spitze)
 Das Skript misst gegen die Spitze der Bass-Hüllkurve (<120 Hz); die liegt bei diesem Track ~49 ms nach dem Einsatz der Bassdrum,
 daher überall „49 ms“. Gegen den Einsatz (Onset <150 Hz) gemessen liegen die Schnitte bei: Drop 1,97 s ±0 ms, JAGEN 3,93 s −4 ms,
-Mister X werden 5,90 s −3 ms, Endkarte 13,28 s −7 ms; bei FANGEN 4,92 s fand die Messung keinen klaren Kick (nächster Treffer +48 ms).
+Agent Nobody werden 5,90 s −3 ms, Endkarte 13,28 s −7 ms; bei FANGEN 4,92 s fand die Messung keinen klaren Kick (nächster Treffer +48 ms).
 Tempo aus der Bassdrum gefittet: 122,02 BPM (Musik ab 13,829 s im Track). Ersetzt: der Whoosh aus dem Standard-Kit (Profil des
 Urhebers nennt CC-BY-Wünsche) und das Mixkit-Tippgeräusch – jetzt nur CC0-Effekte.
 
-## Hochformat (Mister-X-Promo-Hype-Hochformat.mp4)
+## Hochformat (Agent-Nobody-Promo-Hype-Hochformat.mp4)
 Gleiche Animation, gleiche 32 Cues und gleiche Sounds; Ton-Pass separat gemessen: −16,3 LUFS integriert, True Peak −4,7 dBFS
 (Stereo und Mono-Downmix gleich).

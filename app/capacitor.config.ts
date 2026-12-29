@@ -3,7 +3,7 @@ import type { CapacitorConfig } from "@capacitor/cli";
 
 const config: CapacitorConfig = {
   appId: "at.misterx.app",
-  appName: "Mister X",
+  appName: "Agent Nobody",
   webDir: "dist",
   android: {
     // Karte und Spiel-Server laufen über https – keine unverschlüsselten Verbindungen erlauben
@@ -12,7 +12,7 @@ const config: CapacitorConfig = {
     useLegacyBridge: true,
   },
   plugins: {
-    // lokale Benachrichtigungen (kein Firebase): kleines Fahnen-Symbol, Mister-X-Rot
+    // lokale Benachrichtigungen (kein Firebase): kleines Fahnen-Symbol, Agent-Nobody-Rot
     LocalNotifications: { smallIcon: "ic_stat_flag", iconColor: "#C51A1A" },
   },
 };

@@ -31,17 +31,17 @@ describe("Computer-Teams", () => {
     const r = botSchritt(lage(mitte, { ziel }));
     expect(distanceM(r.p, ziel)).toBeLessThan(distanceM(mitte, ziel) - 14);
   });
-  it("Mister X läuft vom nahen Jäger weg", () => {
+  it("Agent Nobody läuft vom nahen Jäger weg", () => {
     const jaeger = [{ lat: mitte.lat - 0.001, lng: mitte.lng }];
     const r = botSchritt(lage(mitte, { mrx: true, jaeger }));
     expect(distanceM(r.p, jaeger[0]!)).toBeGreaterThan(distanceM(mitte, jaeger[0]!) + 14);
   });
-  it("ohne Straßennetz: Jäger mit Sicht rennt hin und holt Mister X ein (E-85)", () => {
+  it("ohne Straßennetz: Jäger mit Sicht rennt hin und holt Agent Nobody ein (E-85)", () => {
     let mrx = mitte;
     let j = { lat: mitte.lat - 0.0008, lng: mitte.lng }; // knapp 90 m südlich – in Sicht
     let richtung = 0;
     for (let k = 0; k < 20 && distanceM(j, mrx) > 20; k++) {
-      mrx = { lat: mrx.lat + 15 / 111_320, lng: mrx.lng }; // Mister X geht normal schnell nach Norden
+      mrx = { lat: mrx.lat + 15 / 111_320, lng: mrx.lng }; // Agent Nobody geht normal schnell nach Norden
       const vorher = j;
       ({ p: j, richtung } = botSchritt({ ...lage(j), richtung, mrxJetzt: mrx }));
       expect(distanceM(vorher, j)).toBeGreaterThan(15); // rennt
@@ -53,19 +53,19 @@ describe("Computer-Teams", () => {
   it("ohne Straßennetz: nicht in Sicht → normal gehen, nicht über das Ziel hinaus", () => {
     const weit = { lat: mitte.lat + 0.004, lng: mitte.lng }; // gut 400 m
     expect(distanceM(mitte, botSchritt({ ...lage(mitte), mrxJetzt: weit }).p)).toBeCloseTo(15, 0);
-    // 5 m daneben: der letzte Schritt endet bei Mister X, nicht dahinter
+    // 5 m daneben: der letzte Schritt endet bei Agent Nobody, nicht dahinter
     const nah = { lat: mitte.lat + 5 / 111_320, lng: mitte.lng };
     expect(distanceM(botSchritt({ ...lage(mitte), mrxJetzt: nah }).p, nah)).toBeLessThan(1);
   });
 
-  it("bleibt diesseits der Grenzlinie: 500 Schritte mit Zufall, auch Mister X auf der Flucht zum Rand", () => {
+  it("bleibt diesseits der Grenzlinie: 500 Schritte mit Zufall, auch Agent Nobody auf der Flucht zum Rand", () => {
     let s = 7;
     const zufall = () => (s = (s * 16807) % 2147483647) / 2147483647;
     const streng = { ...field, toleranceM: 0 }; // nicht einmal in den Toleranz-Streifen jenseits der Linie
     for (const mrx of [false, true]) {
       let p = mitte;
       let richtung = 0;
-      // Mister X: ein Jäger steht fest in der Mitte – früher lief er dann am Rand raus, rein, raus …
+      // Agent Nobody: ein Jäger steht fest in der Mitte – früher lief er dann am Rand raus, rein, raus …
       const jaeger = mrx ? [mitte] : [];
       for (let i = 0; i < 500; i++) {
         ({ p, richtung } = botSchritt({ ...lage(p), richtung, zufall, mrx, jaeger }));
@@ -141,7 +141,7 @@ describe("Computer-Teams auf Straßen", () => {
     expect(distanceM(b.p, ziel)).toBeLessThan(500);
   });
 
-  it("Mister X flieht über Straßen vom nahen Jäger weg", () => {
+  it("Agent Nobody flieht über Straßen vom nahen Jäger weg", () => {
     const jaeger = [rasterPunkt(0, 0)];
     let s = 5;
     const zufall = () => (s = (s * 16807) % 2147483647) / 2147483647;
@@ -154,7 +154,7 @@ describe("Computer-Teams auf Straßen", () => {
   });
 });
 
-describe("Computer-Teams fangen Mister X (E-83)", () => {
+describe("Computer-Teams fangen Agent Nobody (E-83)", () => {
   let s = 17;
   const zufall = () => (s = (s * 16807) % 2147483647) / 2147483647;
   const gesperrt = new Set<number>();
@@ -176,7 +176,7 @@ describe("Computer-Teams fangen Mister X (E-83)", () => {
     expect(werFaengt(null, { a: nah }, 20)).toBeNull();
   });
 
-  it("Jäger mit Sicht auf Mister X rennt hin und holt ihn ein", () => {
+  it("Jäger mit Sicht auf Agent Nobody rennt hin und holt ihn ein", () => {
     let b: NetzBot = jaeger(rasterPunkt(0, -1)); // gut 110 m westlich
     let mrx = rasterPunkt(0, 0);
     const start = distanceM(b.p, mrx);
@@ -184,7 +184,7 @@ describe("Computer-Teams fangen Mister X (E-83)", () => {
     b = netzSchritt({ ...jaeger(b.p), ...b, mrxJetzt: mrx, jetzt: 0, netz, gesperrt });
     expect(distanceM(b.p, mrx)).toBeLessThan(start - 15); // rennt: mehr als ein normaler Schritt
     expect(b.gesehen).toMatchObject(mrx);
-    // Mister X geht weiter nach Osten, normal schnell – der Jäger holt auf
+    // Agent Nobody geht weiter nach Osten, normal schnell – der Jäger holt auf
     for (let k = 1; k < 30 && distanceM(b.p, mrx) > 20; k++) {
       mrx = { lat: mrx.lat, lng: mrx.lng + 15 / 74_000 };
       b = netzSchritt({ ...jaeger(b.p), ...b, mrxJetzt: mrx, jetzt: k * 5000, netz, gesperrt });
@@ -221,13 +221,13 @@ describe("Computer-Teams fangen Mister X (E-83)", () => {
     expect(b.zweck).toContain(gesehenBei.lat.toFixed(5));
   });
 
-  it("fast alles gesperrt: kein Absturz, Mister X geht trotzdem weiter", () => {
+  it("fast alles gesperrt: kein Absturz, Agent Nobody geht trotzdem weiter", () => {
     const alles = new Set(netz.pts.map((_, i) => i));
     const b = netzSchritt({ ...jaeger(rasterPunkt(0, 0)), mrx: true, jaeger: [rasterPunkt(0, 1)], netz, gesperrt: alles });
     expect(distanceM(b.p, rasterPunkt(0, 0))).toBeGreaterThan(10);
   });
 
-  it("neuer Mister X (eben noch Jäger) läuft sofort davon", () => {
+  it("neuer Agent Nobody (eben noch Jäger) läuft sofort davon", () => {
     const b = netzSchritt({ ...jaeger(rasterPunkt(0, 0)), zweck: "jagd:x", mrx: true, jaeger: [], netz, gesperrt });
     expect(b.zweck).toBe("flucht");
   });

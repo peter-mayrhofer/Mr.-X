@@ -1,4 +1,4 @@
-# Abnahmebericht: Mister X
+# Abnahmebericht: Agent Nobody
 
 **Stand: 27.10.2026**, Branch `claude/elegant-volta-i3dbpr`, Pull Request
 [peter-mayrhofer/Mr.-X#1](https://github.com/peter-mayrhofer/Mr.-X/pull/1).
@@ -15,17 +15,17 @@ echten Cloudflare-Konto nachweisen lässt – dafür gibt es den [Feldtest](FELD
 |---|---|
 | **Spiel-Server** | Cloudflare Worker + ein Spielraum (Durable Object) pro Spiel + D1-Datenbank, Gratis-Tarif ohne Zahlungsart. Alle Regeln laufen am Server: Start (gewählt/ausgelost), Meldeplan, Übergabe/Strafübergabe/Rückgängig, Wartezeiten im Umkreis, Verkleinerung, Pause, Zufallsende/Notstopp, Auswertung, Archiv, Neue Runde, Löschfristen – per Alarm, auch wenn kein Handy online ist |
 | **Live-Verbindung** | WebSocket mit Snapshot + Änderungen, **nach Rolle gefiltert** (Teams sehen keine fremden Standorte), automatischer Wiederaufbau, Server-Zeit, doppelte Anfragen werden erkannt |
-| **Teams & Mister X** | Beitritt per QR + Passwort, Ersatzgerät, Onboarding (Standort, Benachrichtigungen, Akku), Warteraum mit Checks, Karte mit Spur und Countdown, Wartezeit-Overlay, Übergabe-Szenen, Durchsagen, Verkleinerung, Spielfeld-Warnung, Chat, Regeln, Auswertung |
-| **Schiri** | Karte aller Teams, Übergabe nach Nähe mit Vorschau der Wartezeit, Rückgängig, „Ich begleite Mister X“ (Standort-Ersatz) |
+| **Teams & Agent Nobody** | Beitritt per QR + Passwort, Ersatzgerät, Onboarding (Standort, Benachrichtigungen, Akku), Warteraum mit Checks, Karte mit Spur und Countdown, Wartezeit-Overlay, Übergabe-Szenen, Durchsagen, Verkleinerung, Spielfeld-Warnung, Chat, Regeln, Auswertung |
+| **Schiri** | Karte aller Teams, Übergabe nach Nähe mit Vorschau der Wartezeit, Rückgängig, „Ich begleite Agent Nobody“ (Standort-Ersatz) |
 | **Spielleitung** | Live-Übersicht mit Warnungen, Steuerung (Start, Pause, Notstopp, Regeln live, eigene Regeln für die Teams, Verkleinern, Sofort-Meldung, Durchsage), Teams & Zugänge (Passwörter, QR-Flyer, Großbild-Link, Tracker, Neue Runde), Spielfeld-Editor (GeoJSON, Linz-Vorlage), Protokoll, Postfach |
 | **Organisator** | Verwaltung mit Organisator-Passwort (Setup-Geheimnis) oder **Organisator-Konto** (E-Mail + Passwort, erstellt mit Gratis-Code, E-84): Spiele anlegen/öffnen/archivieren/löschen, jedes Konto nur seine Spiele und Vorlagen; Eigentümer verwaltet Gratis-Codes und Konten |
-| **Übungsspiel** | Computer-Teams im Probelauf (E-78, E-82, E-83): gehen auf Straßen, suchen ab der letzten Meldung, fangen Mister X (Übergabe wie im Spiel); am Handy bleibt der Bildschirm an (E-81) |
+| **Übungsspiel** | Computer-Teams im Probelauf (E-78, E-82, E-83): gehen auf Straßen, suchen ab der letzten Meldung, fangen Agent Nobody (Übergabe wie im Spiel); am Handy bleibt der Bildschirm an (E-81) |
 | **Großbild, Zuschauer, Archiv** | Beamer-Ansicht, Zuschauer-Ansicht ohne Jäger-Standorte, Auswertung mit Feier, Archiv mit Wiederholung (Zeitschieberegler), Sichern als Datei, Drucken |
 | **Benachrichtigungen** | Web Push (VAPID, verschlüsselt) für Browser und iPhone-Web-App; Android-App zeigt lokale Benachrichtigungen; Ton/Vibration in der App; Arten pro Gerät wählbar |
 | **Android-App** | Capacitor-App mit Standort im Hintergrund (Vordergrund-Dienst, natives HTTP alle 30 s), Benachrichtigungen, Akku-Hinweis; APK-Build per GitHub Action; Download-Knopf auf der Startseite |
 | **Tracker** | `/tracker` im OsmAnd-/Traccar-Format, Zuordnung Fahne/Team, Vorrang vor Handys |
 | **Design** | eigenes Design-System „Fahndung in Rot-Weiß“, hell/dunkel/Sonnen-Modus, alle 23 Screens für Handy und Laptop ([Screenshots](screens/)) |
-| **Doku** | [Handbuch Spielleitung](ADMIN-HANDBUCH.md), [Team-Anleitung](TEAM-ANLEITUNG.md) + [Flyer](flyer-beispiel.pdf), [Betrieb (Windows)](BETRIEB.md), [Android-APK](ANDROID-APK.md), [Limits & Kosten](CLOUDFLARE-LIMITS.md), [Konzept](KONZEPT.md), [API](API.md), [Entscheidungen](ENTSCHEIDUNGEN.md) (E-01 bis E-85), [Feldtest](FELDTEST.md), [Spieltag-Checkliste](SPIELTAG-CHECKLISTE.md) |
+| **Doku** | [Handbuch Spielleitung](ADMIN-HANDBUCH.md), [Team-Anleitung](TEAM-ANLEITUNG.md) + [Flyer](flyer-beispiel.pdf), [Betrieb (Windows)](BETRIEB.md), [Android-APK](ANDROID-APK.md), [Limits & Kosten](CLOUDFLARE-LIMITS.md), [Konzept](KONZEPT.md), [API](API.md), [Entscheidungen](ENTSCHEIDUNGEN.md) (E-01 bis E-86), [Feldtest](FELDTEST.md), [Spieltag-Checkliste](SPIELTAG-CHECKLISTE.md) |
 
 ## 2. Wie getestet wurde
 
@@ -54,7 +54,7 @@ grün. Bei Änderungen an App oder Server läuft zusätzlich der **Gerätetest i
 | Prüfung | Ergebnis |
 |---|---|
 | Standort bei offener App (Warteraum) | ✔ am Server |
-| Dauer-Benachrichtigung „Mister X läuft“ (Vordergrund-Dienst) | ✔ |
+| Dauer-Benachrichtigung „Agent Nobody läuft“ (Vordergrund-Dienst) | ✔ |
 | App im Hintergrund, Spielstart währenddessen: Standorte | ✔ 3 in 90 s, 415 m |
 | Vordergrund-Dienst läuft nach dem Spielstart weiter | ✔ |
 | **Bildschirm aus**: Standorte | ✔ 5 in 150 s, 722 m, Bildschirm blieb aus |
@@ -108,7 +108,7 @@ Der Test fand vier Fehler, die nur auf Android auftreten – alle behoben ([E-47
 **Braucht Angaben des Vereins:**
 
 9. **F1 – Logos:** Vereinslogos sind entfernt (E-62); überall steht klein das
-   Mister-X-Logo (`app/public/logos/mister-x*.png`, `app/src/ui/Logo.svelte`).
+   Agent-Nobody-Logo (`app/public/logos/agent-nobody*.png`, `app/src/ui/Logo.svelte`).
 10. **F12 – Datenschutz (eingetragen, E-64):** Verantwortlicher ist der Organisator Peter Mayrhofer, Madersdorferstraße
     10a, 4523 Neuzeug, petermayrhofer08@gmail.com, +43 660 8184922 (`app/src/texte.ts`, Abschnitt `datenschutz`).
 

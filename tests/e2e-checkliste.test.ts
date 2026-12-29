@@ -76,7 +76,7 @@ describe("Spieltag-Checkliste", { timeout: 60_000 }, () => {
     await p.getByRole("tab", { name: T.admin.zugaenge }).click();
     const karte = p.locator("section.card", { has: p.getByRole("heading", { name: T.zugang.android }) });
     await karte.waitFor();
-    expect(await karte.locator("code").innerText()).toBe(`http://127.0.0.1:${PORT}/mister-x.apk`);
+    expect(await karte.locator("code").innerText()).toBe(`http://127.0.0.1:${PORT}/agent-nobody.apk`);
     expect(await karte.locator("svg").count()).toBeGreaterThan(0);
     await p.getByRole("link", { name: T.admin.nav.steuerung }).click();
   });

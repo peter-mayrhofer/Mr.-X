@@ -2,7 +2,7 @@
 
 Die Android-App ist dieselbe App wie im Browser, eingepackt mit [Capacitor](https://capacitorjs.com). Sie kann zusätzlich:
 
-- **Standort auch bei ausgeschaltetem Bildschirm senden** (Dauer-Benachrichtigung „Mister X läuft“),
+- **Standort auch bei ausgeschaltetem Bildschirm senden** (Dauer-Benachrichtigung „Agent Nobody läuft“),
 - **Benachrichtigungen** auch dann zeigen, wenn die App geschlossen ist,
 - direkt zu **„Akku-Optimierung ausschalten“** führen.
 
@@ -18,7 +18,7 @@ iPhones nutzen die Web-App (Safari → Teilen → „Zum Home-Bildschirm“) –
 
 1. Am einfachsten: den QR-Code vom Flyer scannen – liegt die APK am Server ([`BETRIEB.md`](BETRIEB.md) Schritt 9),
    zeigt die Startseite im Android-Browser **„Android-App installieren“**. Sonst die Seite **Releases** des
-   Repositorys öffnen und `mister-x.apk` herunterladen.
+   Repositorys öffnen und `agent-nobody.apk` herunterladen.
 2. Antippen → Android fragt: **„Installation aus unbekannten Quellen zulassen?“** → für den Browser bzw. „Dateien“
    **erlauben** → zurück → **Installieren**.
    (Der Hinweis kommt, weil die App nicht aus dem Play Store kommt. Sie ist mit dem eigenen Schlüssel des Organisators signiert.)
@@ -33,7 +33,8 @@ iPhones nutzen die Web-App (Safari → Teilen → „Zum Home-Bildschirm“) –
 Unter **Mehr → Einstellungen → Standort** lässt sich „Im Hintergrund senden“ ausschalten (dann nur, solange die App
 offen ist).
 
-**Updates:** einfach die neue `mister-x.apk` installieren – Anmeldung und Einstellungen bleiben erhalten. Gibt es auf
+**Updates:** einfach die neue `agent-nobody.apk` installieren – Anmeldung und Einstellungen bleiben erhalten. Wer noch die
+alte App „Mister X“ hat: Die neue ersetzt sie – es ist dieselbe App mit neuem Namen (E-86). Gibt es auf
 dem Server eine neuere Version als in der App, zeigt die App selbst **„Neue Version der App – Jetzt installieren“**
 (lädt die neue APK im Browser des Handys herunter). Damit das Update über die alte App geht, müssen alle APKs mit
 demselben Signier-Schlüssel gebaut sein (2.1).
@@ -53,7 +54,7 @@ Mit installiertem [Java 21](https://adoptium.net), in der Eingabeaufforderung (W
 keytool -genkeypair -v -keystore mister-x.jks -alias misterx -keyalg RSA -keysize 4096 -validity 10000
 ```
 
-Das Programm fragt nach einem Passwort (zweimal) und nach Namen/Organisation (z. B. „Mister X“, „AT“).
+Das Programm fragt nach einem Passwort (zweimal) und nach Namen/Organisation (z. B. „Agent Nobody“, „AT“).
 
 Den Schlüssel für GitHub in Text umwandeln:
 
@@ -91,11 +92,11 @@ es gibt kein Firebase und keine `google-services.json` mehr.
 **Automatisch:** Bei jedem Versions-Tag baut GitHub die signierte APK und veröffentlicht sie unter **Releases**:
 
 1. GitHub → **Releases → Draft a new release** → „Choose a tag“: z. B. `v2.0.0` eingeben → **Create new tag**.
-2. **Publish release.** Nach ca. 10 Minuten hängt `mister-x.apk` am Release.
+2. **Publish release.** Nach ca. 10 Minuten hängt `agent-nobody.apk` am Release.
 
 Alternativ: GitHub → **Actions → Android-APK → Run workflow** (die APK liegt dann unter „Artifacts“ des Laufs).
 
-Bei jeder Änderung an der App baut GitHub außerdem eine **unsignierte Test-APK** (`mister-x-test.apk` unter
+Bei jeder Änderung an der App baut GitHub außerdem eine **unsignierte Test-APK** (`agent-nobody-test.apk` unter
 „Artifacts“) – zum Ausprobieren, nicht zum Verteilen.
 
 **Lokal (für Entwickler):** Android Studio bzw. Android-SDK + Java 21, dann
@@ -129,7 +130,7 @@ Test-APK und spielt gegen einen Spiel-Server auf demselben Rechner ([`tests/andr
 
 1. App offen im Warteraum → der Standort kommt am Server an,
 2. App in den Hintergrund (Handy wandert in die Tasche), **dann** startet die Spielleitung das Spiel; 90 Sekunden
-   „gehen“ → neue Standorte kommen weiter an, die Dauer-Benachrichtigung „Mister X läuft“ bleibt,
+   „gehen“ → neue Standorte kommen weiter an, die Dauer-Benachrichtigung „Agent Nobody läuft“ bleibt,
 3. Bildschirm aus, 150 Sekunden weitergehen → neue Standorte kommen weiter an,
 4. Durchsage der Spielleitung → erscheint als **Android-Benachrichtigung**, während der Bildschirm aus ist.
 

@@ -1,10 +1,10 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Mister X</string>
-    <string name="title_activity_main">Mister X</string>
+    <string name="app_name">Agent Nobody</string>
+    <string name="title_activity_main">Agent Nobody</string>
     <string name="package_name">at.misterx.app</string>
     <string name="custom_url_scheme">at.misterx.app</string>
-    <!-- Dauer-Benachrichtigung des Standort-Dienstes: Fahnen-Symbol, Mister-X-Rot -->
+    <!-- Dauer-Benachrichtigung des Standort-Dienstes: Fahnen-Symbol, Agent-Nobody-Rot -->
     <string name="capacitor_background_geolocation_notification_icon">drawable/ic_stat_flag</string>
     <string name="capacitor_background_geolocation_notification_color">#C51A1A</string>
 </resources>

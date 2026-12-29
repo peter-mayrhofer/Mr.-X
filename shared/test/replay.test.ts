@@ -35,7 +35,7 @@ const game: ReplayInput = {
 };
 
 describe("Wiederholung", () => {
-  it("vor der ersten Übergabe: Start-Mister-X mit seinen Meldungen, vorab gesperrter Bereich", () => {
+  it("vor der ersten Übergabe: Start-Agent-Nobody mit seinen Meldungen, vorab gesperrter Bereich", () => {
     const f = replayAt(game, 15 * MIN);
     expect(f.mrx).toBe("A");
     expect(f.trail.map((x) => x.t)).toEqual([10 * MIN]);

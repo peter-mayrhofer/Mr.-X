@@ -207,7 +207,7 @@
   const sos = () => act(() => call({ action: "sos", gameId: g, ...(gps.pos ? { pos: gps.pos } : {}) }));
   const sosCancel = (id: string) => act(() => call({ action: "sosDone", gameId: g, id }), T.notfall.zurueckgenommen);
   const arrived = () => act(() => call({ action: "arrived", gameId: g, teamId, on: true }), T.sammelruf.angekommenOk);
-  // Mister X bestätigt den eigenen Fang (von der Spielleitung freigegeben); Kennung gegen doppelte Übergaben
+  // Agent Nobody bestätigt den eigenen Fang (von der Spielleitung freigegeben); Kennung gegen doppelte Übergaben
   const caught = (to: string) =>
     act(() =>
       call({

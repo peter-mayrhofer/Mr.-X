@@ -16,8 +16,8 @@ export const P = {
   sofortMeldung: "Sofort-Meldung",
   durchsage: "Durchsage",
   endeAufgedeckt: "Spielende aufgedeckt",
-  begleitet: "Begleitet Mister X",
-  begleitetNicht: "Begleitet Mister X nicht mehr",
+  begleitet: "Begleitet Agent Nobody",
+  begleitetNicht: "Begleitet Agent Nobody nicht mehr",
   feldGespeichert: "Spielfeld gespeichert",
   spielArchiviert: "Spiel archiviert",
   spielReaktiviert: "Spiel reaktiviert",
@@ -59,8 +59,8 @@ export const P = {
   // Wer (ohne Konto)
   organisator: "Organisator",
   // Details
-  istMrx: (team: string) => `${team} ist Mister X`,
-  istMrxGelost: (team: string) => `${team} ist Mister X (ausgelost)`,
+  istMrx: (team: string) => `${team} ist Agent Nobody`,
+  istMrxGelost: (team: string) => `${team} ist Agent Nobody (ausgelost)`,
   nachPause: (min: number) => `nach ${min} Min Pause`,
   inMin: (bereich: string, min: number) => `${bereich} in ${min} Min`,
   teamMin: (team: string, min: number) => `${team}: ${min} Min`,

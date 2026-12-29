@@ -31,10 +31,10 @@
 
   // Beispiel-Dateien für die Varianten „Android“, „Windows“, „Mac“ der Startseite
   const APPS = {
-    android: { datei: "mister-x.apk", groesse: 8_123_456 },
-    windows: { datei: "download/Mister-X-Setup.exe", groesse: 6_400_000 },
-    mac: { datei: "download/Mister-X.dmg", groesse: 9_800_000 },
-    linux: { datei: "download/mister-x.deb", groesse: 5_200_000 },
+    android: { datei: "agent-nobody.apk", groesse: 8_123_456 },
+    windows: { datei: "download/Agent-Nobody-Setup.exe", groesse: 6_400_000 },
+    mac: { datei: "download/Agent-Nobody.dmg", groesse: 9_800_000 },
+    linux: { datei: "download/agent-nobody.deb", groesse: 5_200_000 },
   };
 
   let { n }: { n: number } = $props();
@@ -51,7 +51,7 @@
 </script>
 
 {#if n === 1}<Start
-    game={v === "spiel" ? "Mister X Linz 2027" : undefined}
+    game={v === "spiel" ? "Agent Nobody Linz 2027" : undefined}
     system={v === "android" || v === "windows" || v === "mac" ? v : "andere"}
     downloads={APPS}
     links={{
@@ -63,7 +63,7 @@
   />
   {#if v === "desktop-update"}<UpdateBanner vorschau />{/if}
 {:else if n === 2}<Join
-    gameName={v === "spiel" ? "Mister X Linz 2027" : undefined}
+    gameName={v === "spiel" ? "Agent Nobody Linz 2027" : undefined}
     code="linz-2027"
     name={v ? "Urfahr" : ""}
     password={v ? "falke27" : ""}
@@ -92,7 +92,7 @@
     ondone={() => go("/prototyp/5")}
   />
 {:else if n === 5}<Lobby
-    gameName="Mister X Linz 2027"
+    gameName="Agent Nobody Linz 2027"
     myTeam={{ id: M.ME, ...M.teams[M.ME]! }}
     roleLabel={T.warten.rolle.team}
     name={M.teams[M.ME]!.name}
@@ -134,7 +134,7 @@
     teams={M.teams}
     onarchive={() => go("/prototyp/20?v=replay")}
     onscreen={() => go("/prototyp/18")}
-    urkunden="Mister X Linz 2027"
+    urkunden="Agent Nobody Linz 2027"
   />
 {:else if n === 20}{#if v === "replay"}<Replay data={M.archiveData()} onback={() => to(20, "liste")} />{:else}<Archive
       runs={M.archiveRuns}

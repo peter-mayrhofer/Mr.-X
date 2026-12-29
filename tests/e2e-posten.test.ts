@@ -1,5 +1,5 @@
 // Ende-zu-Ende: Bonus-Posten (E-75). Spielleitung druckt die QR-Blätter im Spielfeld-Editor; ein Jäger-Team sieht den
-// Scan-Knopf auf der Karte und bekommt nach dem Scannen (Link aus dem QR-Code) Richtung und Entfernung zu Mister X.
+// Scan-Knopf auf der Karte und bekommt nach dem Scannen (Link aus dem QR-Code) Richtung und Entfernung zu Agent Nobody.
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { ViteDevServer } from "vite";
 import { chromium, type Browser, type Page } from "playwright";
@@ -90,7 +90,7 @@ describe("Bonus-Posten", { timeout: 60_000 }, () => {
     await team.getByRole("heading", { name: T.lobby.angemeldet }).waitFor();
     await run(admin, "startGame", { mrx: urfahr.teamId });
     await set(`games/${G}/locks`, null);
-    // Mister X gut 1 km nördlich
+    // Agent Nobody gut 1 km nördlich
     const mrx = connect(urfahr.token);
     await mrx.until(() => true);
     mrx.sendPos({ lat: HP.lat + 0.009, lng: HP.lng, acc: 8, t: Date.now() });

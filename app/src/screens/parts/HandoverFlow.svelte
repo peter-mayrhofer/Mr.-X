@@ -1,6 +1,6 @@
 <!--
   Übergabe-Ablauf (Abschnitt 7.4) für Schiri und Spielleitung: Team wählen (nach Nähe sortiert) → Art → Vorschau, wer
-  warten muss → Bestätigen. Der Server prüft alles noch einmal (nur wenn Mister X noch derselbe ist, E-25).
+  warten muss → Bestätigen. Der Server prüft alles noch einmal (nur wenn Agent Nobody noch derselbe ist, E-25).
 -->
 <script lang="ts">
   import { Flag, Hourglass } from "@lucide/svelte";

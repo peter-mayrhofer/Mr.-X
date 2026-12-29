@@ -1,5 +1,5 @@
-// Übergabe durch Teams: Die Spielleitung gibt einzelne Teams frei; ist so ein Team Mister X, bestätigt es seinen Fang
-// selbst („Wir wurden gefangen“ → Fänger wählen). Nicht freigegeben, nicht Mister X, Strafübergabe, Rückgängig → nein.
+// Übergabe durch Teams: Die Spielleitung gibt einzelne Teams frei; ist so ein Team Agent Nobody, bestätigt es seinen Fang
+// selbst („Wir wurden gefangen“ → Fänger wählen). Nicht freigegeben, nicht Agent Nobody, Strafübergabe, Rückgängig → nein.
 import { beforeAll, describe, expect, it } from "vitest";
 import { call, join, outbox, reason, resetServer, set, superAdminToken, val, type Device } from "./helpers.ts";
 
@@ -35,11 +35,11 @@ describe("Übergabe durch Teams", () => {
     expect(await val(`games/${G}/teams/${a.teamId}/handover`)).toBe(true);
     expect(await val(`games/${G}/teams/${c.teamId}/handover`)).toBeNull();
   });
-  it("freigegeben, aber nicht Mister X → nein; Strafübergabe → nein", async () => {
+  it("freigegeben, aber nicht Agent Nobody → nein; Strafübergabe → nein", async () => {
     expect(reason(await caught(b, b.teamId!, a.teamId!, "team-uebergabe-02"))).toBe("conflict");
     expect(reason(await caught(a, b.teamId!, a.teamId!, "team-uebergabe-03", "strafe"))).toBe("forbidden");
   });
-  it("Mister X bestätigt den eigenen Fang: Fahne geht an den Fänger, Wiederholung zählt nicht doppelt", async () => {
+  it("Agent Nobody bestätigt den eigenen Fang: Fahne geht an den Fänger, Wiederholung zählt nicht doppelt", async () => {
     await at(a, 0);
     await at(b, 20); // 20 m – passt
     const r = await caught(a, b.teamId!, a.teamId!, "team-uebergabe-04");
@@ -48,11 +48,11 @@ describe("Übergabe durch Teams", () => {
     expect(await val(`games/${G}/handovers/team-uebergabe-04`)).toMatchObject({
       from: a.teamId,
       to: b.teamId,
-      byName: "Urfahr (Mister X)",
+      byName: "Urfahr (Agent Nobody)",
     });
     expect((await val(`games/${G}/handovers/team-uebergabe-04`)) as { pruefen?: unknown }).not.toHaveProperty("pruefen");
     expect((await caught(a, b.teamId!, a.teamId!, "team-uebergabe-04")).result).toMatchObject({ handoverId: "team-uebergabe-04" });
-    // jetzt ist Urfahr nicht mehr Mister X
+    // jetzt ist Urfahr nicht mehr Agent Nobody
     expect(reason(await caught(a, c.teamId!, a.teamId!, "team-uebergabe-05"))).toBe("conflict");
   });
   it("Rückgängig bleibt bei Schiri und Spielleitung", async () => {

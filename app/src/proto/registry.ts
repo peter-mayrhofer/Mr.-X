@@ -67,7 +67,7 @@ export const SCREENS: ScreenDef[] = [
     group: "Im Spiel – Teams",
     title: "Jäger-Karte",
     who: "Team",
-    desc: "Hauptscreen: Mister-X-Spur, Countdown, Status",
+    desc: "Hauptscreen: Agent-Nobody-Spur, Countdown, Status",
     variants: [
       { id: "", label: "Normal" },
       { id: "durchsage", label: "Durchsage" },
@@ -78,8 +78,8 @@ export const SCREENS: ScreenDef[] = [
   {
     n: 7,
     group: "Im Spiel – Teams",
-    title: "Mister-X-Karte",
-    who: "Mister X",
+    title: "Agent-Nobody-Karte",
+    who: "Agent Nobody",
     desc: "Roter Modus, eigener Countdown, Spielfeld-Warnung",
     variants: [
       { id: "", label: "Normal" },
@@ -93,11 +93,11 @@ export const SCREENS: ScreenDef[] = [
     group: "Im Spiel – Teams",
     title: "Übergabe",
     who: "Alle",
-    desc: "Gefangen! / Ihr seid jetzt Mister X! / Erwischt!",
+    desc: "Gefangen! / Ihr seid jetzt Agent Nobody! / Erwischt!",
     variants: [
       { id: "alle", label: "Alle" },
-      { id: "neu", label: "Neuer Mister X" },
-      { id: "erwischt", label: "Alter Mister X" },
+      { id: "neu", label: "Neuer Agent Nobody" },
+      { id: "erwischt", label: "Alter Agent Nobody" },
     ],
   },
   {

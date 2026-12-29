@@ -29,7 +29,7 @@ beforeAll(async () => {
   const urfahr = await join(G, "team", "Urfahr", "falke27");
   const traun = await join(G, "team", "Traun", "falke27");
   await run(admin, "startGame", { mrx: urfahr.teamId });
-  // Spiel lief schon 10 Minuten, mit einer Meldung von Mister X nach 5 Minuten
+  // Spiel lief schon 10 Minuten, mit einer Meldung von Agent Nobody nach 5 Minuten
   const start = Date.now() - 10 * MIN;
   await set(`games/${G}/state/startedAt`, start);
   await set(`games/${G}/handovers/${Object.keys(await val(`games/${G}/handovers`))[0]}/at`, start);

@@ -1,4 +1,4 @@
-// Bonus-Posten (E-75): Code mit Unterschrift, nur während des Spiels, nur vor Ort, einmal pro Team, nicht für Mister X.
+// Bonus-Posten (E-75): Code mit Unterschrift, nur während des Spiels, nur vor Ort, einmal pro Team, nicht für Agent Nobody.
 import { beforeAll, describe, expect, it } from "vitest";
 import { PROTOKOLL } from "../shared/src/index.ts";
 import { call, connect, eventually, join, reason, resetServer, set, superAdminToken, val, type Device } from "./helpers.ts";
@@ -71,7 +71,7 @@ describe("Bonus-Posten", () => {
     expect(reason(await run(traun, "posten", { code: "brunnen1" }))).toBe("invalid");
   });
 
-  it("im Spiel: ohne Standort, zu weit weg, Mister X selbst", async () => {
+  it("im Spiel: ohne Standort, zu weit weg, Agent Nobody selbst", async () => {
     await ok(admin, "startGame", { mrx: urfahr.teamId });
     expect((await einloesen(leonding)).status).toBe("keinStandort");
     await steht(leonding, 0.003); // gut 300 m nördlich vom Brunnen
@@ -81,13 +81,13 @@ describe("Bonus-Posten", () => {
     expect((await einloesen(urfahr)).status).toBe("mrx");
   });
 
-  it("ohne Standort von Mister X bleibt der Posten gültig", async () => {
+  it("ohne Standort von Agent Nobody bleibt der Posten gültig", async () => {
     await steht(traun, 0.0002);
     expect((await einloesen(traun)).status).toBe("keinMrx");
   });
 
-  it("am Posten: Richtung und ungefähre Entfernung zu Mister X, einmal pro Team", async () => {
-    await steht(urfahr, 0.009); // Mister X gut 1 km nördlich
+  it("am Posten: Richtung und ungefähre Entfernung zu Agent Nobody, einmal pro Team", async () => {
+    await steht(urfahr, 0.009); // Agent Nobody gut 1 km nördlich
     expect(await einloesen(traun)).toEqual({ status: "hinweis", name: "Brunnen", m: 1000, richtung: 0 });
     expect((await einloesen(traun)).status).toBe("schon");
     // anderer Posten: nur dort einlösbar

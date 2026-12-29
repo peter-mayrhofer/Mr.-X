@@ -1,4 +1,4 @@
-# Konzept: „Mister X“
+# Konzept: „Agent Nobody“
 
 Stand: Meilenstein 1 (Analyse & Konzept) + Design-Prototyp – **vom Organisator bestätigt am 27.10.2026**
 (alle Vorschläge aus Abschnitt 9 angenommen, siehe E-20). **Aktualisiert in Meilenstein 9b:** Der Server läuft jetzt bei
@@ -12,7 +12,7 @@ Begründungen zu allen Entscheidungen: [`ENTSCHEIDUNGEN.md`](ENTSCHEIDUNGEN.md).
 
 | Thema | Prototyp (`app.js`, 540 Zeilen) | Problem | Neubau |
 |---|---|---|---|
-| Spiel-Logik | läuft im Browser (`tick()` jede Sekunde, Transaktion auf `reports/{slot}`) | Sind Admin- und Mister-X-Handy offline, passiert nichts. Zufallsende nur, wenn Admin-Handy offen ist. | **Server-Autorität**: ein Spielraum pro Spiel (Cloudflare Durable Object) mit Alarmen |
+| Spiel-Logik | läuft im Browser (`tick()` jede Sekunde, Transaktion auf `reports/{slot}`) | Sind Admin- und Agent-Nobody-Handy offline, passiert nichts. Zufallsende nur, wenn Admin-Handy offen ist. | **Server-Autorität**: ein Spielraum pro Spiel (Cloudflare Durable Object) mit Alarmen |
 | Geheimnisse | `secret/teamPw` im Klartext, Admin liest es; Admin-Konto = „wer zuerst kommt“ | Passwort im Klartext, Admin-Übernahme beim ersten Aufruf möglich | Passwörter **gehasht** (PBKDF2), nur der Server kennt sie; Organisator mit eigenem Passwort (Setup-Geheimnis) |
 | Rechte | Rules prüfen Rolle, aber `game`, `handovers`, `locks` sind für **jeden Schiri** frei beschreibbar | Ein Schiri-Handy kann das Spiel beliebig verändern | Spielzustand ändert **nur** der Server; Geräte senden Befehle |
 | Standort | `watchPosition` nur bei offenem Bildschirm, alle 15 m / 30 s | Hintergrund unmöglich | Android-App mit Foreground-Service; Web wie bisher + Wake Lock |
@@ -23,7 +23,7 @@ Begründungen zu allen Entscheidungen: [`ENTSCHEIDUNGEN.md`](ENTSCHEIDUNGEN.md).
 
 **Übernommen werden die Abläufe**, die sich bewährt haben: Team-Login mit gemeinsamem Team-Passwort, Übergabe mit
 Umkreis-Wartezeit, Rückgängig, Strafübergabe, Sofort-Meldung, Durchsage, Offline-Warnung nach 3 Min, Zufallsende-Fenster,
-Notstopp, Auswertung (4 Kategorien), Archiv mit Mister-X-Route + Chat, „Neue Runde vorbereiten“, Großbild.
+Notstopp, Auswertung (4 Kategorien), Archiv mit Agent-Nobody-Route + Chat, „Neue Runde vorbereiten“, Großbild.
 Die E2E-Szenarien aus `test/e2e.js` und die Zonen-Prüfpunkte aus `test/zones.test.mjs` werden 1:1 als Testfälle weitergeführt.
 
 ---
@@ -106,7 +106,7 @@ promo/       Videos, Screenshots und ihre Quellen
 | **Schiri** | Spiel-Code + Name + **Schiri-Code** | wie oben, Rolle `schiri` |
 | **Team** | QR-Code/Link (enthält Spiel-Code) + Teamname + **Team-Passwort** | wie oben, Rolle `team`; ein zweites Handy kann demselben Team beitreten (Ersatzgerät) |
 | **Großbild** | Link mit Großbild-Schlüssel (Admin zeigt QR) | Rolle `screen`: sieht alles wie Admin, darf nichts ändern |
-| **Zuschauer** (optional, pro Spiel einschaltbar) | öffentlicher Zuschauer-Link | Rolle `viewer`: nur Mister-X-Meldungen + Ereignisse, **keine** Live-Positionen, kein Chat |
+| **Zuschauer** (optional, pro Spiel einschaltbar) | öffentlicher Zuschauer-Link | Rolle `viewer`: nur Agent-Nobody-Meldungen + Ereignisse, **keine** Live-Positionen, kein Chat |
 
 Die Mitgliederliste führt **ausschließlich** der Spielraum; aus ihr kommt die Rolle jedes Geräts.
 Mehrere Spiel-Admins pro Spiel sind möglich (jeder mit eigenem Namen → im Protokoll nachvollziehbar).
@@ -114,7 +114,7 @@ Fehlversuche beim Beitritt werden pro IP und Spiel gezählt (max. 20 in 10 Min, 
 
 ### 3.2 Rechte-Matrix (durchgesetzt im Spielraum, automatisiert getestet inkl. Angriffsversuchen)
 
-| Daten / Aktion | Team | Mister-X-Team | Schiri | Spiel-Admin | Großbild | Zuschauer | Super-Admin |
+| Daten / Aktion | Team | Agent-Nobody-Team | Schiri | Spiel-Admin | Großbild | Zuschauer | Super-Admin |
 |---|---|---|---|---|---|---|---|
 | Spielzustand, Meldungen, Übergaben, Wartezeiten lesen | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
 | **Live-Positionen** (`pos`, `staffPos`, `trackerPos`) lesen | ✖ | ✖ | ✔ | ✔ | ✔ | ✖ | ✔ |
@@ -162,7 +162,7 @@ Chat getrennt, damit er nach 30 Tagen gelöscht werden kann).
 **Sparsam gespeichert:** Live gibt es nur den **letzten** Standort pro Team; die Strecke wird beim Eintreffen jedes
 Punkts aufsummiert. Für die Wiederholung (E-72) merkt sich der Spielraum je Team höchstens einen Punkt alle 20 s
 (`spuren`, nie an die Handys); bei Spielende kommen sie in die D1-Tabelle `archive_tracks` und werden nach **30 Tagen**
-gelöscht – danach zeigt die Wiederholung nur noch Mister-X-*Meldungen*. Bei Spielende werden alle Live-Standorte sofort
+gelöscht – danach zeigt die Wiederholung nur noch Agent-Nobody-*Meldungen*. Bei Spielende werden alle Live-Standorte sofort
 gelöscht.
 
 **Löschfristen** (im Server umgesetzt und getestet, Datenschutzhinweis in der App unter Regeln → Datenschutz):
@@ -171,7 +171,7 @@ gelöscht.
 |---|---|
 | Live-Standorte (Teams, Schiris, Tracker) | sofort bei Spielende |
 | Chat, Direktnachrichten, Protokoll der Spielleitung | 30 Tage nach Spielende (bzw. sofort bei „Neue Runde“) |
-| Archiv (Auswertung, Meldungen von Mister X, Übergaben, Teamnamen) | 1 Jahr (täglicher Cron) |
+| Archiv (Auswertung, Meldungen von Agent Nobody, Übergaben, Teamnamen) | 1 Jahr (täglicher Cron) |
 | Chat im Archiv | 30 Tage (täglicher Cron) |
 | Wege der Teams fürs Nachspielen (`archive_tracks`, ein Punkt alle 20 s) | 30 Tage (täglicher Cron) |
 | Prüfsumme der IP-Adresse nach falschem Passwort | 10 Minuten |
@@ -187,20 +187,20 @@ die Handys rechnen ihren Countdown mit der Server-Zeit, die in jeder Nachricht d
 
 | # | Regel | Umsetzung |
 |---|---|---|
-| 1, 2 | Mister X startet zuerst, nach 10 Min Meldung, dann laufen alle los | Start: `mrx` gesetzt, **Startsperre** (`locks`) für alle Jäger bis `startedAt + headStartMin`; erste Meldung genau dann |
-| 3, 4 | Tapperl → Übergabe; altes Team + Teams in der Nähe warten 5 Min | Befehl `handover` (nur Schiri/Admin). Übergabeort = Standort des neuen Mister X (Fallback: alter Mister X, Schiri). Gesperrt: altes Team + alle Teams mit **frischem** Standort im Umkreis `radiusM`; der neue Mister X nie. Sofort eine Meldung („Übergabe-Meldung“), nächste automatische Meldung nach `intervalMin` |
-| 5 | Meldung alle 10 (später 5) Min | `nextReportAt = lastReportAt + intervalMin`. Bei Intervalländerung: `max(lastReportAt + neu, jetzt + 1 Min)` → Mister X hat immer mind. 1 Min Vorwarnung |
-| 7, 9 | nicht in Gebäuden / Grenzstraßen gehören dazu | Spielfeld mit Toleranz (`toleranceM`, Standard 20 m; Prüfung über 32 Punkte im Kreis, auf 0,4 m genau). Abstand zur Grenze für die Mister-X-Warnung exakt. Gebäude prüft die App nicht (Schiri) |
+| 1, 2 | Agent Nobody startet zuerst, nach 10 Min Meldung, dann laufen alle los | Start: `mrx` gesetzt, **Startsperre** (`locks`) für alle Jäger bis `startedAt + headStartMin`; erste Meldung genau dann |
+| 3, 4 | Tapperl → Übergabe; altes Team + Teams in der Nähe warten 5 Min | Befehl `handover` (nur Schiri/Admin). Übergabeort = Standort des neuen Agent Nobody (Fallback: alter Agent Nobody, Schiri). Gesperrt: altes Team + alle Teams mit **frischem** Standort im Umkreis `radiusM`; der neue Agent Nobody nie. Sofort eine Meldung („Übergabe-Meldung“), nächste automatische Meldung nach `intervalMin` |
+| 5 | Meldung alle 10 (später 5) Min | `nextReportAt = lastReportAt + intervalMin`. Bei Intervalländerung: `max(lastReportAt + neu, jetzt + 1 Min)` → Agent Nobody hat immer mind. 1 Min Vorwarnung |
+| 7, 9 | nicht in Gebäuden / Grenzstraßen gehören dazu | Spielfeld mit Toleranz (`toleranceM`, Standard 20 m; Prüfung über 32 Punkte im Kreis, auf 0,4 m genau). Abstand zur Grenze für die Agent-Nobody-Warnung exakt. Gebäude prüft die App nicht (Schiri) |
 | 10 | Verkleinerung | Befehl `setCut` → Bereich gesperrt, System-Meldung + Push „Der Norden wird gesperrt!“ |
-| 11, 13 | Schiri/Admin entscheidet, Strafübergabe | Befehl `handover` mit `type: strafe`; Spielfeld-Warnung geht an Mister X + Schiri + Admin, Konsequenz entscheidet der Mensch |
-| 12 | Wer am Ende Mister X ist, gewinnt | Zufallszeitpunkt gleichverteilt in `[Start + endMinH, Start + endMaxH]`, nur in `secrets` gespeichert; der Alarm des Spielraums beendet das Spiel |
+| 11, 13 | Schiri/Admin entscheidet, Strafübergabe | Befehl `handover` mit `type: strafe`; Spielfeld-Warnung geht an Agent Nobody + Schiri + Admin, Konsequenz entscheidet der Mensch |
+| 12 | Wer am Ende Agent Nobody ist, gewinnt | Zufallszeitpunkt gleichverteilt in `[Start + endMinH, Start + endMaxH]`, nur in `secrets` gespeichert; der Alarm des Spielraums beendet das Spiel |
 | – | Rückgängig | nur die **letzte** Übergabe, nur innerhalb `undoMin` (2 Min), stellt `mrx`, `mrxSince`, `nextReportAt` aus `prev` wieder her, entfernt die dadurch gesetzten Wartezeiten, markiert die Übergabe-Meldung als `void` |
 | – | Sofort-Meldung (Strafe) | zusätzliche Meldung, Meldeplan läuft unverändert weiter |
 | – | Pause (Vorschlag) | friert Meldeplan, Wartezeiten und Spielende ein; beim Fortsetzen werden alle Zeiten um die Pausendauer verschoben |
 
 **Standortquelle für Meldungen und Umkreis** (eine gemeinsame Funktion in `shared/`, von Server und Karte genutzt):
 1. Tracker, der „der Fahne“ zugeordnet ist (wenn jünger als 2 Min)
-2. Mister-X-Gerät (jünger als 2 Min)
+2. Agent-Nobody-Gerät (jünger als 2 Min)
 3. Schiri, der der Fahne folgt (jünger als 2 Min)
 4. sonst der **letzte bekannte** Standort aus 1–3 → Meldung zeigt „letzter bekannter Standort von 14:32“
 
@@ -214,7 +214,7 @@ gelten als GPS-Rauschen.
 
 ## 6. Abläufe
 
-### 6.1 Automatische Mister-X-Meldung
+### 6.1 Automatische Agent-Nobody-Meldung
 
 ```mermaid
 sequenceDiagram
@@ -222,7 +222,7 @@ sequenceDiagram
   participant P as Web Push
   participant H as Handys (Live-Verbindung)
   Note over R: Alarm genau zu nextReportAt (auch ohne ein Handy online)
-  R->>R: Standortquelle wählen (Tracker > Mister-X-Handy > Schiri > letzter)
+  R->>R: Standortquelle wählen (Tracker > Agent-Nobody-Handy > Schiri > letzter)
   R->>R: Meldung + System-Nachricht speichern, nextReportAt += Intervall, nächsten Alarm stellen
   R-->>H: Änderung an alle (Radar-Ping, Countdown springt neu) + Benachrichtigung
   R->>P: Web Push an Geräte mit Abo, deren App gerade nicht sichtbar ist
@@ -239,9 +239,9 @@ sequenceDiagram
   participant H as alle Handys
   S->>S: „Übergabe“ → Team wählen (sortiert nach Nähe) → Art → Bestätigen
   S->>R: POST /api handover {to, type, expectedMrx, requestId}
-  R->>R: Rolle Schiri/Admin? Spiel läuft? Mister X noch expectedMrx? (zwei Schiris gleichzeitig → nur einer zählt)
+  R->>R: Rolle Schiri/Admin? Spiel läuft? Agent Nobody noch expectedMrx? (zwei Schiris gleichzeitig → nur einer zählt)
   R->>R: Übergabe mit Vorzustand, Wartezeiten (altes Team + Umkreis), Übergabe-Meldung, Chat, Protokoll
-  R-->>H: Änderungen + Benachrichtigungen: „Ihr seid Mister X!“ · „5 Min warten“ · „Übergabe“
+  R-->>H: Änderungen + Benachrichtigungen: „Ihr seid Agent Nobody!“ · „5 Min warten“ · „Übergabe“
   R-->>S: ok (+ Liste gesperrter Teams)
   Note over S: „Rückgängig“ 2 Min lang sichtbar
   S->>R: undo {handoverId}
@@ -275,14 +275,14 @@ wird das Team entfernt oder eine neue Runde vorbereitet, landet das Gerät mit e
 
 ## 7. Standort, Akku, schlechtes Netz
 
-- **Senderhythmus (adaptiv):** Mister X alle 10 s oder bei > 15 m Bewegung; Jäger und Schiris alle 15 s / > 15 m;
+- **Senderhythmus (adaptiv):** Agent Nobody alle 10 s oder bei > 15 m Bewegung; Jäger und Schiris alle 15 s / > 15 m;
   vor Spielstart jede Minute; nach Spielende gar nicht. Punkte mit Genauigkeit > 100 m werden gekennzeichnet.
-- **Android-App:** Foreground-Service mit Dauer-Benachrichtigung „Mister X läuft – Standort wird geteilt“,
+- **Android-App:** Foreground-Service mit Dauer-Benachrichtigung „Agent Nobody läuft – Standort wird geteilt“,
   Berechtigungen `ACCESS_FINE_LOCATION`, `ACCESS_BACKGROUND_LOCATION`, `FOREGROUND_SERVICE_LOCATION`,
   `POST_NOTIFICATIONS`, Bitte um Ausnahme von der Akku-Optimierung (mit Schritt-für-Schritt-Hilfe im Onboarding).
 - **iPhone (ehrlich):** Safari/PWA sendet **keinen** Standort, wenn der Bildschirm aus ist oder eine andere App offen ist.
   Lösung im Spiel: Bildschirm anlassen (Wake Lock), Powerbank. Push funktioniert nur, wenn die Web-App zum
-  Home-Bildschirm hinzugefügt wurde (ab iOS 16.4). Für Mister X fängt der Schiri-Fallback Lücken auf.
+  Home-Bildschirm hinzugefügt wurde (ab iOS 16.4). Für Agent Nobody fängt der Schiri-Fallback Lücken auf.
 - **Offline:** Die Live-Verbindung verbindet sich mit wachsender Pause selbst neu und holt dann einen frischen Snapshot;
   der neueste Standort wartet und geht danach raus. Die App zeigt „Offline – letzte Daten von 14:32“. Befehle werden bei
   Netzfehlern mit derselben Kennung wiederholt und nie doppelt ausgeführt. Die Kartenkacheln des Spielfelds werden beim Beitritt vorgeladen (≈ 30 Kacheln, erlaubt laut
@@ -310,19 +310,19 @@ der Organisator selbst (E-64).
 
 | # | Frage | Vorschlag |
 |---|---|---|
-| F1 | **Logos & Farben:** Welche Logos und Farben verwendet die App? | Eigenes Mister-X-Logo (E-61, E-62), Farben Mister-X-Rot `#C51A1A` und -Blau `#214C6B` |
+| F1 | **Logos & Farben:** Welche Logos und Farben verwendet die App? | Eigenes Agent-Nobody-Logo (E-61, E-62), Farben Agent-Nobody-Rot `#C51A1A` und -Blau `#214C6B` |
 | F2 | **Pause-Funktion** (z. B. Regen)? | **Ja**: friert Meldungen, Wartezeiten und Spielende ein |
 | F3 | **Aufbewahrung** Archiv / Chat? | Archiv (Meldungen, Übergaben, Auswertung) **1 Jahr**, Chat **30 Tage**, Live-Standorte **sofort bei Spielende** gelöscht |
 | F4 | Sehen sich **Jäger-Teams gegenseitig** auf der Karte? | **Nein** (wie bisher) |
-| F5 | Sieht **Mister X die Jäger**? | **Nein** (wie bisher) |
-| F6 | **Zuschauer-/Eltern-Modus**? Was darf er zeigen? | Ja, pro Spiel einschaltbar: nur Mister-X-Meldungen, Übergaben, Spielfeld, Rangliste – **keine** Live-Positionen, kein Chat |
+| F5 | Sieht **Agent Nobody die Jäger**? | **Nein** (wie bisher) |
+| F6 | **Zuschauer-/Eltern-Modus**? Was darf er zeigen? | Ja, pro Spiel einschaltbar: nur Agent-Nobody-Meldungen, Übergaben, Spielfeld, Rangliste – **keine** Live-Positionen, kein Chat |
 | F7 | Wer ist **Super-Admin**? Wie viele Spiel-Admins? | Super-Admin: der Organisator (Konto `mr.x.rf.ooe@gmail.com` bei Cloudflare; in der App eigenes Organisator-Passwort, E-33). Beliebig viele Spiel-Admins über das Admin-Passwort, jeder mit Namen |
-| F8 | Soll der Start-Mister-X **ausgelost** werden können? | **Ja**, mit Los-Animation; alternativ direkt wählen |
+| F8 | Soll der Start-Agent-Nobody **ausgelost** werden können? | **Ja**, mit Los-Animation; alternativ direkt wählen |
 | F9 | **Vorsprung am Start** = Meldeintervall oder eigener Wert? | eigener Wert `headStartMin`, Standard 10 Min |
-| F10 | Nach einer Übergabe **sofort** den Standort des neuen Mister X melden? (`archiv/SPEC.md`: ja) | **Ja**, Übergabe-Meldung am Übergabeort |
+| F10 | Nach einer Übergabe **sofort** den Standort des neuen Agent Nobody melden? (`archiv/SPEC.md`: ja) | **Ja**, Übergabe-Meldung am Übergabeort |
 | F11 | **Umkreis** für die Wartezeit nach Übergabe? | 200 m (wie Prototyp), live änderbar |
 | F12 | **Datenschutz:** Wer ist „Verantwortlicher“ (Name, Adresse, Kontakt-E-Mail) für den Datenschutzhinweis? | Der Organisator Peter Mayrhofer (E-64) |
-| F13 | **APK-Verteilung:** Das Repository ist privat → GitHub-Downloads brauchen ein Konto. | APK über die eigene Adresse ausliefern (`https://mister-x.mr-x-ooe.workers.dev/mister-x.apk`, E-38) + QR-Code |
+| F13 | **APK-Verteilung:** Das Repository ist privat → GitHub-Downloads brauchen ein Konto. | APK über die eigene Adresse ausliefern (`https://mister-x.mr-x-ooe.workers.dev/agent-nobody.apk`, E-38) + QR-Code |
 | F14 | Darf ein Team ein **zweites Handy** (Ersatzgerät) anmelden? | **Ja**, gleiches Team-Passwort; das jeweils neueste Signal zählt |
 
 ---
@@ -330,14 +330,14 @@ der Organisator selbst (E-64).
 ## 10. Design-Konzept (Kurzfassung – Details im Klick-Prototyp)
 
 **Leitidee „Fahndung in Rot-Weiß“:** dunkles Nacht-Blau als Spielfläche, kräftiges
-Rot für alles, was mit Mister X und Aktionen zu tun hat, Weiß für Lesbarkeit. Agenten-Elemente sparsam:
+Rot für alles, was mit Agent Nobody und Aktionen zu tun hat, Weiß für Lesbarkeit. Agenten-Elemente sparsam:
 schmale, fette Großbuchstaben-Überschriften (wie Akten-Stempel), Radar-Ping bei Meldungen, gestrichelte Spur,
 Ecken-Markierungen wie ein Fadenkreuz am Countdown. Wärme: runde Formen, Fahne + Falke, freundliche
-Sprache („Tapperl“, „Ihr seid Mister X!“).
+Sprache („Tapperl“, „Ihr seid Agent Nobody!“).
 
 - **Drei Darstellungen:** *Dunkel* (Standard im Spiel), *Hell*, **Sonne** (Hochkontrast: weißer Grund, schwarze Schrift,
   dicke Ränder, keine Transparenzen) – automatisch nach System, im Spiel mit einem Tipp umschaltbar.
-- **Mister-X-Modus:** Rahmen + Statusleiste wechseln auf Rot, Fahnen-Symbol – sofort erkennbar, auch aus dem Augenwinkel.
+- **Agent-Nobody-Modus:** Rahmen + Statusleiste wechseln auf Rot, Fahnen-Symbol – sofort erkennbar, auch aus dem Augenwinkel.
 - **Typografie:** *Barlow Condensed* (Überschriften, Countdown, tabellarische Ziffern) + *Inter* (Text), lokal
   eingebunden, Mindestgröße 16 px; Countdown 48–96 px.
 - **Bedienung:** Touch-Ziele ≥ 48 px (wichtige ≥ 56 px), Hauptaktionen unten in der Daumenzone, gefährliche Aktionen

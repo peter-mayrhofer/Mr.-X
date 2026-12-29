@@ -117,7 +117,7 @@ Im Browser öffnen:
 2. **„Erstes Mal hier oder Passwort vergessen?“** antippen.
 3. **Setup-Geheimnis** aus Schritt 6 und ein **neues Organisator-Passwort** (mindestens 10 Zeichen) eingeben →
    **Passwort festlegen**. Du bist jetzt angemeldet (das Gerät merkt sich das 7 Tage).
-4. **Neues Spiel** → Name (z. B. „Mister X Linz 2027“), Spiel-Code wird vorgeschlagen, Vorlage **Linz Innenstadt**,
+4. **Neues Spiel** → Name (z. B. „Agent Nobody Linz 2027“), Spiel-Code wird vorgeschlagen, Vorlage **Linz Innenstadt**,
    **Admin-Passwort** für die Spielleitung → anlegen.
 5. **Öffnen** → du bist Spielleitung dieses Spiels → unter **Teams & Zugänge** Team-Passwort und Schiri-Code festlegen,
    QR-Code drucken.
@@ -138,9 +138,9 @@ Nur wenn du in Schritt 2 eine **andere Subdomain** gewählt hast: GitHub → Rep
 variables → Actions → Variables → New repository variable**: Name `MRX_API_URL`, Wert z. B.
 `https://mister-x.meine-subdomain.workers.dev` – danach eine neue APK bauen ([`ANDROID-APK.md`](ANDROID-APK.md)).
 
-**APK über die eigene Adresse verteilen (ohne GitHub-Konto für die Teams):** die fertige `mister-x.apk` (aus dem
-GitHub-Release) nach `app\public\mister-x.apk` kopieren und `npm run deploy` ausführen. Dann ist sie unter
-`https://mister-x.mr-x-ooe.workers.dev/mister-x.apk` zum Herunterladen da (die Datei kommt nie ins Repository), und
+**APK über die eigene Adresse verteilen (ohne GitHub-Konto für die Teams):** die fertige `agent-nobody.apk` (aus dem
+GitHub-Release) nach `app\public\agent-nobody.apk` kopieren und `npm run deploy` ausführen. Dann ist sie unter
+`https://mister-x.mr-x-ooe.workers.dev/agent-nobody.apk` zum Herunterladen da (die Datei kommt nie ins Repository), und
 die Startseite zeigt am Android-Handy den Knopf **„Android-App installieren“** – die Teams kommen also einfach über
 den QR-Code vom Flyer zur App.
 
@@ -153,7 +153,7 @@ Abschnitt 9).
 
 1. **Neue Version = Tag `v…`** (z. B. `git tag v2.0.0` und `git push origin v2.0.0`). GitHub baut dann die APK
    (Workflow „Android-APK“) und die Desktop-Dateien (Workflow „Desktop-App“) und hängt alles ans Release:
-   `Mister-X-Setup.exe` (Windows), `Mister-X.dmg` (macOS), `mister-x.deb` (Linux). Handstart: **Actions → Desktop-App →
+   `Agent-Nobody-Setup.exe` (Windows), `Agent-Nobody.dmg` (macOS), `agent-nobody.deb` (Linux). Handstart: **Actions → Desktop-App →
    Run workflow** (erst möglich, wenn der Workflow auf dem Standard-Branch liegt).
 2. **Der nächste Deploy** (Abschnitt 10) holt die Desktop-Dateien des letzten Releases selbst nach `download/` auf den
    Server. Gibt es noch kein Release, läuft der Deploy trotzdem durch. Ein Deploy ohne neues Release behält also die
@@ -177,7 +177,7 @@ Abschnitt 9).
 
 Ist das einmal eingerichtet, veröffentlicht GitHub jede Änderung auf dem Standard-Branch des Repositorys selbst
 (derzeit `claude/vibrant-darwin-2gk2cj`, siehe GitHub → Settings → Branches; Workflow „Deploy“): Android-App
-bauen, als `mister-x.apk` in die Web-App legen, alles auf Cloudflare hochladen. Web-App und APK sind dann immer vom
+bauen, als `agent-nobody.apk` in die Web-App legen, alles auf Cloudflare hochladen. Web-App und APK sind dann immer vom
 selben Stand – und die Android-App zeigt den Teams **„Neue Version der App – Jetzt installieren“**, sobald es eine
 neuere gibt. Auf deinem Computer brauchst du dafür nichts mehr.
 

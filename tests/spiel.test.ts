@@ -55,7 +55,7 @@ describe("Start (Regel 1, 2, 12)", () => {
     expect(reason(await run(schiri, "handover", { to: team.b!.id, type: "fang", expectedMrx: team.a!.id, requestId: "vorstart1" }))).toBe(
       "wrongPhase",
     ));
-  it("Start mit gewähltem Mister X: Startsperre für alle anderen, geheimes Ende im Fenster", async () => {
+  it("Start mit gewähltem Agent Nobody: Startsperre für alle anderen, geheimes Ende im Fenster", async () => {
     const before = Date.now();
     expect(await ok(admin, "startGame", { mrx: team.a!.id })).toEqual({ mrx: team.a!.id });
     const s = await state();
@@ -68,7 +68,7 @@ describe("Start (Regel 1, 2, 12)", () => {
     expect(endAt).toBeGreaterThanOrEqual(before + 180 * MIN);
     expect(endAt).toBeLessThanOrEqual(Date.now() + 240 * MIN);
     expect(await val(`games/${G}/info/phase`)).toBe("laeuft");
-    expect((await lastChat()).text).toContain("Urfahr ist Mister X");
+    expect((await lastChat()).text).toContain("Urfahr ist Agent Nobody");
   });
   it("zweimal starten geht nicht", async () => expect(reason(await run(admin, "startGame", { mrx: "random" }))).toBe("wrongPhase"));
 });
@@ -88,7 +88,7 @@ describe("Meldungen per Alarm (Regel 5, Abschnitt 4.3)", () => {
     expect((await state()).nextReportAt).toBe(due + 10 * MIN);
     expect(await lastChat()).toMatchObject({ kind: "sys", reportId: rs[0]![0] });
   });
-  it("Mister-X-Handy ohne frischen Standort → Schiri, der der Fahne folgt (ohne dass ein Handy anstößt)", async () => {
+  it("Agent-Nobody-Handy ohne frischen Standort → Schiri, der der Fahne folgt (ohne dass ein Handy anstößt)", async () => {
     expect(reason(await run(team.a!, "follow", { on: true }))).toBe("forbidden");
     await ok(schiri, "follow", { on: true });
     await setPos("a", 0, Date.now() - 5 * MIN);
@@ -115,7 +115,7 @@ describe("Übergabe (Regel 3, 4) und Rückgängig", () => {
     expect(
       reason(await run(team.b!, "handover", { to: team.b!.id, type: "fang", expectedMrx: team.a!.id, requestId: "teamversuch" })),
     ).toBe("forbidden"));
-  it("Fang: altes Team + Teams im Umkreis warten, der neue Mister X und weit entfernte nicht, sofort eine Meldung", async () => {
+  it("Fang: altes Team + Teams im Umkreis warten, der neue Agent Nobody und weit entfernte nicht, sofort eine Meldung", async () => {
     await Promise.all([setPos("a", 0), setPos("b", 0.00045), setPos("c", 0.0009), setPos("d", 0.01)]);
     await set(`games/${G}/locks/${team.b!.id}`, { until: Date.now() + MIN, reason: "manuell" });
     const r = await ok(schiri, "handover", { to: team.b!.id, type: "fang", expectedMrx: team.a!.id, requestId: "fang-0001" });
@@ -128,7 +128,7 @@ describe("Übergabe (Regel 3, 4) und Rückgängig", () => {
     expect(Object.keys(locks).sort()).toEqual([team.a!.id, team.c!.id].sort());
     expect(locks[team.a!.id].until - Date.now()).toBeGreaterThan(4 * MIN);
     expect((await reports()).at(-1)![1]).toMatchObject({ teamId: team.b!.id, kind: "uebergabe", src: "handy" });
-    expect((await lastChat()).text).toBe("Traun hat Urfahr gefangen und ist jetzt Mister X! 5 Min Wartezeit in der Nähe.");
+    expect((await lastChat()).text).toBe("Traun hat Urfahr gefangen und ist jetzt Agent Nobody! 5 Min Wartezeit in der Nähe.");
   });
   it("dieselbe Anfrage nach Netzabbruch nochmal → nichts doppelt", async () => {
     const r = await ok(schiri, "handover", { to: team.b!.id, type: "fang", expectedMrx: team.a!.id, requestId: "fang-0001" });
@@ -401,7 +401,7 @@ describe("Strecke und GPS-Sprünge (Standorte über die Live-Verbindung)", () =>
 });
 
 describe("Teams verwalten", () => {
-  it("umbenennen (eindeutig), Mister X nicht entfernen", async () => {
+  it("umbenennen (eindeutig), Agent Nobody nicht entfernen", async () => {
     expect(reason(await run(admin, "renameTeam", { teamId: team.d!.id, name: "urfahr" }))).toBe("exists");
     await ok(admin, "renameTeam", { teamId: team.d!.id, name: "Pichling Süd" });
     expect(await val(`games/${G}/teams/${team.d!.id}/name`)).toBe("Pichling Süd");

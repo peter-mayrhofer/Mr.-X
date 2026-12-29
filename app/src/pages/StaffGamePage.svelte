@@ -54,7 +54,7 @@
   $effect(() => (isAdmin ? undefined : push.watch(g, uid)));
   const phase = $derived(game.state?.phase);
 
-  // Schiri: Standort mit Namen (Karte der anderen Schiris, Ersatz-Standort für Mister X).
+  // Schiri: Standort mit Namen (Karte der anderen Schiris, Ersatz-Standort für Agent Nobody).
   // Nur am Spielende neu auswerten (wie TeamPage: kein Neustart des Vordergrund-Dienstes bei gesperrtem Handy)
   const ended = $derived(phase === "beendet");
   $effect(() => {
@@ -160,7 +160,7 @@
   });
   onDestroy(() => (uebung.laeuft = false));
 
-  // Spielleitung: neue Warnungen (Funkstille, Akku, Sperrgebiet, Mister X an der Grenze) einmal melden
+  // Spielleitung: neue Warnungen (Funkstille, Akku, Sperrgebiet, Agent Nobody an der Grenze) einmal melden
   // eslint-disable-next-line svelte/prefer-svelte-reactivity -- reine Buchführung
   const warned = new Set<string>();
   let warnReady = false;

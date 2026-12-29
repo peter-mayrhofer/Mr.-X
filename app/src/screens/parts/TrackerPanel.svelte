@@ -1,7 +1,7 @@
 <!--
   Tracker (Meilenstein 11): externe Geräte – GPS-Tracker in der Fahne oder alte Handys mit „Traccar Client“ – anlegen,
   einem Team oder der Fahne zuordnen, Einrichtung anzeigen. Der Tracker der Fahne ist die erste Standortquelle für
-  Mister-X-Meldungen; ein Team-Tracker hat Vorrang vor dem Handy des Teams.
+  Agent-Nobody-Meldungen; ein Team-Tracker hat Vorrang vor dem Handy des Teams.
 -->
 <script lang="ts">
   import { BatteryFull, BatteryLow, Copy, Flag, Plus, Radio, Settings2, Trash } from "@lucide/svelte";

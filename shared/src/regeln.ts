@@ -3,7 +3,7 @@ const MIN = 60_000;
 
 /**
  * Regel 5 (Meldeintervall) bei Änderung während des Spiels: nächste Meldung = letzte + neues Intervall,
- * aber nie früher als 1 Min ab jetzt (Mister X bekommt immer eine Vorwarnung). KONZEPT Abschnitt 5.
+ * aber nie früher als 1 Min ab jetzt (Agent Nobody bekommt immer eine Vorwarnung). KONZEPT Abschnitt 5.
  */
 export function nextReportAfterIntervalChange(lastReportAt: number, intervalMin: number, now: number): number {
   return Math.max(lastReportAt + intervalMin * MIN, now + MIN);

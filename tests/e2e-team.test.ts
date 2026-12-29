@@ -1,6 +1,6 @@
 // Ende-zu-Ende (Meilenstein 5): drei simulierte Team-Handys mit Fake-GPS spielen durch die echte App –
 // Onboarding, Warteraum mit Standort-Check, Start mit Wartezeit, Meldung (per Alarm des Servers), Chat, Übergabe mit
-// Szenen, Rückgängig, Durchsage, Verkleinerung, Spielfeld-Warnung für Mister X, Spielende mit Auswertung.
+// Szenen, Rückgängig, Durchsage, Verkleinerung, Spielfeld-Warnung für Agent Nobody, Spielende mit Auswertung.
 // Die Spielleitung bedient hier noch die Server-Schnittstelle direkt (ihre Oberfläche folgt in Meilenstein 6).
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { ViteDevServer } from "vite";
@@ -92,13 +92,13 @@ describe("Team-Handys im Spiel", { timeout: 60_000 }, () => {
     await visible(p.page, `${T.lobby.check.push}: ${T.lobby.gut}`);
   }, 90_000);
 
-  it("Start: Mister X sieht den roten Modus, Jäger die Wartezeit mit Countdown, GPS läuft ohne Neustart weiter", async () => {
+  it("Start: Agent Nobody sieht den roten Modus, Jäger die Wartezeit mit Countdown, GPS läuft ohne Neustart weiter", async () => {
     const gpsStarts = () => phones.Traun!.page.evaluate(() => (window as unknown as { gpsStarts: number }).gpsStarts);
     const before = await gpsStarts();
     expect(before).toBeGreaterThan(0);
     await api("startGame", { mrx: phones.Urfahr!.id });
     await visible(phones.Urfahr!.page, T.status.ihrSeidMrx);
-    // „Ihr seid Mister X!“ geht an Urfahr – die App ist offen und sichtbar, also über die Verbindung statt per Web-Push
+    // „Ihr seid Agent Nobody!“ geht an Urfahr – die App ist offen und sichtbar, also über die Verbindung statt per Web-Push
     await expect.poll(async () => (await outbox(G)).find((x) => x.title === PUSH_TITLE.neuerMrx)?.to).toHaveLength(1);
     const lock = phones.Traun!.page.getByRole("alertdialog", { name: T.wartezeit.titel });
     await lock.waitFor();
@@ -139,7 +139,7 @@ describe("Team-Handys im Spiel", { timeout: 60_000 }, () => {
     await l.getByRole("button", { name: T.tabs.karte, exact: true }).click();
   });
 
-  it("Übergabe: neuer Mister X, Erwischt + Wartezeit, alle anderen sehen „Gefangen!“", async () => {
+  it("Übergabe: neuer Agent Nobody, Erwischt + Wartezeit, alle anderen sehen „Gefangen!“", async () => {
     const before = (await val(`games/${G}/state/mrx`)) as string;
     expect(before).toBe(phones.Urfahr!.id);
     await api("handover", { to: phones.Traun!.id, type: "fang", expectedMrx: before, requestId: "e2e-fang-1" });
@@ -168,7 +168,7 @@ describe("Team-Handys im Spiel", { timeout: 60_000 }, () => {
     await visible(phones.Leonding!.page, T.verkleinerung.titel("Norden"));
   });
 
-  it("Mister X verlässt das Spielfeld → rote Warnung", async () => {
+  it("Agent Nobody verlässt das Spielfeld → rote Warnung", async () => {
     await phones.Urfahr!.ctx.setGeolocation({ latitude: 48.33, longitude: 14.24, accuracy: 8 });
     await visible(phones.Urfahr!.page, T.mrx.draussen);
   });

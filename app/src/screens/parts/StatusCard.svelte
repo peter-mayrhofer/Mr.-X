@@ -1,6 +1,6 @@
 <!--
   Statusleiste oben (Abschnitt 7.2): in unter 2 Sekunden erfassbar.
-  Jäger/Schiri: „Mister X: <Team>“ + Countdown bis zur nächsten Meldung. Mister X: roter Modus „Ihr seid Mister X!“.
+  Jäger/Schiri: „Agent Nobody: <Team>“ + Countdown bis zur nächsten Meldung. Agent Nobody: roter Modus „Ihr seid Agent Nobody!“.
 -->
 <script lang="ts">
   import { Clock3, Satellite, Wifi, WifiOff } from "@lucide/svelte";

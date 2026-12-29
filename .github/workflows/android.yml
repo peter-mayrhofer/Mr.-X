@@ -55,21 +55,21 @@ jobs:
         run: |
           # Versionsnummer = Minuten seit 1970: steigt immer, auch zwischen diesem Workflow und „Deploy“
           export MRX_VERSION_CODE=$(( $(date +%s) / 60 ))
-          if [ "$SIGNED" = "true" ]; then ./gradlew assembleRelease --no-daemon; cp app/build/outputs/apk/release/app-release.apk ../../mister-x.apk
-          else ./gradlew assembleDebug --no-daemon; cp app/build/outputs/apk/debug/app-debug.apk ../../mister-x-test.apk; fi
+          if [ "$SIGNED" = "true" ]; then ./gradlew assembleRelease --no-daemon; cp app/build/outputs/apk/release/app-release.apk ../../agent-nobody.apk
+          else ./gradlew assembleDebug --no-daemon; cp app/build/outputs/apk/debug/app-debug.apk ../../agent-nobody-test.apk; fi
 
       - uses: actions/upload-artifact@v6
         with:
-          name: mister-x-apk
-          path: mister-x*.apk
+          name: agent-nobody-apk
+          path: agent-nobody*.apk
           retention-days: 30
 
       - name: Release
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v3
         with:
-          files: mister-x.apk
-          body: "Android-App „Mister X“. Installation: docs/ANDROID-APK.md"
+          files: agent-nobody.apk
+          body: "Android-App „Agent Nobody“. Installation: docs/ANDROID-APK.md"
 
   # Gerätetest im Android-Emulator (Definition of Done: Standort bei gesperrtem Bildschirm, Benachrichtigungen).
   # Die Test-APK spricht mit dem Spiel-Server auf diesem Rechner (im Emulator über adb reverse als 127.0.0.1:8787).

@@ -1,6 +1,6 @@
 <!--
   Übergabe-Moment (Abschnitt 7.3/8.5): alle sehen „Gefangen! Die Fahne geht an …“,
-  das neue Mister-X-Team „Ihr seid jetzt Mister X!“, das alte „Erwischt!“.
+  das neue Agent-Nobody-Team „Ihr seid jetzt Agent Nobody!“, das alte „Erwischt!“.
 -->
 <script lang="ts">
   import { ArrowRight, Flag } from "@lucide/svelte";

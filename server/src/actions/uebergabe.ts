@@ -19,10 +19,10 @@ import { PROTOKOLL as P } from "@mrx/shared";
 type D = Record<string, unknown>;
 const REQUEST_ID = /^[A-Za-z0-9_-]{8,40}$/;
 const fresh = (p: Position | null | undefined, now: number) => (p && !p.suspect && now - p.t <= FRESH_MS ? p : null);
-/** so weit dürfen Mister X und Fänger bei einer selbst gemeldeten Übergabe auseinander sein (plus GPS-Genauigkeit beider) */
+/** so weit dürfen Agent Nobody und Fänger bei einer selbst gemeldeten Übergabe auseinander sein (plus GPS-Genauigkeit beider) */
 export const PRUEF_M = 150;
 
-/** Selbst gemeldeter Fang: passen die Standorte von Mister X und Fänger zusammen? Sonst `pruefen` für die Spielleitung. */
+/** Selbst gemeldeter Fang: passen die Standorte von Agent Nobody und Fänger zusammen? Sonst `pruefen` für die Spielleitung. */
 function pruefe(from: Position | null, to: Position | null): { distM?: number } | undefined {
   if (!from || !to) return {};
   const dm = distanceM(from, to);
@@ -30,12 +30,12 @@ function pruefe(from: Position | null, to: Position | null): { distM?: number } 
 }
 
 /**
- * Fahne geht an ein anderes Team. Nur wenn Mister X noch `expectedMrx` ist (zwei Schiris gleichzeitig → nur einer zählt).
+ * Fahne geht an ein anderes Team. Nur wenn Agent Nobody noch `expectedMrx` ist (zwei Schiris gleichzeitig → nur einer zählt).
  * `requestId` vom Handy: dieselbe Anfrage nach Netzabbruch nochmal → keine zweite Übergabe (Abschnitt 9.1).
  */
 export function handover(room: GameRoom, d: D, a: Auth): ApiResults["handover"] {
   const { to, expectedMrx, requestId: rid, type } = d;
-  // Schiri und Spielleitung immer; ein Team nur, wenn die Spielleitung es freigegeben hat – und nur als Mister X für
+  // Schiri und Spielleitung immer; ein Team nur, wenn die Spielleitung es freigegeben hat – und nur als Agent Nobody für
   // den eigenen Fang („Wir wurden gefangen“), nie als Strafübergabe und nie für ein anderes Team
   const m = a.uid ? room.d.members[a.uid] : undefined;
   let who: Who;
@@ -44,8 +44,8 @@ export function handover(room: GameRoom, d: D, a: Auth): ApiResults["handover"] 
     if (!team?.handover) fail("forbidden", "Die Spielleitung hat die Übergabe für euer Team nicht freigegeben");
     if (type !== "fang") fail("forbidden", "Strafübergaben nur durch Schiri oder Spielleitung");
     if (room.d.state.lastHandover !== rid && (room.d.state.mrx !== m.teamId || expectedMrx !== m.teamId))
-      fail("conflict", "Ihr seid gerade nicht Mister X");
-    who = { uid: a.uid!, name: `${team.name} (Mister X)`, role: "team" };
+      fail("conflict", "Ihr seid gerade nicht Agent Nobody");
+    who = { uid: a.uid!, name: `${team.name} (Agent Nobody)`, role: "team" };
   } else who = room.who(a, ["schiri", "admin"]);
   if (type !== "fang" && type !== "strafe") fail("invalid", "Art der Übergabe fehlt");
   if (typeof rid !== "string" || !REQUEST_ID.test(rid)) fail("invalid", "Anfrage-Kennung fehlt");
@@ -55,15 +55,15 @@ export function handover(room: GameRoom, d: D, a: Auth): ApiResults["handover"] 
   // eine ältere Übergabe mit derselben Kennung würde sonst überschrieben (Auswertung und Wiederholung)
   if (Object.hasOwn(room.d.handovers, rid)) fail("conflict", "Anfrage-Kennung schon verwendet");
   if (cur.phase !== "laeuft") fail("wrongPhase", "Das Spiel läuft nicht");
-  if (cur.mrx !== expectedMrx || cur.mrx === to) fail("conflict", "Mister X hat sich inzwischen geändert");
+  if (cur.mrx !== expectedMrx || cur.mrx === to) fail("conflict", "Agent Nobody hat sich inzwischen geändert");
 
   const now = Date.now();
   const from = cur.mrx!;
   // F10: Übergabe-Meldung sofort, die nächste automatische nach dem vollen Intervall
   room.setState({ ...cur, mrx: to, mrxSince: now, lastReportAt: now, nextReportAt: now + cfg.intervalMin * MIN, lastHandover: rid });
 
-  // Übergabeort = Tracker der Fahne (wird gerade übergeben), sonst Standort des neuen Mister X, sonst altes
-  // Mister-X-Handy, sonst der Schiri, der übergibt
+  // Übergabeort = Tracker der Fahne (wird gerade übergeben), sonst Standort des neuen Agent Nobody, sonst altes
+  // Agent-Nobody-Handy, sonst der Schiri, der übergibt
   const placeList: [Position | null, ReportSource][] = [
     [fresh(flagTracker(room.d), now), "tracker"],
     [fresh(pos[to], now), "handy"],
@@ -72,7 +72,7 @@ export function handover(room: GameRoom, d: D, a: Auth): ApiResults["handover"] 
   ];
   const [place, src] = placeList.find(([p]) => p) ?? [null, "handy"];
 
-  // Regel 4: altes Team + Teams im Umkreis warten; der neue Mister X hat nie Wartezeit
+  // Regel 4: altes Team + Teams im Umkreis warten; der neue Agent Nobody hat nie Wartezeit
   const locked = teamsToLock({ at: place, from, to, positions: pos, radiusM: cfg.radiusM, now });
   const locks = room.d.locks;
   const until = now + cfg.waitMin * MIN;
@@ -145,7 +145,7 @@ export function undo(room: GameRoom, d: D, a: Auth): ApiResults["undo"] {
   const cur = room.d.state;
   if (cur.phase !== "laeuft" && cur.phase !== "pause") fail("wrongPhase", "Das Spiel läuft nicht");
   if (cur.lastHandover !== id || cur.mrx !== h.to) fail("conflict", "Nur die letzte Übergabe kann rückgängig gemacht werden");
-  // das alte Team wurde inzwischen entfernt – es kann nicht wieder Mister X werden
+  // das alte Team wurde inzwischen entfernt – es kann nicht wieder Agent Nobody werden
   if (!h.from || !Object.hasOwn(ts, h.from)) fail("conflict", "Das vorige Team gibt es nicht mehr");
 
   const { lastHandover: _, ...rest } = cur;

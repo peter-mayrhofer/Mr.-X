@@ -1,6 +1,6 @@
 // Übungsspiel (E-78): Wie laufen die Computer-Teams? Reine Funktion, damit sie testbar ist; die App der
 // Spielleitung ruft sie alle paar Sekunden für jedes Computer-Team auf und schickt die Ergebnisse an den Server.
-// Jäger laufen zur letzten Meldung von Mister X, Mister X läuft vom nächsten Jäger weg, sonst bummeln alle herum.
+// Jäger laufen zur letzten Meldung von Agent Nobody, Agent Nobody läuft vom nächsten Jäger weg, sonst bummeln alle herum.
 // Mit Straßennetz (E-82) gehen sie auf Straßen und Wegen und planen ihren Weg darüber; ohne (Karte noch nicht
 // geladen, kein Netz) gerade Schritte, die mindestens RAND_M innerhalb der Grenzlinie bleiben.
 import { bearingDeg, distanceM, distanceToEdgeM, inPolygon, zoneStatus } from "./geo.ts";
@@ -11,15 +11,15 @@ export interface BotLage {
   p: Point;
   /** bisherige Laufrichtung (Grad, 0 = Norden) */
   richtung: number;
-  /** ist dieses Team Mister X? */
+  /** ist dieses Team Agent Nobody? */
   mrx: boolean;
-  /** Jäger: letzte Meldung von Mister X (falls es eine gibt), mit Zeitpunkt */
+  /** Jäger: letzte Meldung von Agent Nobody (falls es eine gibt), mit Zeitpunkt */
   ziel?: (Point & { t?: number }) | null | undefined;
-  /** Jäger: wo Mister X gerade wirklich ist – sichtbar erst unter SICHT_M (Straßennetz) */
+  /** Jäger: wo Agent Nobody gerade wirklich ist – sichtbar erst unter SICHT_M (Straßennetz) */
   mrxJetzt?: Point | null | undefined;
   /** jetzt (ms), für das Alter von Meldung und Sichtung */
   jetzt?: number;
-  /** Mister X: Standorte der Jäger */
+  /** Agent Nobody: Standorte der Jäger */
   jaeger?: Point[];
   field: Field;
   locked: string[];
@@ -47,16 +47,16 @@ export function feldMitte(field: Field): Point {
   };
 }
 
-/** so nah sehen sich Jäger und Mister X (Straßenecken, Häuser dazwischen) */
+/** so nah sehen sich Jäger und Agent Nobody (Straßenecken, Häuser dazwischen) */
 export const SICHT_M = 150;
-/** Mister X schaut sich um und merkt Jäger etwas früher */
+/** Agent Nobody schaut sich um und merkt Jäger etwas früher */
 const MRX_SICHT_M = 250;
-/** wer jemanden sieht, rennt: Jäger etwas schneller als Mister X, sonst fängt nie jemand */
+/** wer jemanden sieht, rennt: Jäger etwas schneller als Agent Nobody, sonst fängt nie jemand */
 const SPRINT_JAEGER = 1.4;
 const SPRINT_MRX = 1.2;
-/** unter diesem Abstand läuft ein Jäger direkt auf Mister X zu */
+/** unter diesem Abstand läuft ein Jäger direkt auf Agent Nobody zu */
 const NAH_M = 60;
-/** so schnell kann Mister X seit der Meldung weg sein (m/s) – so weit wächst der Suchkreis */
+/** so schnell kann Agent Nobody seit der Meldung weg sein (m/s) – so weit wächst der Suchkreis */
 const SUCH_MS = 1.5;
 
 const RAND_M = 15;
@@ -67,7 +67,7 @@ const norm = (g: number) => ((g % 360) + 360) % 360;
 export function botSchritt(l: BotLage): { p: Point; richtung: number } {
   let richtung = l.richtung + (l.zufall() - 0.5) * 60; // bummeln: leicht schwanken
   let schritt = l.schritt;
-  // Mister X in Sicht: direkt hin und rennen – wie auf dem Straßennetz, sonst fängt ohne Netz nie jemand (E-85)
+  // Agent Nobody in Sicht: direkt hin und rennen – wie auf dem Straßennetz, sonst fängt ohne Netz nie jemand (E-85)
   const sicht = !l.mrx && l.mrxJetzt && distanceM(l.p, l.mrxJetzt) < SICHT_M ? l.mrxJetzt : null;
   if (sicht) {
     richtung = bearingDeg(l.p, sicht);
@@ -80,7 +80,7 @@ export function botSchritt(l: BotLage): { p: Point; richtung: number } {
       schritt *= SPRINT_MRX;
     }
   }
-  // streng: ohne die Toleranz jenseits der Linie, und Abstand zu Grenze und Sperrgebieten – nur wer Mister X sieht,
+  // streng: ohne die Toleranz jenseits der Linie, und Abstand zu Grenze und Sperrgebieten – nur wer Agent Nobody sieht,
   // darf bis an die Linie (er steht vielleicht genau dort)
   const streng = { ...l.field, toleranceM: 0 };
   const gut = (p: Point) =>
@@ -257,7 +257,7 @@ export interface NetzBot {
   zweck: string;
   /** Schritte seit der Planung */
   alter: number;
-  /** Jäger: wo Mister X zuletzt gesehen wurde */
+  /** Jäger: wo Agent Nobody zuletzt gesehen wurde */
   gesehen?: (Point & { t: number }) | undefined;
 }
 
@@ -265,8 +265,8 @@ const zweck0 = (z: string) => z.startsWith("jagd");
 
 /**
  * ein Schritt auf dem Straßennetz; plant neu, wenn nötig (Ziel erreicht, neue Meldung, Sichtung, Gefahr, Sperrgebiet).
- * Jäger: Mister X in Sicht → hinterher rennen; sonst zum Neuesten, was sie wissen (Meldung oder letzte Sichtung), und
- * dort suchen – je älter das Wissen, desto größer der Suchkreis. Mister X: flieht vor Jägern in Sicht, sonst bummeln.
+ * Jäger: Agent Nobody in Sicht → hinterher rennen; sonst zum Neuesten, was sie wissen (Meldung oder letzte Sichtung), und
+ * dort suchen – je älter das Wissen, desto größer der Suchkreis. Agent Nobody: flieht vor Jägern in Sicht, sonst bummeln.
  */
 export function netzSchritt(l: BotLage & NetzBot & { netz: Netz; gesperrt: Set<number> }): NetzBot {
   const { netz, gesperrt, zufall } = l;
@@ -297,7 +297,7 @@ export function netzSchritt(l: BotLage & NetzBot & { netz: Netz; gesperrt: Set<n
   const jagd = wissen ? `jagd:${wissen.lat.toFixed(5)},${wissen.lng.toFixed(5)}` : "";
   const jaeger = l.mrx ? (l.jaeger ?? []) : [];
   const abstand = (q: Point) => Math.min(Infinity, ...jaeger.map((j) => distanceM(q, j)));
-  // eben noch Jäger, jetzt Mister X: den Vorsprung nutzen und gleich weg
+  // eben noch Jäger, jetzt Agent Nobody: den Vorsprung nutzen und gleich weg
   const neuMrx = l.mrx && zweck0(l.zweck);
   const gefahr = neuMrx || abstand(l.p) < MRX_SICHT_M;
   let { weg, zweck, alter } = l;
@@ -347,12 +347,12 @@ export function netzSchritt(l: BotLage & NetzBot & { netz: Netz; gesperrt: Set<n
     return false;
   };
   while (rest > 0 && weg.length) if (gehe(knoten(weg[0]!))) weg.shift();
-  // die letzten Meter zu Mister X direkt (er steht selten genau auf einem Knoten)
+  // die letzten Meter zu Agent Nobody direkt (er steht selten genau auf einem Knoten)
   if (sicht && rest > 0 && !weg.length) gehe(sicht);
   return { p, richtung, weg, zweck, alter: alter + 1, gesehen };
 }
 
-/** Fang (Übungsspiel): welches Computer-Team ist Mister X nah genug? Das nächste unter `fangM`, sonst keins. */
+/** Fang (Übungsspiel): welches Computer-Team ist Agent Nobody nah genug? Das nächste unter `fangM`, sonst keins. */
 export function werFaengt(mrx: Point | null | undefined, jaeger: Record<string, Point>, fangM: number): string | null {
   if (!mrx) return null;
   let best: string | null = null;

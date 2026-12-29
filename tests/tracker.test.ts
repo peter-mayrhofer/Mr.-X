@@ -1,6 +1,6 @@
 // Tracker-Schnittstelle (Meilenstein 11): Geräte anlegen und zuordnen (nur Spielleitung), Empfang im OsmAnd-Format
 // (Parameter wie Traccar Client/GPS-Tracker) und im JSON-Format des neuen Traccar Client, Vorrang der Quellen
-// (Tracker der Fahne > Mister-X-Handy, Team-Tracker > Team-Handy), Rate-Limit, Datenschutz bei Spielende.
+// (Tracker der Fahne > Agent-Nobody-Handy, Team-Tracker > Team-Handy), Rate-Limit, Datenschutz bei Spielende.
 import { beforeAll, describe, expect, it } from "vitest";
 import { call, connect, eventually, join, reason, resetServer, SERVER, set, sleep, superAdminToken, val, type Device } from "./helpers.ts";
 
@@ -124,7 +124,7 @@ describe("Empfang", () => {
 });
 
 describe("Standortquellen im Spiel", () => {
-  it("Meldung: Tracker der Fahne vor dem Mister-X-Handy", async () => {
+  it("Meldung: Tracker der Fahne vor dem Agent-Nobody-Handy", async () => {
     await ok(admin, "startGame", { mrx: team.Urfahr!.teamId });
     await set(`games/${G}/positions/${team.Urfahr!.teamId}`, { lat: LAT + 0.005, lng: LNG, acc: 5, t: Date.now() });
     await sleep(5100);

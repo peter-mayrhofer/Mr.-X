@@ -311,7 +311,7 @@
 
 <BottomSheet open={creating} title={T.superadmin.neu} onclose={() => (creating = false)}>
   <div class="form">
-    <TextField label={T.superadmin.name} bind:value={name} oninput={() => (code = slug(name))} placeholder="Mister X Linz 2028" />
+    <TextField label={T.superadmin.name} bind:value={name} oninput={() => (code = slug(name))} placeholder="Agent Nobody Linz 2028" />
     <TextField
       label={T.superadmin.code}
       bind:value={code}

@@ -203,10 +203,10 @@ describe("Anmeldung über die App", () => {
     await page.getByRole("button", { name: T.start.teamBeitreten, exact: true }).waitFor();
     await page.waitForTimeout(500);
     expect(await page.getByRole("link", { name: T.start.androidApp }).count()).toBe(0);
-    await page.route("**/downloads.json", (r) => r.fulfill({ json: { android: { datei: "mister-x.apk", groesse: 8_123_456 } } }));
+    await page.route("**/downloads.json", (r) => r.fulfill({ json: { android: { datei: "agent-nobody.apk", groesse: 8_123_456 } } }));
     await page.reload();
     const link = page.getByRole("link", { name: T.start.androidApp });
-    expect(await link.getAttribute("href")).toBe("/mister-x.apk");
+    expect(await link.getAttribute("href")).toBe("/agent-nobody.apk");
     expect(await link.textContent()).toContain("8,1 MB");
     await ctx.close();
   });

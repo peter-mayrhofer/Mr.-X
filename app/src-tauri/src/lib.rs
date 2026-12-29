@@ -1,4 +1,4 @@
-// Mister X – Desktop-Hülle (Tauri 2): ein Fenster, das die Live-Web-App vom Server lädt.
+// Agent Nobody – Desktop-Hülle (Tauri 2): ein Fenster, das die Live-Web-App vom Server lädt.
 // Zuerst die lokale Startseite (`start/`), die den Server prüft und dann weiterleitet (E-58, docs/DESKTOP-APP.md).
 use tauri::{
     webview::NewWindowResponse, AppHandle, Manager, Monitor, Url, UserAttentionType, WebviewUrl,
@@ -112,7 +112,7 @@ async fn grossbild_oeffnen(app: AppHandle, url: String) -> Result<&'static str, 
     let ziel = Url::parse(&url).map_err(|e| format!("Ungültige Adresse: {e}"))?;
     let server = Url::parse(server_url()).map_err(|e| e.to_string())?;
     if ziel.origin() != server.origin() {
-        return Err("Adresse gehört nicht zum Mister-X-Server".into());
+        return Err("Adresse gehört nicht zum Agent-Nobody-Server".into());
     }
 
     let fenster: WebviewWindow = match app.get_webview_window("grossbild") {
@@ -121,7 +121,7 @@ async fn grossbild_oeffnen(app: AppHandle, url: String) -> Result<&'static str, 
             w
         }
         None => fenster_bauen(&app, "grossbild", WebviewUrl::External(ziel), &server)
-            .title("Mister X – Großbild")
+            .title("Agent Nobody – Großbild")
             .inner_size(1280.0, 720.0)
             .center()
             .build()
@@ -204,7 +204,7 @@ pub fn run() {
                 .unwrap_or(true);
 
             fenster_bauen(app.handle(), "main", WebviewUrl::App("index.html".into()), &server)
-                .title("Mister X")
+                .title("Agent Nobody")
                 .inner_size(1280.0, 800.0)
                 .min_inner_size(900.0, 600.0)
                 .center()
@@ -213,5 +213,5 @@ pub fn run() {
             Ok(())
         })
         .run(tauri::generate_context!())
-        .expect("Mister X konnte nicht gestartet werden");
+        .expect("Agent Nobody konnte nicht gestartet werden");
 }

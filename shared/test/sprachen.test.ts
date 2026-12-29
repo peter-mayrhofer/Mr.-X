@@ -4,11 +4,11 @@ import { MELDUNG, PROTOKOLL as P, PUSH_TITLE, SPRACH_CODES, uebersetze, ueberset
 describe("Server-Texte übersetzen", () => {
   it("erkennt Meldungen mit Teamnamen und Minuten", () => {
     expect(uebersetze(MELDUNG.fang("Urfahr (Süd)", "Traun", 5), "en")).toBe(
-      "Urfahr (Süd) caught Traun and is now Mister X! 5 min waiting time nearby.",
+      "Urfahr (Süd) caught Traun and is now Agent Nobody! 5 min waiting time nearby.",
     );
-    expect(uebersetze(MELDUNG.meldung("Traun", "handy", "14:05"), "it")).toBe("Posizione di Mister X (Traun) segnalata.");
+    expect(uebersetze(MELDUNG.meldung("Traun", "handy", "14:05"), "it")).toBe("Posizione di Agent Nobody (Traun) segnalata.");
     expect(uebersetze(MELDUNG.meldung("Traun", "tracker", "14:05"), "en")).toBe(
-      "Location of Mister X (Traun) reported – location from the tracker.",
+      "Location of Agent Nobody (Traun) reported – location from the tracker.",
     );
     expect(uebersetze(MELDUNG.meldung("Traun", "letzter", "14:05"), "es")).toContain("de las 14:05");
     expect(uebersetze(MELDUNG.pruefen("A", "B"), "en")).toContain("without current locations");
@@ -49,7 +49,7 @@ describe("Server-Texte übersetzen", () => {
     expect(uebersetzeProtokoll(P.aufgeteilt("A", "B", 1), "en")).toBe("A → B (1 device)");
     expect(uebersetzeProtokoll(P.aufgeteilt("A", "B", 3), "en")).toBe("A → B (3 devices)");
     expect(uebersetzeProtokoll(P.organisator, "tr")).toBe("Organizatör");
-    expect(uebersetzeProtokoll(P.istMrxGelost("Traun"), "es")).toBe("Traun es Mister X (por sorteo)");
+    expect(uebersetzeProtokoll(P.istMrxGelost("Traun"), "es")).toBe("Traun es Agent Nobody (por sorteo)");
     for (const l of SPRACH_CODES.filter((s) => s !== "de"))
       for (const [k, f] of Object.entries(P)) {
         const de = typeof f === "string" ? f : (f as (...a: (string | number)[]) => string)("Team 1", "Team 2", "Team 3", 7);

@@ -54,7 +54,7 @@
     <!-- Standort (auch im Hintergrund über den Vordergrund-Dienst des Standort-Plugins) -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
-    <!-- Dialog „Akku-Optimierung für Mister X ausschalten“ (nur außerhalb des Play Store erlaubt – die App wird als APK verteilt) -->
+    <!-- Dialog „Akku-Optimierung für Agent Nobody ausschalten“ (nur außerhalb des Play Store erlaubt – die App wird als APK verteilt) -->
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.VIBRATE" />

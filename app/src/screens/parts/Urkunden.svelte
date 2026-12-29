@@ -17,14 +17,14 @@
   interface Props {
     gameName: string;
     teams: Record<string, Team>;
-    /** nach dem Spiel: Sieger und Zeit als Mister X auf der Urkunde */
+    /** nach dem Spiel: Sieger und Zeit als Agent Nobody auf der Urkunde */
     results?: Results;
   }
   let { gameName, teams, results }: Props = $props();
   const U = T.urkunde;
   const ids = $derived(Object.keys(teams).sort((a, b) => teams[a]!.name.localeCompare(teams[b]!.name, "de")));
   const heute = datum(Date.now());
-  const logo = `${import.meta.env.BASE_URL}logos/mister-x-urkunde.png`;
+  const logo = `${import.meta.env.BASE_URL}logos/agent-nobody-urkunde.png`;
   /** lange Teamnamen kleiner, damit sie auf eine bis zwei Zeilen passen */
   const namensGroesse = (n: string) => `${Math.round(Math.min(58, Math.max(30, 720 / Math.max(8, n.length))))}pt`;
   /** Ringe mit Teilstrichen wie die Radar-Kreise in der App */
@@ -79,7 +79,7 @@
           <circle cx="182" cy="70" r="1.6" fill="#ffc531" />
           <circle cx="160" cy="18" r="1.6" fill="#2fbf71" />
         </svg>
-        <img class="logo" src={logo} alt="Mister X" />
+        <img class="logo" src={logo} alt="Agent Nobody" />
         <p class="kicker">{U.kicker} · {gameName}</p>
       </header>
       <!-- Farbtropfen laufen vom Kopf ins Blatt -->
@@ -127,7 +127,7 @@
                 <circle cx="30" cy="30" r="28" stroke-width="1.6" />
                 <circle cx="30" cy="30" r="17" stroke-width="0.8" />
                 <text class="ring"
-                  ><textPath href="#urk-kreis" textLength="129" lengthAdjust="spacing">{U.mission} ★ Mister X ★</textPath></text
+                  ><textPath href="#urk-kreis" textLength="129" lengthAdjust="spacing">{U.mission} ★ Agent Nobody ★</textPath></text
                 >
                 <path d="M23 31l5 5 10-12" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
               </g>

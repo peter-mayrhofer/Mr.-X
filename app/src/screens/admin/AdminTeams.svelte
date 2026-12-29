@@ -109,7 +109,7 @@
             />{/snippet}
           {#snippet trail()}
             <span class="pills">
-              {#if id === view.state.mrx}<Pill tone="accent">Mister X</Pill>{/if}
+              {#if id === view.state.mrx}<Pill tone="accent">Agent Nobody</Pill>{/if}
               {#if t.size}<Pill icon={Users}><span class="num">{t.size}</span></Pill>{/if}
               {#if locked(id)}<Pill tone="warn" icon={Hourglass}>{T.schiri.wartet}</Pill>{/if}
               {#if off}<Pill tone="danger" dot>offline</Pill>{:else}<Pill tone="ok" dot>online</Pill>{/if}

@@ -1,4 +1,4 @@
-// Warnungen für die Spielleitung (Live-Übersicht und Hinweis bei neuen Warnungen): Mister X ohne Standort oder an der
+// Warnungen für die Spielleitung (Live-Übersicht und Hinweis bei neuen Warnungen): Agent Nobody ohne Standort oder an der
 // Grenze, Teams ohne Standort (Funkstille), fast leerer Akku, Teams im Sperrgebiet oder außerhalb.
 import { distanceToBoundaryM, lockedCutAt, zoneStatus } from "@mrx/shared";
 import { isOffline, type StaffView } from "./staff.ts";

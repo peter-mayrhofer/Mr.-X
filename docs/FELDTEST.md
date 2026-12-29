@@ -25,7 +25,7 @@ Mitnehmen: geladene Handys, je eine Powerbank, Notizzettel, Uhr. Treffpunkt z. B
 
 1. Server ist eingerichtet ([`BETRIEB.md`](BETRIEB.md)); am besten in der **Vorschau-Umgebung** testen
    (`npm run deploy:vorschau`, Adresse `https://mister-x-vorschau.mr-x-ooe.workers.dev`).
-2. Neueste APK aus GitHub (Actions → „Android-APK“ → Artefakt bzw. Release) nach `app\public\mister-x.apk` kopieren und
+2. Neueste APK aus GitHub (Actions → „Android-APK“ → Artefakt bzw. Release) nach `app\public\agent-nobody.apk` kopieren und
    veröffentlichen – dann bietet die Startseite am Android-Handy „Android-App installieren“ an ([`ANDROID-APK.md`](ANDROID-APK.md)).
 3. In der Verwaltung ein Spiel „Feldtest“ mit Vorlage **Linz Innenstadt** anlegen. Als Spielleitung öffnen:
    **Meldeintervall 2 Min**, **Vorsprung 2 Min**, **Wartezeit 2 Min**, **Zufallsende 1–1 h** (Steuerung → Regeln).
@@ -45,7 +45,7 @@ Jeder Prüfpunkt hat eine Nummer (P1 …). Im Protokoll ✔, ✖ oder eine Bemer
 | P3 | Team B (iPhone): QR-Code scannen, Safari → Teilen → **Zum Home-Bildschirm**, von dort öffnen, beitreten | Onboarding; Benachrichtigungen erlauben (nur vom Home-Bildschirm möglich) |
 | P4 | Team C (Browser): beitreten, Onboarding | Warteraum zeigt „Standort: gut“ |
 | P5 | Zweites Handy für Team A mit gleichem Teamnamen | Frage „Team gibt es schon“ → **Als Ersatzgerät beitreten** klappt |
-| P6 | Schiri meldet sich an, schaltet **Ich begleite Mister X** ein | Spielleitung sieht den Schiri auf der Karte |
+| P6 | Schiri meldet sich an, schaltet **Ich begleite Agent Nobody** ein | Spielleitung sieht den Schiri auf der Karte |
 | P7 | Spielleitung: Live-Übersicht | alle Teams mit Standort, keine Warnung „ohne Standort“ |
 | P8 | Optional: Tracker anlegen, im Traccar Client Kennung + Server-Adresse eintragen, Zuordnung **Fahne** | Tracker zeigt „sendet“ |
 
@@ -53,15 +53,15 @@ Jeder Prüfpunkt hat eine Nummer (P1 …). Im Protokoll ✔, ✖ oder eine Bemer
 
 | Nr. | Was tun | Erwartet |
 |---|---|---|
-| P9 | **Team A sperrt schon vorher den Bildschirm** und steckt das Handy ein (wie im echten Spiel). Spielleitung: Mister X = **Team A** wählen, **Spiel starten** | Countdown 3-2-1 auf den offenen Handys; B und C sehen die Wartezeit; bei Team A bleibt die Dauer-Benachrichtigung „Mister X läuft“ |
+| P9 | **Team A sperrt schon vorher den Bildschirm** und steckt das Handy ein (wie im echten Spiel). Spielleitung: Agent Nobody = **Team A** wählen, **Spiel starten** | Countdown 3-2-1 auf den offenen Handys; B und C sehen die Wartezeit; bei Team A bleibt die Dauer-Benachrichtigung „Agent Nobody läuft“ |
 | P10 | **Team A geht mit gesperrtem Handy** 10 Minuten | Spielleitung sieht Team A **weiterlaufen** (Standort höchstens 30 s alt); Meldungen kommen mit aktuellem Standort |
-| P11 | Team B und C: Handy gesperrt in der Tasche, wenn eine Meldung fällig ist | **Benachrichtigung** „Mister X gemeldet“ auf dem Sperrbildschirm (B: iPhone-Web-App, C: Browser) |
+| P11 | Team B und C: Handy gesperrt in der Tasche, wenn eine Meldung fällig ist | **Benachrichtigung** „Agent Nobody gemeldet“ auf dem Sperrbildschirm (B: iPhone-Web-App, C: Browser) |
 | P12 | Team A (App im Hintergrund) bei einer Durchsage der Spielleitung | Benachrichtigung der Android-App |
-| P13 | Team B fängt Team A, der **Schiri** trägt die Übergabe ein | B wird rot („Ihr seid Mister X“), A sieht „Erwischt“ + Wartezeit, C „Gefangen!“ |
+| P13 | Team B fängt Team A, der **Schiri** trägt die Übergabe ein | B wird rot („Ihr seid Agent Nobody“), A sieht „Erwischt“ + Wartezeit, C „Gefangen!“ |
 | P14 | Schiri: **Rückgängig** | alles wie vorher, alle sehen die Erklärung |
 | P15 | Übergabe nochmal richtig eintragen | wie P13 |
 | P16 | Team C geht in einen Hauseingang/Durchgang ohne Netz (oder Flugmodus 2 Min), dann wieder raus | Oben „Kein Netz“, danach verbindet sich die App von selbst; Standort kommt wieder an |
-| P17 | Team B (Mister X) geht bewusst über die Spielfeldgrenze | Warnung „Spielfeldgrenze“ bzw. „außerhalb“ bei B; Warnung bei der Spielleitung |
+| P17 | Team B (Agent Nobody) geht bewusst über die Spielfeldgrenze | Warnung „Spielfeldgrenze“ bzw. „außerhalb“ bei B; Warnung bei der Spielleitung |
 | P18 | Spielleitung: einen Bereich **sperren** (Verkleinerung) | alle sehen „… wird gesperrt!“ und die Schraffur |
 | P19 | Chat: Team C schreibt der Spielleitung direkt | Postfach zeigt die Nachricht mit Zähler; Antwort kommt nur bei C an |
 | P20 | Spielleitung klappt den Laptop **15 Minuten zu** | Meldungen kommen trotzdem pünktlich (Server-Alarm) |
@@ -126,8 +126,8 @@ Datum: ______________  Wetter: ______________  Uhrzeit Start/Ende: _____________
 
 ## 5. Wenn etwas nicht klappt
 
-- **P10 scheitert** (Standort hört nach ein paar Minuten auf): Akku-Optimierung für „Mister X“ prüfen
-  (Einstellungen → Apps → Mister X → Akku → „Nicht eingeschränkt“); bei Samsung zusätzlich „Apps im Standby“ /
+- **P10 scheitert** (Standort hört nach ein paar Minuten auf): Akku-Optimierung für „Agent Nobody“ prüfen
+  (Einstellungen → Apps → Agent Nobody → Akku → „Nicht eingeschränkt“); bei Samsung zusätzlich „Apps im Standby“ /
   „Nie schlafende Apps“ – Modell notieren und melden.
 - **P11 scheitert am iPhone:** wurde die App vom Home-Bildschirm geöffnet? iOS-Version notieren (ab 16.4 nötig).
 - **Fehler im Cloudflare-Dashboard:** `npx wrangler tail -c server/wrangler.jsonc` während des Tests laufen lassen

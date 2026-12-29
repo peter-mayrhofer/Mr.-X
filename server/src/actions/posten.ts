@@ -1,5 +1,5 @@
 // Bonus-Posten (E-75): Die Spielleitung hängt QR-Codes auf; ein Jäger-Team scannt vor Ort und bekommt Richtung und
-// ungefähre Entfernung zu Mister X – nur für sich, einmal pro Posten und Lauf. Geprüft wird alles hier: Unterschrift
+// ungefähre Entfernung zu Agent Nobody – nur für sich, einmal pro Posten und Lauf. Geprüft wird alles hier: Unterschrift
 // im Code, Spiel läuft, Team steht wirklich dort (eigener Standort), Posten noch nicht eingelöst.
 import { bearingDeg, distanceM, FRESH_MS, PROTOKOLL as P, type ApiResults, type Point } from "@mrx/shared";
 import { postenSig, sameText } from "../auth.ts";
@@ -18,7 +18,7 @@ export async function postenCodes(room: GameRoom, _d: D, a: Auth): Promise<ApiRe
   return { codes };
 }
 
-/** Wo ist Mister X jetzt? Frischer Standort, sonst die letzte Meldung seit der Übergabe */
+/** Wo ist Agent Nobody jetzt? Frischer Standort, sonst die letzte Meldung seit der Übergabe */
 function mrxAt(room: GameRoom): Point | null {
   const st = room.d.state;
   if (!st.mrx) return null;
@@ -47,7 +47,7 @@ export async function posten(room: GameRoom, d: D, a: Auth): Promise<ApiResults[
   const weg = Math.round(distanceM(p, x));
   if (weg > POSTEN_M + Math.min(p.acc, 40)) return { status: "weit", name, m: weg };
   const z = mrxAt(room);
-  // ohne Standort von Mister X bleibt der Posten gültig – später nochmal scannen
+  // ohne Standort von Agent Nobody bleibt der Posten gültig – später nochmal scannen
   if (!z) return { status: "keinMrx", name };
   room.set("secrets", { ...room.d.secrets, posten: { ...room.d.secrets.posten, [t]: [...used, x.id] } });
   room.audit(who, P.postenEingeloest, name);

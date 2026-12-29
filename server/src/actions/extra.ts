@@ -50,7 +50,7 @@ export function setTeamSize(room: GameRoom, d: D, a: Auth): ApiResults["setTeamS
   return {};
 }
 
-/** Spielleitung gibt Teams frei, als Mister X ihren Fang selbst zu bestätigen (wenn kein Schiri dabei ist) */
+/** Spielleitung gibt Teams frei, als Agent Nobody ihren Fang selbst zu bestätigen (wenn kein Schiri dabei ist) */
 export function setTeamHandover(room: GameRoom, d: D, a: Auth): ApiResults["setTeamHandover"] {
   const who = room.who(a, ["admin"]);
   const ids = Array.isArray(d.teamIds) ? [...new Set(d.teamIds.map(String))] : [];

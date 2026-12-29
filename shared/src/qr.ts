@@ -1,4 +1,4 @@
-// Was ein gescannter QR-Code bedeutet: Mister-X-Links (Beitritt, Schiri/Spielleitung, Großbild, Zuschauer, Bonus-Posten) oder ein
+// Was ein gescannter QR-Code bedeutet: Agent-Nobody-Links (Beitritt, Schiri/Spielleitung, Großbild, Zuschauer, Bonus-Posten) oder ein
 // reiner Spiel-Code → Seite in der App. Fremde Codes → null. Egal von welcher Adresse der Link kommt (Web, App, eigene
 // Domain): zählt nur der Teil nach „#“.
 const ROUTE =

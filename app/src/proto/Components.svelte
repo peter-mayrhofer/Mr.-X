@@ -37,15 +37,15 @@
   const start = clock.now;
 
   const COLORS = [
-    ["--mrx-rot", "Mister-X-Rot"],
-    ["--mrx-blau", "Mister-X-Blau"],
+    ["--mrx-rot", "Agent-Nobody-Rot"],
+    ["--mrx-blau", "Agent-Nobody-Blau"],
     ["--bg", "Hintergrund"],
     ["--surface", "Fläche"],
     ["--surface-2", "Fläche 2"],
     ["--line", "Linie"],
     ["--text", "Text"],
     ["--text-2", "Text 2"],
-    ["--accent", "Akzent (Aktion, Mister X)"],
+    ["--accent", "Akzent (Aktion, Agent Nobody)"],
     ["--accent-text", "Akzent-Text"],
     ["--warn", "Warnung"],
     ["--ok", "OK / frei"],
@@ -80,7 +80,7 @@
     <section>
       <h2>Schrift</h2>
       {#each SIZES as s (s)}
-        <p class="display" style:font-size="var({s})">Mister X <code class="tok">{s}</code></p>
+        <p class="display" style:font-size="var({s})">Agent Nobody <code class="tok">{s}</code></p>
       {/each}
       <p>Fließtext Inter 17 px – gut lesbar auch in der Sonne. <span class="num">Ziffern 0123456789</span></p>
       <p class="caps">Akten-Etikett / Großbuchstaben</p>
@@ -104,7 +104,7 @@
         <Button loading>Laden</Button>
       </div>
       <div class="row">
-        <IconButton icon={Flag} label="Mister X" tone="accent" />
+        <IconButton icon={Flag} label="Agent Nobody" tone="accent" />
         <IconButton icon={Sun} label="Sonne" />
         <IconButton icon={Sun} label="Sonne aktiv" active />
         <IconButton icon={Send} label="Senden" size="m" tone="plain" />
@@ -119,12 +119,12 @@
         <Banner tone="danger" title="Gefahr">Ihr seid außerhalb des Spielfelds!</Banner>
         <Banner tone="ok">Gespeichert.</Banner>
         <Banner tone="ann" title="Durchsage">Treffpunkt Hauptplatz.</Banner>
-        <Banner tone="mrx" title="Mister X">Ihr seid Mister X!</Banner>
+        <Banner tone="mrx" title="Agent Nobody">Ihr seid Agent Nobody!</Banner>
       </div>
       <div class="row">
         <Pill>Neutral</Pill><Pill tone="ok" dot>online</Pill><Pill tone="warn">wartet</Pill><Pill tone="danger" dot>offline</Pill><Pill
           tone="info">Info</Pill
-        ><Pill tone="accent">Mister X</Pill>
+        ><Pill tone="accent">Agent Nobody</Pill>
       </div>
     </section>
 

@@ -1,5 +1,5 @@
 // Ende-zu-Ende (Meilenstein 6): Spielleitung am Laptop und Schiri am Handy bedienen das Spiel über die echte App –
-// Start mit gewähltem Mister X, Schiri begleitet die Fahne, Übergabe mit Vorschau, Rückgängig, Regeln live ändern,
+// Start mit gewähltem Agent Nobody, Schiri begleitet die Fahne, Übergabe mit Vorschau, Rückgängig, Regeln live ändern,
 // Bereich sperren, Durchsage, Wartezeit von Hand, Umbenennen, Postfach, Protokoll, Notstopp mit Auswertung.
 // Die Team-Handys werden hier direkt im Spielraum simuliert (ihre Oberfläche testet e2e-team).
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
@@ -78,7 +78,7 @@ describe("Spielleitung und Schiri", { timeout: 60_000 }, () => {
     await schiri.getByRole("heading", { name: T.lobby.angemeldet }).waitFor();
   });
 
-  it("Start mit gewähltem Mister X → Countdown → Live-Übersicht", async () => {
+  it("Start mit gewähltem Agent Nobody → Countdown → Live-Übersicht", async () => {
     await admin.getByRole("radio", { name: "Urfahr" }).click();
     await admin.getByRole("button", { name: T.admin.spielStarten, exact: true }).click();
     await confirm(admin, T.admin.spielStarten);
@@ -87,7 +87,7 @@ describe("Spielleitung und Schiri", { timeout: 60_000 }, () => {
     await visible(admin, "Urfahr");
   });
 
-  it("Schiri sieht Mister X, begleitet die Fahne, sein Standort kommt mit Namen an", async () => {
+  it("Schiri sieht Agent Nobody, begleitet die Fahne, sein Standort kommt mit Namen an", async () => {
     await visible(schiri, "Urfahr");
     await schiri.getByRole("button", { name: T.tabs.mehr, exact: true }).click();
     await schiri.getByRole("switch", { name: new RegExp(T.schiri.folgen) }).check();

@@ -2,7 +2,7 @@ name: Deploy
 
 # Automatisch veröffentlichen (docs/BETRIEB.md, Abschnitt 10): bei jedem Push auf den Standard-Branch des Repositorys
 # (Settings → Branches, derzeit claude/vibrant-darwin-2gk2cj) – oder von Hand – wird die
-# Android-App gebaut, als mister-x.apk in die Web-App gelegt und alles auf Cloudflare veröffentlicht. Web-App und APK
+# Android-App gebaut, als agent-nobody.apk in die Web-App gelegt und alles auf Cloudflare veröffentlicht. Web-App und APK
 # kommen aus demselben Stand (gleiche Build-Kennung), so erkennt die App auf den Handys, wenn es eine neue Version gibt.
 # Ohne die Secrets CLOUDFLARE_API_TOKEN und CLOUDFLARE_ACCOUNT_ID wird nichts veröffentlicht (Hinweis statt Fehler).
 on:
@@ -69,11 +69,11 @@ jobs:
             echo "$KEYSTORE" | base64 -d > "$RUNNER_TEMP/mrx.jks"
             export MRX_KEYSTORE_FILE="$RUNNER_TEMP/mrx.jks"
             (cd app/android && ./gradlew assembleRelease --no-daemon)
-            cp app/android/app/build/outputs/apk/release/app-release.apk app/public/mister-x.apk
+            cp app/android/app/build/outputs/apk/release/app-release.apk app/public/agent-nobody.apk
           else
             echo "::warning::Kein Signier-Schlüssel (ANDROID_KEYSTORE_BASE64): Test-APK – ein Update geht dann nur nach dem Deinstallieren der alten App (docs/ANDROID-APK.md, 2.1)."
             (cd app/android && ./gradlew assembleDebug --no-daemon)
-            cp app/android/app/build/outputs/apk/debug/app-debug.apk app/public/mister-x.apk
+            cp app/android/app/build/outputs/apk/debug/app-debug.apk app/public/agent-nobody.apk
           fi
 
       # 1b) Desktop-Dateien des letzten Releases (baut desktop.yml bei Tags) in die Web-App legen;
@@ -85,10 +85,16 @@ jobs:
         run: |
           mkdir -p app/public/download
           gh release download --repo "$GITHUB_REPOSITORY" --dir app/public/download \
+            --pattern Agent-Nobody-Setup.exe --pattern Agent-Nobody.dmg --pattern agent-nobody.deb \
             --pattern Mister-X-Setup.exe --pattern Mister-X.dmg --pattern mister-x.deb \
             || echo "::notice::Keine Desktop-Dateien im letzten Release – der Download-Knopf für Laptops bleibt aus (docs/BETRIEB.md, Abschnitt 9b)."
+          # Releases vor E-86 tragen noch die alten Namen – bis zum nächsten Release unter den neuen Namen anbieten
+          for p in "Mister-X-Setup.exe Agent-Nobody-Setup.exe" "Mister-X.dmg Agent-Nobody.dmg" "mister-x.deb agent-nobody.deb"; do
+            set -- $p
+            if [ -f "app/public/download/$1" ]; then mv -f "app/public/download/$1" "app/public/download/$2"; fi
+          done
           # Version der Installer = Tag des (neuesten) Releases, nur wenn wirklich Desktop-Dateien geladen wurden
-          if ls app/public/download/Mister-X-Setup.exe app/public/download/Mister-X.dmg app/public/download/mister-x.deb >/dev/null 2>&1; then
+          if ls app/public/download/Agent-Nobody-Setup.exe app/public/download/Agent-Nobody.dmg app/public/download/agent-nobody.deb >/dev/null 2>&1; then
             gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName > app/public/download/VERSION \
               || { rm -f app/public/download/VERSION; echo "::notice::Release-Tag nicht lesbar – die Desktop-App meldet keine neue Version."; }
           fi

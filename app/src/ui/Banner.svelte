@@ -1,6 +1,6 @@
 <!--
   Hinweis-Leiste. Nie nur Farbe: immer Icon + Text.
-  ann = Durchsage (auffällig rot), mrx = Mister-X-Modus.
+  ann = Durchsage (auffällig rot), mrx = Agent-Nobody-Modus.
 -->
 <script lang="ts">
   import type { Snippet } from "svelte";

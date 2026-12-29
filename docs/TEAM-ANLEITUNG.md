@@ -1,6 +1,6 @@
 # Anleitung für Teams
 
-So macht ihr bei **Mister X** mit. Den Flyer mit QR-Code und Team-Passwort bekommt ihr von der Spielleitung.
+So macht ihr bei **Agent Nobody** mit. Den Flyer mit QR-Code und Team-Passwort bekommt ihr von der Spielleitung.
 
 ## Was ihr braucht
 
@@ -16,11 +16,11 @@ So macht ihr bei **Mister X** mit. Den Flyer mit QR-Code und Team-Passwort bekom
 Die Android-App sendet euren Standort auch, wenn das Handy in der Tasche ist und der Bildschirm aus ist.
 
 1. QR-Code vom Flyer mit der Kamera scannen → im Browser tippt ihr auf **Android-App installieren**
-   (oder ihr bekommt die Datei `mister-x.apk` von der Spielleitung).
+   (oder ihr bekommt die Datei `agent-nobody.apk` von der Spielleitung).
 2. Die Datei antippen. Android fragt **„Installation aus unbekannten Quellen zulassen?“** → für den Browser bzw.
    „Dateien“ **erlauben** → zurück → **Installieren**. (Die App kommt nicht aus dem Play Store, ist aber vom
    Organisator signiert.)
-3. App **Mister X** öffnen → **Team beitreten** → den **Spiel-Code** vom Flyer eingeben.
+3. App **Agent Nobody** öffnen → **Team beitreten** → den **Spiel-Code** vom Flyer eingeben.
 
 Ohne Installation geht es auch im Browser – dann wie beim iPhone den Bildschirm anlassen.
 
@@ -28,7 +28,7 @@ Ohne Installation geht es auch im Browser – dann wie beim iPhone den Bildschir
 
 1. QR-Code vom Flyer mit der Kamera scannen → die Seite öffnet sich in Safari.
 2. Unten auf **Teilen** (Quadrat mit Pfeil) → **Zum Home-Bildschirm** → **Hinzufügen**.
-3. Mister X **vom Home-Bildschirm aus** öffnen – nur so kommen Benachrichtigungen (ab iOS 16.4).
+3. Agent Nobody **vom Home-Bildschirm aus** öffnen – nur so kommen Benachrichtigungen (ab iOS 16.4).
 4. **Wichtig:** Am iPhone wird der Standort nur gesendet, solange die App offen und der Bildschirm an ist. Die App hält
    den Bildschirm von selbst wach – nicht sperren, Powerbank anstecken.
 
@@ -53,7 +53,7 @@ Antippen, die Datei herunterladen und installieren – ihr bleibt angemeldet.
 1. **So läuft's** – kurz lesen.
 2. **Standort erlauben** – die Spielleitung und die Schiris sehen, wo ihr seid (für Wartezeiten und eure Sicherheit).
    **Andere Teams sehen euch nicht.** Nach dem Spiel wird der Standort gelöscht.
-3. **Benachrichtigungen erlauben** – damit ihr keine Meldung von Mister X und keine Durchsage verpasst.
+3. **Benachrichtigungen erlauben** – damit ihr keine Meldung von Agent Nobody und keine Durchsage verpasst.
 4. **Akku** – Android-App: **Akku-Einstellungen öffnen** → „Nicht eingeschränkt“ bzw. „Nicht optimieren“ wählen.
    Sonst halten manche Handys (Samsung, Xiaomi, Huawei) die App nach ein paar Minuten an.
 
@@ -64,24 +64,24 @@ wichtigsten Regeln.
 
 ## 4. Spielen
 
-### Ihr jagt Mister X
+### Ihr jagt Agent Nobody
 
 - Nach dem Start wartet ihr den **Vorsprung** ab (Countdown).
-- Die **Karte** zeigt die letzte Meldung von Mister X, seine Spur und euren eigenen Standort (blau). Oben steht, wann
+- Die **Karte** zeigt die letzte Meldung von Agent Nobody, seine Spur und euren eigenen Standort (blau). Oben steht, wann
   die **nächste Meldung** kommt.
-- Gefangen ist Mister X, wenn ihr einer Person der Mister-X-Gruppe ein **Tapperl** gebt. Der Schiri trägt die
-  Übergabe ein – ihr seid dann der **neue Mister X**.
+- Gefangen ist Agent Nobody, wenn ihr einer Person der Agent-Nobody-Gruppe ein **Tapperl** gebt. Der Schiri trägt die
+  Übergabe ein – ihr seid dann der **neue Agent Nobody**.
 - Wer bei einer Übergabe in der Nähe ist, muss kurz **warten** (rotes Fenster mit Countdown – bitte stehen bleiben).
 
 ![Jäger-Karte](screens/hell/06-handy.jpg)
 
-### Ihr seid Mister X
+### Ihr seid Agent Nobody
 
 - Die App wird **rot**. Euer Standort wird alle paar Minuten an alle gemeldet.
 - Tragt die Fahne sichtbar, bleibt zusammen, geht in keine Gebäude.
 - Die App warnt, wenn ihr der **Spielfeldgrenze** nahe kommt oder draußen seid.
 
-![Mister-X-Karte](screens/hell/07-handy.jpg)
+![Agent-Nobody-Karte](screens/hell/07-handy.jpg)
 
 ### Weitere Knöpfe
 
@@ -91,7 +91,7 @@ wichtigsten Regeln.
 - Das ☀-Symbol auf der Karte schaltet schnell auf den Sonnen-Modus (sehr starker Kontrast).
 - **Bonus-Posten** (wenn die Spielleitung welche aufgehängt hat, lila Punkte auf der Karte): hingehen, auf der Karte
   den **QR-Knopf** tippen und den Code am Posten scannen. Ihr seht dann, in welcher Richtung und wie weit weg
-  Mister X ist – nur ihr, einmal pro Posten. Mister X selbst kann keine Posten einlösen.
+  Agent Nobody ist – nur ihr, einmal pro Posten. Agent Nobody selbst kann keine Posten einlösen.
 - Der **Zentrier-Knopf** (Fadenkreuz) auf der Karte: 1× tippen = die Karte folgt euch, 2× tippen = die Karte dreht sich
   mit, wohin ihr schaut (Kompass, wie beim Navi), 3× tippen = wieder Norden oben. Verschiebt ihr die Karte mit dem
   Finger, hört sie auf zu folgen.
@@ -102,10 +102,10 @@ wichtigsten Regeln.
 
 ## 5. Spielende
 
-Das Spiel endet zu einem geheimen Zeitpunkt. Alle sehen die **Auswertung**: Wer am Ende Mister X ist, **gewinnt**.
+Das Spiel endet zu einem geheimen Zeitpunkt. Alle sehen die **Auswertung**: Wer am Ende Agent Nobody ist, **gewinnt**.
 Ab dann sendet die App **keinen Standort mehr**.
 
-Unter **Archiv** könnt ihr das Spiel noch einmal ansehen: die **Wiederholung** zeigt die Meldungen von Mister X und
+Unter **Archiv** könnt ihr das Spiel noch einmal ansehen: die **Wiederholung** zeigt die Meldungen von Agent Nobody und
 die Wege **aller Teams** im Zeitraffer; die **Wärmekarte** (Knopf oben rechts) zeigt, wo am meisten gelaufen wurde. Mit **Video** speichert ihr das ganze Spiel als 40-Sekunden-Video – im
 **Hochformat** (Handy, Story) oder **Querformat** (Bildschirm, YouTube). In der Android-App öffnet sich dafür
 „Teilen“ (z. B. in die Galerie oder an WhatsApp).
@@ -126,7 +126,7 @@ gelöscht, die Auswertung nach einem Jahr. Kein Tracking, keine Werbung. Den vol
 |---|---|
 | „Das Passwort stimmt nicht“ | Groß-/Kleinschreibung prüfen, bei der Spielleitung nachfragen |
 | „Team gibt es schon“ | Das ist euer Team? → **Als Ersatzgerät beitreten**. Sonst anderen Namen wählen |
-| Warteraum zeigt „Standort: nicht erlaubt“ | Android: Einstellungen → Apps → Mister X → Berechtigungen → Standort erlauben. iPhone: Einstellungen → Datenschutz → Ortungsdienste → Safari-Websites bzw. Mister X → „Beim Verwenden“ |
+| Warteraum zeigt „Standort: nicht erlaubt“ | Android: Einstellungen → Apps → Agent Nobody → Berechtigungen → Standort erlauben. iPhone: Einstellungen → Datenschutz → Ortungsdienste → Safari-Websites bzw. Agent Nobody → „Beim Verwenden“ |
 | „Kein Netz“ oben auf der Karte | weitergehen – die App verbindet sich von selbst neu und schickt dann alles nach |
 | Keine Benachrichtigungen (iPhone) | App vom **Home-Bildschirm** öffnen, unter **Mehr** Benachrichtigungen erlauben |
 | App hält im Hintergrund an (Android) | Akku-Optimierung ausschalten (Onboarding Schritt 4); die Dauer-Benachrichtigung nicht wegwischen |

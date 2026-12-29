@@ -291,7 +291,7 @@ export class GameRoom extends DurableObject<Env> {
   setState(next: GameState) {
     const mrxChanged = next.mrx !== this.d.state.mrx;
     this.set("state", { ...next, rev: (this.d.state.rev ?? 0) + 1 });
-    // neuer Mister X: Schiris ohne Jäger-Sicht brauchen dessen Standort (und der alte verschwindet)
+    // neuer Agent Nobody: Schiris ohne Jäger-Sicht brauchen dessen Standort (und der alte verschwindet)
     if (mrxChanged && this.d.config.refereeHunters === false) this.resendPositions();
   }
 
@@ -529,7 +529,7 @@ export class GameRoom extends DurableObject<Env> {
     const mrx = this.d.state.mrx;
     return mrx && positions?.[mrx] ? { [mrx]: positions[mrx] } : {};
   }
-  /** Tracker der Jäger-Teams ohne Standort; Fahne und Mister-X-Tracker bleiben */
+  /** Tracker der Jäger-Teams ohne Standort; Fahne und Agent-Nobody-Tracker bleiben */
   #hunterDevice(dev: Device | null): Device | null {
     if (!dev || !dev.assign || dev.assign === "fahne" || dev.assign === this.d.state.mrx) return dev;
     const { pos: _p, ...rest } = dev;
@@ -717,7 +717,7 @@ export class GameRoom extends DurableObject<Env> {
 
   /**
    * Standort von einem Tracker (POST/GET /tracker, Meilenstein 11). `key` = Schlüssel aus der Geräte-Kennung.
-   * Fahne → erste Quelle für Mister-X-Meldungen; Team → Standort des Teams. Liefert false bei unbekanntem Schlüssel.
+   * Fahne → erste Quelle für Agent-Nobody-Meldungen; Team → Standort des Teams. Liefert false bei unbekanntem Schlüssel.
    */
   trackerPos(key: string, raw: unknown): boolean {
     this.usage.requests++;

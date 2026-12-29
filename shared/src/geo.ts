@@ -95,7 +95,7 @@ export function distanceToBoundaryM(p: Point, field: Field, locked: string[] = [
 }
 
 export type ZoneStatus = "drinnen" | "grenze" | "draussen";
-/** Mister-X-Warnung (Abschnitt 7.3): gelb unter `warnM` zur Grenze, rot draußen */
+/** Agent-Nobody-Warnung (Abschnitt 7.3): gelb unter `warnM` zur Grenze, rot draußen */
 export function zoneStatus(p: Point, field: Field, locked: string[], warnM = 50): ZoneStatus {
   if (!inField(p, field, locked)) return "draussen";
   if (!inAllowed(p, field, locked)) return "grenze";

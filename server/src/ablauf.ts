@@ -1,4 +1,4 @@
-// Spielablauf am Server (KONZEPT Abschnitt 5 + 6): Mister X melden, Wartezeiten beenden, Spielende mit Auswertung und
+// Spielablauf am Server (KONZEPT Abschnitt 5 + 6): Agent Nobody melden, Wartezeiten beenden, Spielende mit Auswertung und
 // Archiv. Alle Zeiten sind Server-Zeit. Läuft im Spielraum – eine Sache nach der anderen, darum ohne Transaktionen.
 import {
   bestPosition,
@@ -19,7 +19,7 @@ import type { Data, GameRoom } from "./room.ts";
 /** Chat-Aufbewahrung nach Spielende (F3) */
 export const CHAT_KEEP_MS = 30 * DAY;
 
-/** Neuester Standort eines Trackers in der Fahne (die Fahne ist immer bei Mister X) */
+/** Neuester Standort eines Trackers in der Fahne (die Fahne ist immer bei Agent Nobody) */
 export const flagTracker = (d: Data): Position | undefined =>
   Object.values(d.devices)
     .filter((dev) => dev.assign === "fahne" && dev.pos)
@@ -27,7 +27,7 @@ export const flagTracker = (d: Data): Position | undefined =>
     .sort((a, b) => b.t - a.t)[0];
 
 /**
- * Wo ist Mister X? Quellen nach Abschnitt 4.3: Tracker der Fahne, Mister-X-Handy (bzw. Tracker des Teams), ein Schiri,
+ * Wo ist Agent Nobody? Quellen nach Abschnitt 4.3: Tracker der Fahne, Agent-Nobody-Handy (bzw. Tracker des Teams), ein Schiri,
  * der der Fahne folgt; sonst der letzte bekannte.
  */
 export function locate(d: Data, mrx: string, now: number): { pos: Position; src: ReportSource } | null {

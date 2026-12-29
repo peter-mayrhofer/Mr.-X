@@ -1,4 +1,4 @@
-<!-- Große Kartenknöpfe rechts (Abschnitt 8.4): Mister X zeigen, auf mich, ganzes Spielfeld, Sonnen-Modus.
+<!-- Große Kartenknöpfe rechts (Abschnitt 8.4): Agent Nobody zeigen, auf mich, ganzes Spielfeld, Sonnen-Modus.
      Zentrieren wie bei Navi-Apps (E-71): 1× tippen = Karte folgt mir, 2× = Karte dreht mit der Blickrichtung,
      3× = wieder Norden oben. Karte mit dem Finger verschieben = frei (`frei()`). -->
 <script lang="ts">

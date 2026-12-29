@@ -34,7 +34,7 @@
     <IconButton icon={Settings} label={T.einstellungen.titel} size="m" onclick={() => (menue = true)} />
   </div>
   <section class="hero">
-    <h1 class="title" aria-label="Mister X"><SprayLogo /></h1>
+    <h1 class="title" aria-label="Agent Nobody"><SprayLogo /></h1>
   </section>
 
   <section class="actions">

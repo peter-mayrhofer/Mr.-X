@@ -10,7 +10,7 @@ const G = "linz-desktop";
 const PORT = 5193;
 const URL = `http://127.0.0.1:${PORT}/`;
 const WIN_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36";
-const DATEIEN = { windows: { datei: "download/Mister-X-Setup.exe", groesse: 6_400_000 } };
+const DATEIEN = { windows: { datei: "download/Agent-Nobody-Setup.exe", groesse: 6_400_000 } };
 let vite: ViteDevServer;
 let browser: Browser;
 let admin: Device;
@@ -81,7 +81,7 @@ describe("Desktop-App", { timeout: 60_000 }, () => {
     await page.getByRole("button", { name: T.update.desktopLaden }).click();
     expect(await aufrufe(page)).toContainEqual({
       befehl: "plugin:opener|open_url",
-      args: { url: `${URL}download/Mister-X-Setup.exe` },
+      args: { url: `${URL}download/Agent-Nobody-Setup.exe` },
     });
     await ctx.close();
   });

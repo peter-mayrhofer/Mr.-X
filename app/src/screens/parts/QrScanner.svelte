@@ -1,7 +1,7 @@
 <!--
   QR-Code mit der Handy-Kamera direkt in der App lesen (ohne Kamera-App): Vollbild mit Kamerabild und Rahmen.
   Erkennt den Code mit dem eingebauten BarcodeDetector (Android/Chrome) bzw. jsQR (iPhone, Laptop, ältere Handys).
-  Mister-X-Links führen gleich auf die richtige Seite; fremde Codes werden freundlich abgelehnt.
+  Agent-Nobody-Links führen gleich auf die richtige Seite; fremde Codes werden freundlich abgelehnt.
 -->
 <script lang="ts">
   import { onMount } from "svelte";

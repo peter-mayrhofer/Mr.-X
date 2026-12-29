@@ -1,10 +1,10 @@
 /*
  * Design-Tokens „Fahndung in Rot-Weiß“ (docs/KONZEPT.md, Abschnitt 10; docs/ENTSCHEIDUNGEN.md E-12).
  * Komponenten verwenden nur diese Variablen, nie feste Farbwerte.
- * Themes: data-theme="dunkel" | "hell" | "sonne" am <html>. Mister-X-Modus: data-mrx am <html>.
+ * Themes: data-theme="dunkel" | "hell" | "sonne" am <html>. Agent-Nobody-Modus: data-mrx am <html>.
  */
 :root {
-  /* Markenfarben von Mister X */
+  /* Markenfarben von Agent Nobody */
   --mrx-rot: #c51a1a;
   --mrx-blau: #214c6b;
 

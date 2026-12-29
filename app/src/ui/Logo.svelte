@@ -1,4 +1,4 @@
-<!-- Kleines Mister-X-Logo (Läufer mit Fahne und Schriftzug), auf dunklem Grund automatisch die helle Version. -->
+<!-- Kleines Agent-Nobody-Logo (Läufer mit Fahne und Schriftzug), auf dunklem Grund automatisch die helle Version. -->
 <script lang="ts">
   import { theme } from "../lib/theme.svelte.ts";
 
@@ -13,8 +13,8 @@
 
 <!-- width/height = Bildgröße: der Browser kennt das Seitenverhältnis vor dem Laden, nichts verrutscht -->
 <img
-  src="{import.meta.env.BASE_URL}logos/mister-x{dark ? '-negativ' : ''}.png"
-  alt="Mister X"
+  src="{import.meta.env.BASE_URL}logos/agent-nobody{dark ? '-negativ' : ''}.png"
+  alt="Agent Nobody"
   width="393"
   height="176"
   style:height="{height}px"

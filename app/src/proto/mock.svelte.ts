@@ -105,7 +105,7 @@ export const game = $state({
   online: true,
 });
 
-// Countdown abgelaufen → simulierte Meldung (Mister X bewegt sich Richtung Hauptplatz), Radar-Ping
+// Countdown abgelaufen → simulierte Meldung (Agent Nobody bewegt sich Richtung Hauptplatz), Radar-Ping
 const route = [
   [48.3049, 14.2885],
   [48.3054, 14.2872],
@@ -137,7 +137,7 @@ export const chat: (ChatMessage & { id: string })[] = $state([
     name: "System",
     kind: "sys",
     t: at(-83),
-    text: "Spiel gestartet! Neue Heimat ist Mister X und hat 10 Min Vorsprung.",
+    text: "Spiel gestartet! Neue Heimat ist Agent Nobody und hat 10 Min Vorsprung.",
   },
   {
     id: "c2",
@@ -146,7 +146,7 @@ export const chat: (ChatMessage & { id: string })[] = $state([
     teamId: "urfahr",
     kind: "msg",
     t: at(-60),
-    text: "Wir sind bei der Landstraße, hat wer Mister X gesehen? 👀",
+    text: "Wir sind bei der Landstraße, hat wer Agent Nobody gesehen? 👀",
   },
   { id: "c3", uid: "u-tr", name: "Traun", teamId: "traun", kind: "msg", t: at(-58), text: "Beim Musiktheater war vorhin eine rote Fahne!" },
   {
@@ -155,7 +155,7 @@ export const chat: (ChatMessage & { id: string })[] = $state([
     name: "System",
     kind: "sys",
     t: at(-38.2),
-    text: "Kleinmünchen hat Spallerhof gefangen und ist jetzt Mister X! 5 Min Wartezeit in der Nähe.",
+    text: "Kleinmünchen hat Spallerhof gefangen und ist jetzt Agent Nobody! 5 Min Wartezeit in der Nähe.",
     reportId: "r1",
   },
   {
@@ -172,7 +172,7 @@ export const chat: (ChatMessage & { id: string })[] = $state([
     name: "System",
     kind: "sys",
     t: at(-28.2),
-    text: "Standort von Mister X (Kleinmünchen) gemeldet.",
+    text: "Standort von Agent Nobody (Kleinmünchen) gemeldet.",
     reportId: "r2",
   },
   { id: "c7", uid: "sys", name: "System", kind: "sys", t: at(-20), text: "Das Spielfeld wird verkleinert! Gesperrt: Westen." },
@@ -182,7 +182,7 @@ export const chat: (ChatMessage & { id: string })[] = $state([
     name: "System",
     kind: "sys",
     t: at(-18.2),
-    text: "Standort von Mister X (Kleinmünchen) gemeldet – Standort vom Schiri.",
+    text: "Standort von Agent Nobody (Kleinmünchen) gemeldet – Standort vom Schiri.",
     reportId: "r3",
   },
   { id: "c9", uid: "u-au", name: "Auwiesen", teamId: "auwiesen", kind: "msg", t: at(-9), text: "Wir laufen Richtung Promenade 🏃" },
@@ -192,7 +192,7 @@ export const chat: (ChatMessage & { id: string })[] = $state([
     name: "System",
     kind: "sys",
     t: at(-6.2),
-    text: "Standort von Mister X (Kleinmünchen) gemeldet.",
+    text: "Standort von Agent Nobody (Kleinmünchen) gemeldet.",
     reportId: "r4",
   },
   { id: "c11", uid: "u-eb", name: "Ebelsberg", teamId: "ebelsberg", kind: "msg", t: at(-2), text: "Sind knapp dran, Herrenstraße!" },
@@ -319,7 +319,7 @@ export const result: Results = {
     ] as [string, number][]
   ).map(([t, m]) => [t, m * MIN]),
 };
-// Zeit und Anzahl als Mister X aus dem Zeitstrahl (wie der Server sie berechnet)
+// Zeit und Anzahl als Agent Nobody aus dem Zeitstrahl (wie der Server sie berechnet)
 for (const [id, ms] of result.timeline) {
   result.mrxMs[id] = (result.mrxMs[id] ?? 0) + ms;
   result.mrxCount[id] = (result.mrxCount[id] ?? 0) + 1;
@@ -328,7 +328,7 @@ for (const [id, ms] of result.timeline) {
 export const archive = [
   {
     id: "linz-2026",
-    name: "Mister X Linz 2026",
+    name: "Agent Nobody Linz 2026",
     // eslint-disable-next-line svelte/prefer-svelte-reactivity -- feste Testdaten
     date: new Date(2026, 9, 12, 14, 0).getTime(),
     winner: "Auwiesen",
@@ -337,7 +337,7 @@ export const archive = [
   },
   {
     id: "linz-2025",
-    name: "Mister X Linz 2025",
+    name: "Agent Nobody Linz 2025",
     // eslint-disable-next-line svelte/prefer-svelte-reactivity -- feste Testdaten
     date: new Date(2025, 9, 4, 14, 0).getTime(),
     winner: "Traun",
@@ -347,16 +347,16 @@ export const archive = [
 ];
 
 export const games = [
-  { id: "linz-2027", name: "Mister X Linz 2027", phase: "laeuft", teams: 12, admins: 2 },
+  { id: "linz-2027", name: "Agent Nobody Linz 2027", phase: "laeuft", teams: 12, admins: 2 },
   { id: "wels-test", name: "Testspiel Wels", phase: "vorbereitung", teams: 0, admins: 1 },
-  { id: "linz-2026", name: "Mister X Linz 2026", phase: "archiviert", teams: 24, admins: 2 },
+  { id: "linz-2026", name: "Agent Nobody Linz 2026", phase: "archiviert", teams: 24, admins: 2 },
 ];
 
 /** Großbild (Screen 18) aus den Testdaten; Variante „zuschauer“ ohne Positionen, „durchsage“ mit Durchsage */
 export function bigView(variant: string): import("../screens/BigScreen.svelte").BigView {
   const viewer = variant === "zuschauer";
   return {
-    gameName: "Mister X Linz 2027",
+    gameName: "Agent Nobody Linz 2027",
     field,
     intervalMin: config.intervalMin,
     state: {

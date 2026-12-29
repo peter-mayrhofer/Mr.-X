@@ -11,10 +11,10 @@ let vite: ViteDevServer;
 let browser: Browser;
 
 const ALLE = {
-  android: { datei: "mister-x.apk", groesse: 8_123_456 },
-  windows: { datei: "download/Mister-X-Setup.exe", groesse: 6_400_000 },
-  mac: { datei: "download/Mister-X.dmg", groesse: 9_800_000 },
-  linux: { datei: "download/mister-x.deb", groesse: 5_200_000 },
+  android: { datei: "agent-nobody.apk", groesse: 8_123_456 },
+  windows: { datei: "download/Agent-Nobody-Setup.exe", groesse: 6_400_000 },
+  mac: { datei: "download/Agent-Nobody.dmg", groesse: 9_800_000 },
+  linux: { datei: "download/agent-nobody.deb", groesse: 5_200_000 },
 };
 const UA = {
   windows: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36",
@@ -51,18 +51,18 @@ describe("Download-Karte", () => {
   it("Windows: Installer mit Größe, Hinweis, andere Systeme", async () => {
     const { ctx, page } = await startseite(UA.windows, ALLE);
     const link = page.getByRole("link", { name: T.start.windowsApp });
-    expect(await link.getAttribute("href")).toBe("/download/Mister-X-Setup.exe");
+    expect(await link.getAttribute("href")).toBe("/download/Agent-Nobody-Setup.exe");
     expect(await link.textContent()).toContain("6,4 MB");
     await page.getByText(T.start.windowsHinweis).waitFor();
     await page.getByText(T.start.andereSysteme).click();
-    expect(await page.getByRole("link", { name: /^macOS/ }).getAttribute("href")).toBe("/download/Mister-X.dmg");
+    expect(await page.getByRole("link", { name: /^macOS/ }).getAttribute("href")).toBe("/download/Agent-Nobody.dmg");
     expect(await page.getByRole("link", { name: T.start.androidApp }).count()).toBe(0);
     await ctx.close();
   });
 
   it("Mac: dmg", async () => {
     const { ctx, page } = await startseite(UA.mac, ALLE);
-    expect(await page.getByRole("link", { name: T.start.macApp }).getAttribute("href")).toBe("/download/Mister-X.dmg");
+    expect(await page.getByRole("link", { name: T.start.macApp }).getAttribute("href")).toBe("/download/Agent-Nobody.dmg");
     await ctx.close();
   });
 
