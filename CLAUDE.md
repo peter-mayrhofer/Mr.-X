@@ -1,6 +1,6 @@
-# Mister X – Hinweise für Claude
+# Agent Nobody – Hinweise für Claude
 
-Live-Geländespiel in der Linzer Innenstadt: Teams jagen Mister X, Spielleitung
+Live-Geländespiel in der Linzer Innenstadt: Teams jagen Agent Nobody, Spielleitung
 und Schiris steuern, das Großbild zeigt die Jagd. Live: https://mister-x.mr-x-ooe.workers.dev. Überblick: `README.md`.
 
 ## Mit dem Organisator
@@ -50,5 +50,6 @@ Setup-Geheimnis `lokal`.
 - `server/wrangler.jsonc` enthält keine Datenbank-ID; der Organisator hat seine lokal eingetragen, CI sucht sie über
   den Namen. Nie eine ID committen.
 - Nicht ins Repository: Musikdateien (Mixkit-Lizenz), Hilfsskripte für Videoaufnahmen, APKs, `server/geheimnisse*.json`.
-- Promo-Videos liegen in `promo/` (Quellen und Ton-Protokolle in `promo/quellen/`).
+- Promo-Material in `promo/`: Präsentation und Video-Quellen mit Ton-Protokollen (`promo/quellen/`). Die alten Videos
+  sind mit der Umbenennung (E-86) entfallen, neue folgen.
 - Alte Planung und der ursprüngliche Auftrag: `docs/archiv/` (nur Nachverfolgung).

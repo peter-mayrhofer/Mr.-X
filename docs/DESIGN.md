@@ -7,7 +7,7 @@ mit allen Zuständen liegt unter `#/komponenten`.
 ## Leitidee
 
 Ein Handy-Spiel mit Agenten-Gefühl in Rot-Weiß: dunkles Nacht-Blau als Spielfläche, kräftiges Rot
-für alles, was mit Mister X und Aktionen zu tun hat, Weiß für Lesbarkeit. Agenten-Elemente sparsam: schmale, fette
+für alles, was mit Agent Nobody und Aktionen zu tun hat, Weiß für Lesbarkeit. Agenten-Elemente sparsam: schmale, fette
 Großbuchstaben wie Akten-Etiketten, Fadenkreuz-Ecken am Countdown, Radar-Ping bei neuen Meldungen, Stempel „Gefangen!“.
 Die Wärme kommt über runde Formen, Fahne und Falke und die freundliche Sprache („Tapperl“).
 
@@ -15,7 +15,7 @@ Die Wärme kommt über runde Formen, Fahne und Falke und die freundliche Sprache
 
 | Token | Wert | Herkunft / Verwendung |
 |---|---|---|
-| `--mrx-rot` | `#C51A1A` | Mister-X-Rot – Mister X, Hauptaktionen |
+| `--mrx-rot` | `#C51A1A` | Agent-Nobody-Rot – Agent Nobody, Hauptaktionen |
 | `--mrx-blau` | `#214C6B` | Basis des Nacht-Blaus |
 | Signalfarben | Gelb `#FFC531`, Grün `#2FBF71`, Blau `#3B9CFF` | Warnung/Wartezeit, ok/frei, Info/eigenes Team |
 | Schrift | Barlow Condensed (Überschriften, Countdown) + Inter (Text) | lokal eingebunden, tabellarische Ziffern, **Mindestgröße 16 px** |
@@ -26,7 +26,7 @@ Die Wärme kommt über runde Formen, Fahne und Falke und die freundliche Sprache
 
 Drei Darstellungen über `data-theme`: **Dunkel** (Standard im Spiel), **Hell**, **Sonne** (Hochkontrast: weißer Grund,
 schwarze Schrift, 2–3 px Ränder, keine Schatten/Transparenz). Umschalten: Einstellungen oder Sonnen-Knopf auf der Karte.
-Mister-X-Modus: rote Statusleiste + roter Rahmen um den ganzen Bildschirm.
+Agent-Nobody-Modus: rote Statusleiste + roter Rahmen um den ganzen Bildschirm.
 
 Die Logos liegen freigestellt unter `app/public/logos/` (Hintergrund entfernt, der weiße Falke im Kreis bleibt weiß);
 für dunkle Flächen gibt es eine Negativ-Version mit weißem Schriftzug. Für Splash und Großbild sind Vektor-Logos
@@ -37,7 +37,7 @@ nötig (Frage F1).
 Eigener MapLibre-Stil auf OpenFreeMap-Kacheln (`app/src/map/style.ts`): gedämpfte Basiskarte, Fußgängerzonen
 (Landstraße) hervorgehoben, Straßennamen fett mit Halo, **Haltestellen** ab Zoom 15 (Öffi-Regel), außerhalb des
 Spielfelds stark abgedunkelt, leuchtend rote Grenzlinie, gesperrte Bereiche rot schraffiert mit Namen („WESTEN
-GESPERRT“), Mister-X-Spur gestrichelt mit verblassenden Punkten und Uhrzeiten, letzte Meldung als pulsierender
+GESPERRT“), Agent-Nobody-Spur gestrichelt mit verblassenden Punkten und Uhrzeiten, letzte Meldung als pulsierender
 Fahnen-Marker. Teamnamen erscheinen erst ab Zoom 15,5 (sonst überlappen 30 Teams; die Kürzel bleiben).
 Fällt OpenFreeMap aus, schaltet die Karte automatisch auf OSM-Rasterkacheln um.
 
@@ -61,10 +61,10 @@ Jeder Screen liegt in drei Darstellungen vor: [`screens/dunkel/`](screens/dunkel
 
 | # | Screen | Dunkel | Hell | Sonne |
 |---|---|---|---|---|
-| 6 | **Jäger-Karte**<br>Team<br>Hauptscreen: Mister-X-Spur, Countdown, Status (Normal, Durchsage, Verkleinerung, Offline) | <img src="screens/dunkel/06-handy.jpg" width="150"> | <img src="screens/hell/06-handy.jpg" width="150"> | <img src="screens/sonne/06-handy.jpg" width="150"> |
-| 7 | **Mister-X-Karte**<br>Mister X<br>Roter Modus, eigener Countdown, Spielfeld-Warnung (Normal, Nahe Grenze, Draußen) | <img src="screens/dunkel/07-handy.jpg" width="150"> | <img src="screens/hell/07-handy.jpg" width="150"> | <img src="screens/sonne/07-handy.jpg" width="150"> |
+| 6 | **Jäger-Karte**<br>Team<br>Hauptscreen: Agent-Nobody-Spur, Countdown, Status (Normal, Durchsage, Verkleinerung, Offline) | <img src="screens/dunkel/06-handy.jpg" width="150"> | <img src="screens/hell/06-handy.jpg" width="150"> | <img src="screens/sonne/06-handy.jpg" width="150"> |
+| 7 | **Agent-Nobody-Karte**<br>Agent Nobody<br>Roter Modus, eigener Countdown, Spielfeld-Warnung (Normal, Nahe Grenze, Draußen) | <img src="screens/dunkel/07-handy.jpg" width="150"> | <img src="screens/hell/07-handy.jpg" width="150"> | <img src="screens/sonne/07-handy.jpg" width="150"> |
 | 8 | **Wartezeit**<br>Team<br>Bildschirmfüllend: Bitte stehen bleiben | <img src="screens/dunkel/08-handy.jpg" width="150"> | <img src="screens/hell/08-handy.jpg" width="150"> | <img src="screens/sonne/08-handy.jpg" width="150"> |
-| 9 | **Übergabe**<br>Alle<br>Gefangen! / Ihr seid jetzt Mister X! / Erwischt! (Alle, Neuer Mister X, Alter Mister X) | <img src="screens/dunkel/09-handy.jpg" width="150"> | <img src="screens/hell/09-handy.jpg" width="150"> | <img src="screens/sonne/09-handy.jpg" width="150"> |
+| 9 | **Übergabe**<br>Alle<br>Gefangen! / Ihr seid jetzt Agent Nobody! / Erwischt! (Alle, Neuer Agent Nobody, Alter Agent Nobody) | <img src="screens/dunkel/09-handy.jpg" width="150"> | <img src="screens/hell/09-handy.jpg" width="150"> | <img src="screens/sonne/09-handy.jpg" width="150"> |
 | 10 | **Chat**<br>Team<br>Gruppenchat, Direktkanal, System-Meldungen, Durchsagen (Alle, Spielleitung) | <img src="screens/dunkel/10-handy.jpg" width="150"> | <img src="screens/hell/10-handy.jpg" width="150"> | <img src="screens/sonne/10-handy.jpg" width="150"> |
 | 11 | **Regeln & Hilfe**<br>Alle<br>Regeln mit Icons und aktuellen Werten, durchsuchbar, FAQ | <img src="screens/dunkel/11-handy.jpg" width="150"> | <img src="screens/hell/11-handy.jpg" width="150"> | <img src="screens/sonne/11-handy.jpg" width="150"> |
 
@@ -106,6 +106,6 @@ Jeder Screen liegt in drei Darstellungen vor: [`screens/dunkel/`](screens/dunkel
   in jeder Variante und Darstellung (`tests/barrierefreiheit.test.ts`, axe-core). Team-Abzeichen dunkeln die Teamfarbe
   leicht ab, damit das weiße Kürzel auf jeder Farbe ≥ 4,5 : 1 hat.
 - „Bewegung reduzieren“: keine Übergänge, Animationen nur einen Augenblick lang.
-- Nie Information nur über Farbe: Wartezeit = Sanduhr, offline = gestrichelt + Symbol, Mister X = Fahne.
+- Nie Information nur über Farbe: Wartezeit = Sanduhr, offline = gestrichelt + Symbol, Agent Nobody = Fahne.
 - Alle Knöpfe mit Beschriftung oder `aria-label`, Dialoge über `<dialog>` (Fokus bleibt drin, Escape schließt),
   Countdown mit `role="timer"`, Durchsagen und Warnungen als `role="alert"`.

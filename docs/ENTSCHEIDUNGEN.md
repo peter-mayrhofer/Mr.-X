@@ -148,7 +148,7 @@ schwere Abhängigkeit für eine Handvoll Komponenten.
 
 ### E-20 Antworten des Organisators (27.10.2026)
 **Entscheidung:** Konzept und Design bestätigt. Übernommen: Pause-Funktion (F2), Aufbewahrung Archiv 1 Jahr / Chat 30 Tage /
-Live-Standorte sofort löschen (F3), Zuschauer-Modus nur mit Meldungen (F6), Start-Mister-X auslosbar (F8),
+Live-Standorte sofort löschen (F3), Zuschauer-Modus nur mit Meldungen (F6), Start-Agent-Nobody auslosbar (F8),
 Sofort-Meldung bei Übergabe (F10), Ersatzgerät pro Team (F14); die übrigen Fragen mit dem jeweiligen Vorschlag.
 **Offen:** Vektor-Logos (F1) und Datenschutz-Kontakt (F12) – werden spätestens für Meilenstein 12 gebraucht.
 
@@ -181,7 +181,7 @@ Tests („Zeitraffer“) werden Termine in der Datenbank vorverlegt und dann ang
 keinen eigenen Test-Modus.
 
 ### E-24 Nur die Strecke wird gespeichert, alles andere wird aus den Übergaben berechnet
-**Entscheidung:** `stats/{t}` enthält nur `distM`. Zeit als Mister X, Anzahl, Sieger und Zeitstrahl rechnet
+**Entscheidung:** `stats/{t}` enthält nur `distM`. Zeit als Agent Nobody, Anzahl, Sieger und Zeitstrahl rechnet
 `shared/results()` aus Übergaben und Pausen – am Server fürs Archiv, in der App für die Live-Rangliste.
 **Warum:** Keine doppelte Buchführung: „Rückgängig“ und Pausen müssen so keine Zähler korrigieren.
 
@@ -323,7 +323,7 @@ Standorte bis 2 Min) und lassen bei 30 Teams genug Reserve im Tageslimit.
 
 ### E-38 APK-Verteilung
 **Entscheidung:** Die signierte APK baut GitHub Actions (Release). Ohne GitHub-Konto für die Teams: die APK nach
-`app/public/mister-x.apk` legen und veröffentlichen → `https://…workers.dev/mister-x.apk` (Static Assets, kostenlos,
+`app/public/agent-nobody.apk` legen und veröffentlichen → `https://…workers.dev/agent-nobody.apk` (Static Assets, kostenlos,
 nie im Repository; Anleitung `BETRIEB.md` Schritt 9).
 
 ---
@@ -343,7 +343,7 @@ da und lässt sich antippen und ausblenden.
 
 ### E-40 Wiederholung im Gerät, Export als Datei und Druck
 **Entscheidung:** Die Wiederholung lädt einen Archiv-Lauf einmal (`archiveGet`) und rechnet jede Reglerstellung im
-Gerät aus (`shared/replay.ts`, mit Unit-Tests): Spur des damaligen Mister X seit der letzten Übergabe, Fangorte,
+Gerät aus (`shared/replay.ts`, mit Unit-Tests): Spur des damaligen Agent Nobody seit der letzten Übergabe, Fangorte,
 gesperrte Bereiche. „Als Datei sichern“ lädt den Lauf als JSON herunter (Sicherung, Weitergabe), „Drucken“ druckt
 Auswertung und Chat ohne Karte (der Browser kann daraus ein PDF machen).
 **Verworfen:** Bild/PDF der Karte erzeugen (die WebGL-Karte müsste dafür dauerhaft langsamer zeichnen; nice-to-have
@@ -388,7 +388,7 @@ Vollständiger Datenschutzhinweis (Art. 13 DSGVO, kindgerecht formuliert) in der
 
 ### E-44 Android-App von der Startseite
 > **Erweitert durch E-58** (Download-Knopf für alle Systeme, `downloads.json` statt HEAD-Anfrage).
-**Entscheidung:** Liegt `mister-x.apk` am Server (BETRIEB.md Schritt 9), zeigt die Startseite im Android-Browser
+**Entscheidung:** Liegt `agent-nobody.apk` am Server (BETRIEB.md Schritt 9), zeigt die Startseite im Android-Browser
 „Android-App installieren“. Ob die Datei da ist, prüft die Seite mit einer HEAD-Anfrage (fehlt sie, liefert der Server
 die App-Seite als HTML – dann kein Knopf). Der Flyer erklärt beide Wege.
 **Warum:** Teams scannen ohnehin den QR-Code – so kommen sie ohne GitHub-Konto und ohne extra Link zur App, die den
@@ -467,15 +467,15 @@ Die Datenschutzhinweise nennen das.
 
 ### E-50 Spielleitung blendet die Jäger für Schiris aus
 **Entscheidung:** Schalter in der Steuerung („Schiris sehen die Jäger live“, Standard an; Einstellung
-`refereeHunters`). Aus: Schiris bekommen nur noch den Standort von Mister X (dazu andere Schiris und sich selbst);
+`refereeHunters`). Aus: Schiris bekommen nur noch den Standort von Agent Nobody (dazu andere Schiris und sich selbst);
 Tracker von Jäger-Teams ohne Standort. Der Server filtert das – im Snapshot und in jeder Änderung –, beim Umschalten
-und bei jedem neuen Mister X bekommen die Schiris die Liste komplett neu. Beim Schiri steht dann „Jäger ausgeblendet
+und bei jedem neuen Agent Nobody bekommen die Schiris die Liste komplett neu. Beim Schiri steht dann „Jäger ausgeblendet
 (Spielleitung)“ statt der nächsten Jäger. Die Wartezeit nach einem Fang rechnet weiter der Server mit allen Standorten.
 
 ### E-51 Ergänzungen nach dem ersten echten Spiel (WhatsApp-Chat ausgewertet)
 **Entscheidung:** Zehn Funktionen, die direkt aus den Problemen im WhatsApp-Chat kommen:
 - **Sperrgebiet-Warnung für alle Teams:** Jäger bekommen „Ihr steht im Sperrgebiet (Norden)! Bitte sofort raus.“
-  bzw. „außerhalb des Spielfelds“ mit Ton/Vibration; Mister X ebenso (bisher nur „außerhalb“). Die Spielleitung sieht
+  bzw. „außerhalb des Spielfelds“ mit Ton/Vibration; Agent Nobody ebenso (bisher nur „außerhalb“). Die Spielleitung sieht
   es in den Warnungen.
 - **Kompass** (eigener Reiter): Pfeil zur letzten Meldung bzw. beim Sammelruf zum Treffpunkt, dreht sich mit dem
   Handy (`deviceorientationabsolute`, iPhone `webkitCompassHeading` nach Erlaubnis per Tipp); ohne Kompass
@@ -500,7 +500,7 @@ und bei jedem neuen Mister X bekommen die Schiris die Liste komplett neu. Beim S
 ### E-52 QR-Codes scannen in der App und drei Druckblätter
 **Entscheidung:** Startseite, „Team beitreten“ und die Schiri-/Spielleitungs-Anmeldung haben einen Knopf
 „QR-Code scannen“: Kamera direkt in der App (Web und Android-App, ohne Kamera-App), erkannt mit dem eingebauten
-BarcodeDetector bzw. jsQR (iPhone, Laptop). Mister-X-Links von jeder Adresse und reine Spiel-Codes führen auf die
+BarcodeDetector bzw. jsQR (iPhone, Laptop). Agent-Nobody-Links von jeder Adresse und reine Spiel-Codes führen auf die
 passende Seite (`routeFromQr`), fremde Codes werden abgelehnt. Die QR-Codes enthalten **nur den Weg zur Anmeldung mit
 dem Spiel-Code** – Name, Personenzahl und Passwort tippt man selbst (Wunsch der Spielleitung, aus Sicherheit).
 Unter „Zugänge“ gibt es drei A4-Druckblätter (Teams, Schiris, Spielleitung) mit QR-Code, Spiel-Code, Passwort bzw.
@@ -515,14 +515,14 @@ ersten Scannen).
 
 ### E-53 Übergabe durch Teams (pro Team freigegeben)
 **Entscheidung:** In der Steuerung gibt die Spielleitung einzelne Teams frei (Schalter pro Team, dazu „Alle
-freigeben/sperren“). Ein freigegebenes Team bestätigt, **wenn es Mister X ist**, seinen eigenen Fang: „Wir wurden
-gefangen“ → fangendes Team wählen → bestätigen. Der Server lässt das nur für das aktuelle Mister-X-Team zu (Prüfung
-`expectedMrx`), nur als Fang (keine Strafübergabe) und nicht für Rückgängig; im Protokoll steht „<Team> (Mister X)“.
+freigeben/sperren“). Ein freigegebenes Team bestätigt, **wenn es Agent Nobody ist**, seinen eigenen Fang: „Wir wurden
+gefangen“ → fangendes Team wählen → bestätigen. Der Server lässt das nur für das aktuelle Agent-Nobody-Team zu (Prüfung
+`expectedMrx`), nur als Fang (keine Strafübergabe) und nicht für Rückgängig; im Protokoll steht „<Team> (Agent Nobody)“.
 **Warum so:** Nicht überall ist ein Schiri dabei. Dass das gefangene Team bestätigt, ist fair: Niemand kann sich die
 Fahne selbst holen.
 
 ### E-54 Prüfung selbst gemeldeter Übergaben
-**Entscheidung:** Meldet Mister X den eigenen Fang (E-53), vergleicht der Server die letzten Standorte von Mister X und
+**Entscheidung:** Meldet Agent Nobody den eigenen Fang (E-53), vergleicht der Server die letzten Standorte von Agent Nobody und
 Fänger. Sind sie über 150 m (plus GPS-Genauigkeit beider, je höchstens 100 m) auseinander oder fehlt ein aktueller
 Standort, gilt die Übergabe trotzdem, wird aber mit `pruefen` markiert: Spielleitung und Schiris bekommen „Übergabe
 prüfen“ (Push), die Spielleitung eine Warnung; das Protokoll nennt den Abstand.
@@ -532,7 +532,7 @@ auffallen, entscheiden und rückgängig machen kann die Spielleitung.
 ### E-55 Update-Hinweis und automatisches Deploy
 **Entscheidung:** Web-App und APK tragen die Build-Kennung (Commit) und legen `version.json` ab. Die Android-App fragt
 beim Start (natives HTTP) nach dem Stand am Server und zeigt bei einem anderen Stand „Neue Version – Jetzt
-installieren“ (Link auf `/mister-x.apk`). Der Workflow „Deploy“ baut bei jedem Push auf den Standard-Branch APK und Web-App aus
+installieren“ (Link auf `/agent-nobody.apk`). Der Workflow „Deploy“ baut bei jedem Push auf den Standard-Branch APK und Web-App aus
 demselben Stand und veröffentlicht mit wrangler; Zugang über die Secrets `CLOUDFLARE_API_TOKEN`/`CLOUDFLARE_ACCOUNT_ID`,
 die D1-ID wird über den Namen nachgeschlagen (steht nicht im Repository). APK-Versionsnummer = Minuten seit 1970.
 **Warum so:** Bisher musste jede Änderung von Hand gebaut, kopiert und veröffentlicht werden, und Teams spielten mit
@@ -549,7 +549,7 @@ Meldungen vom Server (Chat, Text der Benachrichtigungen) ebenso – nur die Bena
 Die Übersetzungen sollte vor dem ersten Einsatz jemand mit der jeweiligen Muttersprache durchsehen.
 
 ### E-57 Aufräumen: kein „Neubau“ mehr
-**Entscheidung:** Die App ist nicht mehr der Neubau neben einer alten Version, sondern Mister X selbst. Der alte
+**Entscheidung:** Die App ist nicht mehr der Neubau neben einer alten Version, sondern Agent Nobody selbst. Der alte
 Firebase-Prototyp (`legacy/`, `.firebaserc`) ist entfernt und nur noch im Git-Verlauf. Auftrag und Planung von damals
 (`PROMPT-NEUBAU.md`, `PROMPT-BACKEND.md`, `NACHRICHT-AN-FRONTEND.md`, `SPEC.md`, `IDEEN.md`) liegen in `docs/archiv/`.
 Promo-Material ist in `videos/`, `bilder/` und `quellen/` sortiert; die README beschreibt die App statt des Umbaus.
@@ -581,7 +581,7 @@ Befehle der Hülle auf, freigegeben nur für die eigene Server-Adresse (`app/src
   lässt die Taskleiste blinken – bei neuer Team-Nachricht, neuen Warnungen (inkl. gemeldeter Übergaben, E-54) und
   Notfällen, nur wenn die App nicht im Vordergrund ist. Ausgelöst von denselben Zählern wie die Töne, daher keine
   Doppelungen nach dem Neuverbinden.
-- **Hinweis „Neue Version der Mister-X-App“:** Der Deploy schreibt den Release-Tag als `desktopVersion` in
+- **Hinweis „Neue Version der Agent-Nobody-App“:** Der Deploy schreibt den Release-Tag als `desktopVersion` in
   `downloads.json`; weicht er von der Version der Hülle ab, bietet die App den Installer an (öffnet im Browser).
 **Warum so:** Am Laptop läuft die App oft neben anderen Fenstern – Meldungen und das Blinken holen die Spielleitung
 zurück; das Großbild landet ohne Ziehen und F11 auf dem Beamer. Eigene, eng begrenzte Befehle statt allgemeiner
@@ -600,19 +600,20 @@ und Vorlagen gemeinsam. Der Server lehnt unbekannte Vorlagen ab (bisher: still l
 Listeneintrag. Die Kennung `linz` bleibt, damit bestehende Spiele und Tests unverändert funktionieren.
 
 ### E-61 Spray-Logo auf der Startseite
-**Entscheidung:** Der Titel „MISTER X“ der Startseite ist jetzt eine Animation nach der Vorlage des Organisators
-(Claude Design): Mister X mit Fahne holt eine Spraydose, sprüht „MISTER“ in Weiß, wechselt zur roten Dose, sprüht das
-X und bleibt in der Siegerpose stehen (15 s, spielt einmal). Rechnung in `app/src/lib/sprayLogo.ts`, Zeichnung in
-`app/src/screens/parts/SprayLogo.svelte`, Schriftzug und Fahne als Bilder in `app/public/logos/`. Bei „weniger
-Bewegung“ steht sofort das fertige Bild da. Im hellen Design sind Figur und Schrift nachtblau, das X bleibt rot.
+**Entscheidung:** Der Titel „AGENT NOBODY“ der Startseite ist jetzt eine Animation nach der Vorlage des Organisators
+(Claude Design): Agent Nobody mit Fahne holt eine Spraydose, sprüht „AGENT“ in Weiß, wechselt zur roten Dose, sprüht
+„NOBODY“ und bleibt in der Siegerpose stehen (15 s, spielt einmal; bis E-86 „MISTER“ + rotes „X“). Rechnung in
+`app/src/lib/sprayLogo.ts`, Zeichnung in `app/src/screens/parts/SprayLogo.svelte`, Schriftzug und Fahne als Bilder in
+`app/public/logos/`. Bei „weniger Bewegung“ steht sofort das fertige Bild da. Im hellen Design sind Figur und Schrift
+nachtblau, das rote Wort bleibt rot.
 **Warum so:** Wunsch des Organisators – das ganze Logo als Animation. Einmal statt Endlosschleife, damit die Knöpfe
 darunter nicht ständig von Bewegung abgelenkt werden. Der Blitz beim Einschlag des alten X ist mit dem alten Titel
 entfallen.
 
 ### E-62 Ohne Vereinslogos und Vereinsnamen, Veranstalter im Datenschutz offen
 **Entscheidung:** Die Vereinslogos sind aus App, Großbild, Einstellungen und
-Druckblättern entfernt, die Bilddateien gelöscht. Wo ein Logo Platz hatte, steht klein das Mister-X-Logo (Läufer mit
-Fahne und Schriftzug, Endbild des Spray-Logos aus E-61; `app/public/logos/mister-x.png` und `-negativ.png` für dunklen
+Druckblättern entfernt, die Bilddateien gelöscht. Wo ein Logo Platz hatte, steht klein das Agent-Nobody-Logo (Läufer mit
+Fahne und Schriftzug, Endbild des Spray-Logos aus E-61; `app/public/logos/agent-nobody.png` und `-negativ.png` für dunklen
 Grund). Auf der Startseite entfällt das kleine Logo oben, weil darunter das große Spray-Logo steht. Im
 Datenschutzhinweis ist der Veranstalter offen: Veranstalter, Adresse und Kontakt „wird noch eingetragen“.
 **Warum so:** Wunsch des Organisators – die App soll vorerst ohne Vereinslogos auskommen. Der Datenschutzhinweis
@@ -659,9 +660,9 @@ Farben bleiben).
 Person. Angaben vom Organisator am 13.11.2026.
 
 ### E-65 Urkunden für die Teams
-**Entscheidung:** Die Spielleitung druckt mit einem Knopf ein A4-Blatt pro Team als Urkunde: Mister-X-Logo,
+**Entscheidung:** Die Spielleitung druckt mit einem Knopf ein A4-Blatt pro Team als Urkunde: Agent-Nobody-Logo,
 „Urkunde für das Team“, Teamname (ohne Team-Kreis, Wunsch des Organisators), Glückwunsch zur Teilnahme mit Spielname, Datum und eine Linie für
-die Unterschrift. Aus der **Auswertung** gedruckt stehen auch der Stempel **Sieger** und die Zeit als Mister X drauf;
+die Unterschrift. Aus der **Auswertung** gedruckt stehen auch der Stempel **Sieger** und die Zeit als Agent Nobody drauf;
 unter **Teams & Zugänge → Zugänge** geht es schon vor dem Spiel (ohne Ergebnis). Umsetzung:
 `app/src/screens/parts/Urkunden.svelte` (nur beim Drucken eingehängt, direkt an `<body>`, damit der Rest der App keine
 leeren Seiten erzeugt), `druckeUrkunden()` in `app/src/lib/druck.svelte.ts` (räumt nach „afterprint“ auf),
@@ -670,7 +671,7 @@ Test `tests/e2e-urkunden.test.ts`.
 geht am Laptop der Spielleitung sofort). Nur Deutsch, wie alle Bildschirme der Spielleitung.
 **Nachtrag (Gestaltung):** Die erste, schlichte Fassung (weiß, nur Ecken) war dem Organisator zu langweilig. Jetzt:
 Kopf in Nachtblau wie die App (Raster, Radar-Kreise, weißes Spray-Logo in Druckauflösung
-`app/public/logos/mister-x-urkunde.png`) mit Farbtropfen ins Blatt; darunter ein ausgedachter Stadtplan als Muster
+`app/public/logos/agent-nobody-urkunde.png`) mit Farbtropfen ins Blatt; darunter ein ausgedachter Stadtplan als Muster
 (Fluss, Straßen, rotes Spielfeld mit Sperrzone, Jagd-Route am Rand; `app/src/lib/urkundeKarte.ts`). „URKUNDE“ in
 Saira Stencil One mit rotem Pinselstrich, Teamname in Permanent Marker auf gelbem Textmarker, Text in Special Elite
 (Schreibmaschine) – alle drei Schriften lokal über `@fontsource` (OFL/Apache), werden vor dem Druck geladen.
@@ -727,7 +728,7 @@ neue Protokoll-Einträge nur über `protokoll.ts` (TypeScript meldet fehlende Ü
 - **Sammelruf:** die automatische Ankunft (und Essens-Orte) wurde erst mit der nächsten Aktion verteilt und gespeichert;
   jetzt sofort.
 - **Kennungen wie „constructor“** (Namen aus `Object.prototype`) bestanden Prüfungen wie „Team vorhanden?“ – ein Schiri
-  hätte Mister X auf ein nicht vorhandenes Team setzen können. Der Server lehnt solche Kennungen jetzt an einer Stelle ab.
+  hätte Agent Nobody auf ein nicht vorhandenes Team setzen können. Der Server lehnt solche Kennungen jetzt an einer Stelle ab.
 - Übergabe-Kennung kann eine ältere Übergabe nicht mehr überschreiben; Rückgängig geht nicht mehr auf ein inzwischen
   entferntes Team; nach Spielende/neuer Runde werden keine wartenden Standorte mehr nachgeschickt; höchstens 300
   Zuschauer pro Spiel.
@@ -766,7 +767,7 @@ darf), zwischen nahen Punkten geradlinig (`replayTeams`). **Video:** die Wiederh
 H.264, sonst VP9) im Hochformat 1080 × 1920 oder Querformat 1920 × 1080 – erstellt im Gerät (WebCodecs + `mp4-muxer`),
 ohne Server. In der Android-App gibt es keine Downloads in der WebView, deshalb geht die Datei über ein kleines
 Plugin („Datei“) an „Teilen“.
-**Warum so:** Wunsch des Organisators („nicht nur Mister X, das ganze Spiel und alle Teams“, 30 Tage, MP4 hoch und
+**Warum so:** Wunsch des Organisators („nicht nur Agent Nobody, das ganze Spiel und alle Teams“, 30 Tage, MP4 hoch und
 quer, sichtbar für alle). Lockert E-09 bewusst: ausgedünnt (20 s), befristet (30 Tage), im Datenschutzhinweis in allen
 Sprachen erklärt. 20 s reichen für eine flüssige Wiedergabe und halten die Daten klein (≈ 13 KB pro Team und 3 h);
 gespeichert wird mit den übrigen Standorten, also ohne zusätzliche Schreibvorgänge pro Punkt.
@@ -785,7 +786,7 @@ Daten aus E-72 und die Kartenbibliothek, nichts Neues am Server.
 ### E-74 Spieltag-Checkliste in der Steuerung
 **Entscheidung:** Vor dem Start zeigt die Steuerung eine Checkliste. Automatisch abgehakt, was die App selbst sieht:
 Spielfeld gespeichert, Team-Passwort (Protokoll-Eintrag oder schon ein Team da), mindestens 2 Teams, alle Teams mit
-Standort, Akku über 30 % (Teams darunter werden genannt), Schiri angemeldet, ein Schiri begleitet Mister X,
+Standort, Akku über 30 % (Teams darunter werden genannt), Schiri angemeldet, ein Schiri begleitet Agent Nobody,
 Fahnen-Tracker sendet (nur wenn einer zugeordnet ist). Dazu vier Punkte zum Abhaken (Großbild, Regeln erklärt,
 Notfall-Nummer, Akku-Optimierung/Home-Bildschirm) – nur in diesem Browser gemerkt. Die Checkliste sperrt den Start nicht.
 **Warum so:** Wunsch des Organisators; die gedruckte Liste (`docs/SPIELTAG-CHECKLISTE.md`) bleibt für die Vorbereitung,
@@ -795,10 +796,10 @@ in der App steht nur, was am Treffpunkt zählt. Keine Änderung am Server.
 ### E-75 Bonus-Posten mit QR-Code
 **Entscheidung:** Im Spielfeld-Editor setzt die Spielleitung Bonus-Posten (Punkt + Name, höchstens 20) und druckt pro
 Posten ein A4-Blatt mit QR-Code. Jäger-Teams scannen im Spiel über den QR-Knopf auf der Karte. Belohnung: Richtung
-(8 Himmelsrichtungen) und Entfernung zu Mister X (auf 50 m gerundet, unter 100 m nur „ganz nah“) – nur für das
+(8 Himmelsrichtungen) und Entfernung zu Agent Nobody (auf 50 m gerundet, unter 100 m nur „ganz nah“) – nur für das
 scannende Team, einmal pro Posten und Lauf. Der Server prüft: Unterschrift im Code (HMAC mit dem Token-Schlüssel, ein
 abgeschriebener Link ohne Code geht nicht), Spiel läuft, das Team steht dort (eigener frischer Standort höchstens 60 m
-plus GPS-Ungenauigkeit – ein abfotografierter Code nützt aus der Ferne nichts), Mister X hat einen Standort (sonst
+plus GPS-Ungenauigkeit – ein abfotografierter Code nützt aus der Ferne nichts), Agent Nobody hat einen Standort (sonst
 bleibt der Posten gültig). Welche Posten ein Team eingelöst hat, steht nur am Server (`secrets.posten`) und wird bei
 Spielende gelöscht; das Protokoll nennt Team und Posten. Die Posten sind für alle auf der Karte zu sehen.
 **Warum so:** Wunsch des Organisators („Bonus-Posten mit QR-Code“). Der Hinweis ist bewusst grob, damit ein Posten
@@ -811,7 +812,7 @@ Scan-Knopf, Hinweis), `shared/test/qr.test.ts`.
 ### E-76 Tabelle der Teams für die Spielleitung
 **Entscheidung:** In der Auswertung nach dem Spiel und in der Wiederholung im Archiv gibt es für die Spielleitung den
 Knopf **Tabelle der Teams (Excel)**: eine CSV-Datei (Strichpunkt, UTF-8 mit BOM – öffnet sich direkt in Excel) mit
-einer Zeile pro Team: Personen, gelaufene Strecke (m), wie oft und wie lange Mister X (Min), längste Zeit am Stück,
+einer Zeile pro Team: Personen, gelaufene Strecke (m), wie oft und wie lange Agent Nobody (Min), längste Zeit am Stück,
 Fänge, gefangen worden, Strafübergaben, Sieger. Ganze Zahlen, damit Komma/Punkt egal ist. Die Strecke pro Team steht
 dafür jetzt in der Auswertung (`results.distM`); bei älteren Spielen bleibt die Spalte leer.
 **Warum so:** Wunsch des Organisators. Teams sehen den Knopf nicht; die Werte selbst sind keine Geheimnisse (die
@@ -820,7 +821,7 @@ Auswertung sehen alle).
 
 ### E-77 QR-Code für die Android-App unter Zugänge
 **Entscheidung:** Unter **Teams & Zugänge → Zugänge** zeigt eine Karte **Android-App** einen QR-Code auf die APK
-(`<Adresse>/mister-x.apk`, dieselbe Datei wie der Download-Knopf der Startseite), dazu den Link zum Kopieren. Die
+(`<Adresse>/agent-nobody.apk`, dieselbe Datei wie der Download-Knopf der Startseite), dazu den Link zum Kopieren. Die
 Adresse ist immer die öffentliche, auch wenn die Spielleitung selbst in der App arbeitet.
 **Warum so:** Wunsch des Organisators – am Treffpunkt kann die Spielleitung den Code herzeigen, Android-Teams laden die
 App ohne Umweg über die Startseite. Später ergänzt: ein kleiner QR-Code dafür steht auch unten auf dem
@@ -830,7 +831,7 @@ Team-Flyer (Druckblatt für Teams).
 ### E-78 Übungsspiel mit Computer-Teams
 **Entscheidung:** Im **Probelauf** kann die Spielleitung in der Steuerung 1–8 Computer-Teams („Übung 1“ …) anlegen
 und loslaufen lassen. Es sind normale Teams mit einem Mitglied ohne Gerät (`Team.uebung`). Die Schritte rechnet der
-Browser der Spielleitung (`shared/uebung.ts`: Jäger zur letzten Meldung, Mister X weg vom nächsten Jäger unter 400 m,
+Browser der Spielleitung (`shared/uebung.ts`: Jäger zur letzten Meldung, Agent Nobody weg vom nächsten Jäger unter 400 m,
 sonst bummeln; wer das erlaubte Spielfeld verlassen würde, dreht zur Mitte; Wartezeiten werden eingehalten) und
 schickt alle 5 s **eine** Anfrage mit allen Standorten (`uebungZug`). Der Server nimmt sie wie Handy-Standorte an
 (gleiche Prüfungen), nur für Computer-Teams und nur im Probelauf.
@@ -859,7 +860,7 @@ harmlose Browser-Meldungen werden nicht gemeldet. Im Datenschutzhinweis erwähnt
   können – jetzt nur Teams, Schiris und Spielleitung, insgesamt höchstens 100 Einträge. „Script error“ von fremden
   Seiten wird wie gedacht nicht gemeldet.
 - **Karte:** Das erste Tippen auf „Zentrieren“ zoomt jetzt wirklich heran (das Mitgehen brach das Heranzoomen ab);
-  „Mister X zeigen“ stellt Norden wieder nach oben (vorher blieb eine mitgedrehte Karte schief).
+  „Agent Nobody zeigen“ stellt Norden wieder nach oben (vorher blieb eine mitgedrehte Karte schief).
 - **Tabellen (Teams, Protokoll):** Zellen, die mit `= + - @` beginnen, werden als Text gespeichert – sonst führt
   Excel einen Teamnamen wie „=HYPERLINK(…)“ als Formel aus.
 - **Wiederholung:** Die Karte schickt nur geänderte Ebenen neu – die Wärmekarte (tausende Punkte) ruckelte beim
@@ -880,14 +881,14 @@ ohnehin auf die Karte schaut.
 
 ### E-82 Computer-Teams gehen auf Straßen
 **Entscheidung:** Die Computer-Teams im Übungsspiel gehen auf Straßen und Wegen und planen ihren Weg (kürzester Weg,
-an gesperrten Bereichen vorbei). Jäger gehen zur letzten Meldung und suchen dort in der Umgebung, Mister X flieht vor
+an gesperrten Bereichen vorbei). Jäger gehen zur letzten Meldung und suchen dort in der Umgebung, Agent Nobody flieht vor
 Jägern unter 400 m zu einem Punkt weit weg von ihnen und plant alle 30 s neu; sonst bummeln alle zu zufälligen Zielen.
 Das Straßennetz kommt aus denselben Kartenkacheln wie die Karte (OpenFreeMap, Ebene „transportation“, Zoomstufe 14):
 einmal pro Spielfeld geladen, nur Stücke im Spielfeld (mit Toleranz – Grenzstraßen gehören dazu, Regel 9), nur das
 größte zusammenhängende Netz. Bis es geladen ist oder wenn das nicht klappt, gehen sie wie bisher gerade Schritte –
 jetzt aber mindestens 15 m diesseits der Grenzlinie, und an der Grenze drehen sie schrittweise ab statt umzukehren.
 **Warum so:** Rückmeldung des Organisators: Die Computer-Teams liefen nur gerade und am Rand „raus, rein, raus, rein“.
-Ursache: Mister X lief immer wieder direkt vom Jäger weg in die Grenze, wurde zur Mitte umgedreht und lief im nächsten
+Ursache: Agent Nobody lief immer wieder direkt vom Jäger weg in die Grenze, wurde zur Mitte umgedreht und lief im nächsten
 Schritt wieder hinaus; dabei nutzten die Teams die 20 m Toleranz jenseits der Linie. Kartenkacheln statt eines
 eigenen Straßendienstes: kein neuer Anbieter, keine Wartezeit; zum Lesen der Kacheln dienen `@mapbox/vector-tile` und
 `pbf`, die mit der Karte (MapLibre) schon installiert sind.
@@ -895,26 +896,26 @@ eigenen Straßendienstes: kein neuer Anbieter, keine Wartezeit; zum Lesen der Ka
 beim Neuplanen, Flucht; gerade Schritte bleiben diesseits der Linie). Mit den echten Linzer Kacheln: 4067 Knoten, Netz
 in 0,3 s gebaut, 8 Teams × 30 Minuten nie draußen.
 
-### E-83 Computer-Teams fangen Mister X und suchen weiter
+### E-83 Computer-Teams fangen Agent Nobody und suchen weiter
 **Entscheidung:**
-- **Sicht:** Jäger sehen Mister X unter 150 m und rennen hinterher (1,4-fach), Mister X merkt Jäger unter 250 m und
+- **Sicht:** Jäger sehen Agent Nobody unter 150 m und rennen hinterher (1,4-fach), Agent Nobody merkt Jäger unter 250 m und
   rennt (1,2-fach) – sonst holt nie jemand jemanden ein. Unter 60 m geht der Jäger direkt auf ihn zu.
-- **Fang:** Kommt ein Computer-Team auf 20 m an Mister X heran (Computer-Team oder echtes Team), macht die Seite der
+- **Fang:** Kommt ein Computer-Team auf 20 m an Agent Nobody heran (Computer-Team oder echtes Team), macht die Seite der
   Spielleitung die Übergabe (`handover`, Art „Fang“) – mit Wartezeit, Meldung und Protokoll wie von Hand. Erst gehen die
   neuen Standorte an den Server, dann die Übergabe (Übergabeort und Wartezeit-Umkreis stimmen so).
 - **Suchen:** Jäger gehen zum Neuesten, was sie wissen – letzte Meldung oder letzte Sichtung – und suchen dort in einem
   Kreis, der mit dem Alter dieses Wissens wächst (1,5 m pro Sekunde, 150 m bis 1 km).
-- **Nach dem Fang:** Der neue Mister X läuft sofort davon; Mister X achtet nur auf Jäger, die laufen dürfen (wer nach
+- **Nach dem Fang:** Der neue Agent Nobody läuft sofort davon; Agent Nobody achtet nur auf Jäger, die laufen dürfen (wer nach
   einem Fang wartet, kann ihn nicht verfolgen).
 - Straßennetz mit Sicherheitsabstand zur Toleranz (80 %), weil die Spielfeld-Prüfung knapp unter der Toleranz schon
   „draußen“ meldet.
 **Warum so:** Rückmeldung des Organisators nach 3:24 h Übungsspiel: nur eine Übergabe (von Hand), die Jäger konnten
-nicht fangen und blieben an der letzten Meldung. Simulation auf dem echten Linzer Straßennetz (1 Mister X, 7 Jäger,
+nicht fangen und blieben an der letzten Meldung. Simulation auf dem echten Linzer Straßennetz (1 Agent Nobody, 7 Jäger,
 Meldung alle 10 min, 5 min Wartezeit im Umkreis von 200 m): 5–13 Fänge in 3 Stunden, nie außerhalb des Spielfelds,
-freie Teams stehen in 0,1 % der Schritte. Ab und zu wird ein neuer Mister X nach 1–2 Minuten wieder gefangen – von einem
+freie Teams stehen in 0,1 % der Schritte. Ab und zu wird ein neuer Agent Nobody nach 1–2 Minuten wieder gefangen – von einem
 Jäger knapp außerhalb des Wartezeit-Umkreises; das kann im echten Spiel genauso passieren.
 **Getestet:** `shared/test/uebung.test.ts` (Fang, Sicht und Einholen, Suchkreis wächst, letzte Sichtung vor älterer
-Meldung, neuer Mister X flieht), `tests/e2e-uebung.test.ts` (Computer-Team fängt Mister X in der echten App).
+Meldung, neuer Agent Nobody flieht), `tests/e2e-uebung.test.ts` (Computer-Team fängt Agent Nobody in der echten App).
 
 ### E-84 Organisator-Konten mit Gratis-Code
 **Entscheidung:**
@@ -964,7 +965,7 @@ am Handy systematisch geprüft. Behoben, jeweils mit Test, der ohne die Korrektu
   vor dem Speichern neu gelesen.
 - **Verwaltung nach dem Abmelden** zeigte bis zum Neuladen noch Spiele und Namen des vorigen Kontos.
 - **Übungsspiel ohne Straßenkarte:** In den ersten Sekunden und wenn die Kartenkacheln nicht laden, fing nie jemand
-  Mister X (die geraden Notschritte kannten keine Sicht). Jetzt rennen Jäger auch dort hin. Der Fang-Test sperrt den
+  Agent Nobody (die geraden Notschritte kannten keine Sicht). Jetzt rennen Jäger auch dort hin. Der Fang-Test sperrt den
   Kartendienst absichtlich und hängt damit nicht mehr an einem fremden Server.
 - **Übungsspiel mit leerem Spielfeld:** Die Computer-Teams landeten bei 0°/0°. Jetzt warten sie auf ein Spielfeld.
 - **Aufgeräumt:** 21 Texte, die nirgends mehr benutzt wurden, in allen Sprachen gelöscht; Doku nachgezogen
@@ -977,7 +978,52 @@ schon behoben und hat seinen eigenen Test.
 **Bewusst nicht geändert:**
 - Zwei Konten legen im selben Augenblick ein Spiel mit demselben Spiel-Code an. Das ist praktisch ausgeschlossen, die
   Absicherung wäre aufwendiger als der Nutzen.
-- Ein Jäger, der Mister X auf unter 60 m sieht, geht gerade auf ihn zu und könnte dabei eine Ecke eines Sperrgebiets
+- Ein Jäger, der Agent Nobody auf unter 60 m sieht, geht gerade auf ihn zu und könnte dabei eine Ecke eines Sperrgebiets
   schneiden. Das gibt es nur im Übungsspiel.
 
 **Getestet:** `tests/konten.test.ts`, `tests/e2e-uebung.test.ts`, `shared/test/uebung.test.ts`, `tests/e2e-handy.test.ts`.
+
+### E-86 Neuer Name: Agent Nobody (statt Mister X)
+**Entscheidung:** Die App und die gejagte Rolle heißen jetzt überall **Agent Nobody**, kurz **„Agent N.“** auf der
+Fahne. Geändert ist alles, was man sieht:
+- **Texte:** alle Texte in allen fünf Sprachen (App, Chat-Meldungen, Push, Protokoll). Der Name bleibt in jeder
+  Sprache gleich, im Türkischen mit passenden Endungen (Agent Nobody'yi, 'nin, 'ye, 'dir).
+- **Namen der App:** App-Name in Android, Desktop-App und Web-App sowie im Browser-Tab.
+- **Bilder:** Logo und Schriftzug („AGENT“ weiß, „NOBODY“ rot, Tropf-Stil wie bisher), Fahne, Urkunde und alle
+  App-Symbole.
+- **Sprüh-Animation:** Sie sprüht die neuen Buchstaben.
+- **Dateien zum Herunterladen:** Die Android-App heißt jetzt `agent-nobody.apk`. Alte Links und schon gedruckte
+  QR-Codes auf `/mister-x.apk` leiten weiter (`app/public/_redirects`). Die Desktop-Dateien heißen
+  `Agent-Nobody-Setup.exe`, `Agent-Nobody.dmg` und `agent-nobody.deb`. Bis zum nächsten Release nimmt „Deploy“ noch die
+  Dateien mit den alten Namen und benennt sie um.
+- **Doku, Präsentation, Handbuch-Bilder und Beispiel-Flyer:** neu, die Präsentation auch mit neuen Bildschirmfotos.
+- **Alte Videos:** Die alten Werbevideos und Screenshot-Pakete in `promo/` sind entfernt.
+
+**Warum so:** Ravensburger hat „MISTER X“ (EU-Marke 004548749) und „MR. X“ (004430666) als Marken für Spiele, Software
+und Unterhaltung eingetragen. Mit dem geplanten Abo wäre das eine geschäftliche Nutzung des Namens. Spielidee und
+Regeln sind nicht geschützt, der Name schon. Bei „Agent Nobody“ hat eine Websuche keine Marke, kein Spiel und keine App
+gefunden. Abgeraten wurde von diesen Namen:
+- „Mister Z“ und „Mister Zero“: nur ein Buchstabe anders als Mister X, dazu die DC-Figur „Mr. Zero“.
+- „Mister Nobody“: DC-Figur, Mr.-Men-Buch und Kinofilm.
+
+Die Figur mit dem roten X vor dem Gesicht bleibt, sie passt zu „Nobody“ (niemand weiß, wer es ist). Vor dem Start des
+Abos den Namen trotzdem beim Patentamt oder bei einem Markenanwalt prüfen lassen.
+
+**Bewusst nicht geändert (unsichtbar oder mit Datenverlust verbunden):**
+- Namen im Code (`mrx`), Felder der Schnittstelle, der Name der Datenbank `mister-x`.
+- Android-Paket und Desktop-Kennung `at.misterx.app`. Mit einer neuen Kennung müssten alle die App neu installieren,
+  und Anmeldungen gingen verloren.
+- Web-Adresse `mister-x.mr-x-ooe.workers.dev` samt Worker-Name: Ein Umzug braucht einen eigenen, sauberen Schritt,
+  sonst sind Spielräume und Konten weg.
+- Das Archiv `docs/archiv/` ist Geschichte.
+
+**Noch offen:**
+- neue Werbevideos; dabei die großen Titel in den Video-Quellen neu gestalten
+- 9 Bilder in `docs/screens/neu/` (von Hand aufgenommen, zeigen in Texten noch „Mister X“)
+- neues Desktop-Release mit den neuen Dateinamen
+- die Web-Adresse
+
+**Getestet:**
+- Alle Tests, angepasst auf die neuen Texte.
+- Startseite mit Animation, Urkunde und Druckblatt per Bildschirmfoto angesehen.
+- Die Handy-Prüfung aller Bildschirme in fünf Sprachen bei 360 px (`tests/e2e-handy.test.ts`).

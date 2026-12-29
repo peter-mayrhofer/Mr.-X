@@ -34,7 +34,7 @@
   <div class="band">{D.rolle[role]}</div>
 
   <div class="title">
-    <h1>Mister <span class="x">X</span></h1>
+    <h1>Agent <span class="x">Nobody</span></h1>
     <p class="game">{gameName}</p>
   </div>
 

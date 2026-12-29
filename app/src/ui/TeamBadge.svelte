@@ -1,5 +1,5 @@
 <!--
-  Team-Abzeichen: Farbe + Kürzel. Mister X = rot mit Fahne. Zustände nie nur über Farbe:
+  Team-Abzeichen: Farbe + Kürzel. Agent Nobody = rot mit Fahne. Zustände nie nur über Farbe:
   Wartezeit = Sanduhr, offline = gestrichelt + durchgestrichen-Symbol, wir = blauer Ring.
 -->
 <script lang="ts">

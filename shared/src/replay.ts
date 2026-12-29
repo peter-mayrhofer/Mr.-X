@@ -11,11 +11,11 @@ export interface ReplayInput {
 }
 
 export interface ReplayFrame {
-  /** Mister X zu diesem Zeitpunkt */
+  /** Agent Nobody zu diesem Zeitpunkt */
   mrx: string | null;
   /** seit wann (Start oder letzte Übergabe) */
   since: number;
-  /** Meldungen des aktuellen Mister X seit der letzten Übergabe (die Spur) */
+  /** Meldungen des aktuellen Agent Nobody seit der letzten Übergabe (die Spur) */
   trail: (Report & { id: string })[];
   /** Fangorte bis jetzt (Übergaben mit Ort) */
   catches: (Handover & { id: string; lat: number; lng: number })[];
@@ -45,7 +45,7 @@ export function replayAt(a: ReplayInput, t: number): ReplayFrame {
   return { mrx: last?.to ?? null, since, trail, catches, locked: [...locked] };
 }
 
-/** Markierungen für den Zeitschieberegler: Übergaben (mit neuem Mister X) und Sperren */
+/** Markierungen für den Zeitschieberegler: Übergaben (mit neuem Agent Nobody) und Sperren */
 export function replayMarks(a: ReplayInput): { t: number; kind: "uebergabe" | "sperre"; teamId?: string; cut?: string }[] {
   return [
     ...Object.values(a.handovers)

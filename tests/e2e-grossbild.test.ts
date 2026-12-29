@@ -80,7 +80,7 @@ describe("Großbild und Zuschauer", { timeout: 60_000 }, () => {
     await visible(viewer, T.grossbild.gleich);
   });
 
-  it("Start: Mister X groß; Großbild zeigt alle Teams auf der Karte, Zuschauer keine", async () => {
+  it("Start: Agent Nobody groß; Großbild zeigt alle Teams auf der Karte, Zuschauer keine", async () => {
     await api("startGame", { mrx: team.Urfahr!.teamId });
     await screen.locator(".who strong", { hasText: "Urfahr" }).waitFor();
     await viewer.locator(".who strong", { hasText: "Urfahr" }).waitFor();
@@ -102,7 +102,7 @@ describe("Großbild und Zuschauer", { timeout: 60_000 }, () => {
     expect(await viewer.getByText("Treffpunkt um 17 Uhr beim Brunnen").count()).toBe(0);
   });
 
-  it("Übergabe: neuer Mister X, Ereignis im Ticker, Rangliste", async () => {
+  it("Übergabe: neuer Agent Nobody, Ereignis im Ticker, Rangliste", async () => {
     await set(`games/${G}/locks`, null);
     await api("handover", { to: team.Traun!.teamId, type: "fang", expectedMrx: team.Urfahr!.teamId, requestId: "gross-fang-1" });
     await screen.locator(".who strong", { hasText: "Traun" }).waitFor();
@@ -148,7 +148,7 @@ describe("Archiv und Wiederholung", { timeout: 60_000 }, () => {
     await visible(page, `${T.ende.sieger}: Traun`);
   });
 
-  it("Wiederholung: Zeitschieberegler zeigt, wer wann Mister X war", async () => {
+  it("Wiederholung: Zeitschieberegler zeigt, wer wann Agent Nobody war", async () => {
     await page.getByRole("button", { name: /Großbild-Test/ }).click();
     const slider = page.getByRole("slider", { name: T.archiv.replay });
     await slider.waitFor();

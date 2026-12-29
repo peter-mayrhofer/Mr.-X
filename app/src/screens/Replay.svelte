@@ -1,5 +1,5 @@
 <!--
-  Screen 20 (Wiederholung): ein beendeter Lauf auf der Karte, mit Zeitschieberegler. Mister-X-Meldungen (Spur seit der
+  Screen 20 (Wiederholung): ein beendeter Lauf auf der Karte, mit Zeitschieberegler. Agent-Nobody-Meldungen (Spur seit der
   letzten Übergabe), Fangorte, Verkleinerungen und alle Teams (30 Tage lang, E-72) erscheinen im Zeitverlauf; darunter
   Auswertung und Chat-Verlauf. „Video“ speichert das ganze Spiel als MP4 (hoch oder quer).
 -->

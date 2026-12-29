@@ -97,7 +97,7 @@ describe("Ein ganzes Spiel", { timeout: 90_000 }, () => {
     await expect.poll(async () => Object.keys((await val(`games/${G}/positions`)) ?? {}).length, { timeout: 20_000 }).toBe(3);
   });
 
-  it("Start: Spielleitung wählt Mister X, alle Handys wechseln ins Spiel", async () => {
+  it("Start: Spielleitung wählt Agent Nobody, alle Handys wechseln ins Spiel", async () => {
     await nav(T.admin.nav.steuerung);
     await admin.getByRole("radio", { name: "Urfahr" }).click();
     await admin.getByRole("button", { name: T.admin.spielStarten, exact: true }).click();
@@ -108,14 +108,14 @@ describe("Ein ganzes Spiel", { timeout: 90_000 }, () => {
     await admin.getByText(T.admin.warnungen).first().waitFor({ timeout: 15_000 });
   });
 
-  it("Meldung: der Server meldet Mister X zum Termin, alle Jäger sehen sie auf der Karte", async () => {
+  it("Meldung: der Server meldet Agent Nobody zum Termin, alle Jäger sehen sie auf der Karte", async () => {
     await set(`games/${G}/locks`, null);
     await set(`games/${G}/state/nextReportAt`, Date.now() + 1000);
     await expect.poll(async () => Object.keys((await val(`games/${G}/reports`)) ?? {}).length, { timeout: 20_000 }).toBe(1);
     for (const n of ["Traun", "Leonding"]) await visible(phones[n]!.page, T.karte.letzteMeldung);
   });
 
-  it("Übergabe durch den Schiri: Traun ist Mister X, Urfahr bekommt Wartezeit", async () => {
+  it("Übergabe durch den Schiri: Traun ist Agent Nobody, Urfahr bekommt Wartezeit", async () => {
     await schiri.getByRole("button", { name: T.schiri.uebergabe, exact: true }).click();
     const sheet = schiri.getByRole("dialog");
     await sheet.locator("button.item", { hasText: "Traun" }).click();
@@ -128,7 +128,7 @@ describe("Ein ganzes Spiel", { timeout: 90_000 }, () => {
     expect(Object.keys(await val(`games/${G}/locks`))).toContain(phones.Urfahr!.id);
   });
 
-  it("Rückgängig: Urfahr ist wieder Mister X, Traun bekommt die Erklärung", async () => {
+  it("Rückgängig: Urfahr ist wieder Agent Nobody, Traun bekommt die Erklärung", async () => {
     await schiri.getByRole("button", { name: /Rückgängig/ }).click();
     await confirm(schiri, T.schiri.rueckgaengig);
     await expect.poll(() => val(`games/${G}/state/mrx`), { timeout: 10_000 }).toBe(phones.Urfahr!.id);
@@ -168,7 +168,7 @@ describe("Ein ganzes Spiel", { timeout: 90_000 }, () => {
     expect(await val(`games/${G}/staff`)).toEqual({});
   });
 
-  it("Archiv: der Lauf steht mit Sieger in der Liste, die Wiederholung zeigt Mister X", async () => {
+  it("Archiv: der Lauf steht mit Sieger in der Liste, die Wiederholung zeigt Agent Nobody", async () => {
     await nav(T.admin.nav.archiv);
     await visible(admin, `${T.ende.sieger}: Urfahr`);
     await admin.getByRole("button", { name: /Gesamtspiel/ }).click();

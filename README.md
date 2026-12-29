@@ -1,16 +1,16 @@
-# Mister X
+# Agent Nobody
 
 Das Live-Geländespiel in der Linzer Innenstadt – als App.
-Teams jagen Mister X durch die Stadt: Mister X meldet seinen Standort in festen Abständen, die Jäger sehen die
-letzte Meldung auf der Karte, wer Mister X fängt, wird selbst Mister X. Spielleitung und Schiris steuern das Spiel,
+Teams jagen Agent Nobody durch die Stadt: Agent Nobody meldet seinen Standort in festen Abständen, die Jäger sehen die
+letzte Meldung auf der Karte, wer Agent Nobody fängt, wird selbst Agent Nobody. Spielleitung und Schiris steuern das Spiel,
 das Großbild zeigt die Jagd am Beamer.
 
-**Live:** https://mister-x.mr-x-ooe.workers.dev · **Android-App:** https://mister-x.mr-x-ooe.workers.dev/mister-x.apk
+**Live:** https://mister-x.mr-x-ooe.workers.dev · **Android-App:** https://mister-x.mr-x-ooe.workers.dev/agent-nobody.apk
 
 ## Was die App kann
 
-- **Teams und Mister X** (Handy, Web-App oder Android-App): Beitritt per QR-Code, Karte mit Spielfeld und Spur von
-  Mister X, Countdown bis zur nächsten Meldung, Kompass, Übergabe, Wartezeiten, Durchsagen, Chat, Regeln, Notfall-Knopf.
+- **Teams und Agent Nobody** (Handy, Web-App oder Android-App): Beitritt per QR-Code, Karte mit Spielfeld und Spur von
+  Agent Nobody, Countdown bis zur nächsten Meldung, Kompass, Übergabe, Wartezeiten, Durchsagen, Chat, Regeln, Notfall-Knopf.
   Oberfläche auf Deutsch, Englisch, Spanisch, Italienisch und Türkisch (Zahnrad auf der Startseite).
 - **Schiris:** alle Teams live, Übergabe nach Nähe, Rückgängig.
 - **Spielleitung:** Start (gewählt oder ausgelost), Pause, Notstopp, Verkleinerung des Spielfelds, Sofort-Meldung,
@@ -76,7 +76,7 @@ npm run dev          # Fenster 2: App mit automatischem Neuladen (leitet /api un
 
 Dann `http://localhost:5173/#/verwaltung` → „Erstes Mal hier?“ → Setup-Geheimnis **`lokal`** und ein Passwort →
 Spiel anlegen → „Öffnen“ → „Teams & Zugänge“: Team-Passwort und Schiri-Code festlegen → Teams über
-`#/s/<spiel-code>` beitreten lassen (z. B. in weiteren Browser-Fenstern im privaten Modus) → „Steuerung“: Mister X
+`#/s/<spiel-code>` beitreten lassen (z. B. in weiteren Browser-Fenstern im privaten Modus) → „Steuerung“: Agent Nobody
 wählen oder auslosen und starten. Daten bleiben in `.wrangler/` (löschen = alles weg).
 
 Klick-Prototyp aller Bildschirme: `#/prototyp`, Komponenten-Bibliothek: `#/komponenten`.

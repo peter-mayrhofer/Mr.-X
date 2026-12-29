@@ -7,13 +7,13 @@ Zum Ausdrucken und Abhaken. Details stehen im [Handbuch für die Spielleitung](A
 - [ ] Feldtest mit 3–5 Handys gemacht ([`FELDTEST.md`](FELDTEST.md)), Probleme behoben
 - [ ] Neueste Version veröffentlicht (`git pull`, `npm ci`, `npm run deploy` – [`BETRIEB.md`](BETRIEB.md) Schritt 10);
       **nicht am Spieltag selbst** veröffentlichen
-- [ ] Android-App (`mister-x.apk`) liegt am Server: Startseite am Android-Handy zeigt „Android-App installieren“
+- [ ] Android-App (`agent-nobody.apk`) liegt am Server: Startseite am Android-Handy zeigt „Android-App installieren“
 - [ ] Spiel in der Verwaltung angelegt, Admin-Passwort an die Spielleitung übergeben
 - [ ] Spielfeld geprüft und gespeichert (Spielfeld-Editor: „Keine Überschneidungen – alles in Ordnung“)
 - [ ] Regeln eingestellt: Meldeintervall, Vorsprung, Wartezeit, Umkreis, Zufallsende
 - [ ] Team-Passwort und Schiri-Code festgelegt und notiert
 - [ ] Flyer gedruckt (Teams & Zugänge → Zugänge → Drucken), Team-Passwort und Notfall-Nummer eingetragen
-- [ ] Schiris eingeteilt (mindestens einer begleitet Mister X), Schiri-Code und Kurzeinweisung verschickt
+- [ ] Schiris eingeteilt (mindestens einer begleitet Agent Nobody), Schiri-Code und Kurzeinweisung verschickt
 - [ ] Optional: Tracker in der Fahne eingerichtet und getestet (sendet?)
 - [ ] Optional: Bonus-Posten im Spielfeld-Editor gesetzt, QR-Blätter gedruckt und am Spieltag aufgehängt
 - [ ] Eltern informiert (Datenschutz-Kurztext aus der App, Zuschauer-Link `…/#/z/<spiel-code>`)
@@ -36,20 +36,20 @@ Die wichtigsten Punkte stehen auch in der App unter **Steuerung → Spieltag-Che
 - [ ] Android-Teams: Akku-Optimierung ausgeschaltet (Onboarding Schritt 4)
 - [ ] iPhone-Teams: Web-App vom **Home-Bildschirm** geöffnet
 - [ ] Keine Warnung „… hat noch keinen Standort geschickt“ in der Live-Übersicht
-- [ ] Schiris angemeldet, Begleit-Schiri hat **Ich begleite Mister X** eingeschaltet
+- [ ] Schiris angemeldet, Begleit-Schiri hat **Ich begleite Agent Nobody** eingeschaltet
 - [ ] Großbild läuft
 - [ ] Regeln kurz erklärt (Tapperl, Zusammenbleiben, keine Gebäude, Öffis höchstens 3 Stationen, Halstuch)
 - [ ] Notfall-Nummer der Spielleitung ist auf jedem Flyer
-- [ ] Start-Mister-X gewählt oder ausgelost → **Spiel starten**
+- [ ] Start-Agent-Nobody gewählt oder ausgelost → **Spiel starten**
 
 ## Während des Spiels
 
-- [ ] Live-Übersicht im Blick: Warnungen (Mister X ohne Standort, außerhalb des Spielfelds, Team ohne Standort)
+- [ ] Live-Übersicht im Blick: Warnungen (Agent Nobody ohne Standort, außerhalb des Spielfelds, Team ohne Standort)
 - [ ] Übergaben tragen die Schiris ein; Fehler innerhalb von 2 Minuten **Rückgängig**
 - [ ] Verkleinerungen zu den geplanten Zeiten (Steuerung → Spielfeld verkleinern)
 - [ ] Postfach im Chat beantworten (Akku leer, verlaufen …)
 - [ ] Bei Regen/Unterbrechung: **Pause**, danach **Fortsetzen**
-- [ ] Notfall: **Notstopp** beendet sofort (aktueller Mister X gewinnt)
+- [ ] Notfall: **Notstopp** beendet sofort (aktueller Agent Nobody gewinnt)
 
 ## Nach dem Spiel
 

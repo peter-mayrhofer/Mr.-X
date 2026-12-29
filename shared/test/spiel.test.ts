@@ -42,7 +42,7 @@ describe("Standortquelle für Meldungen (Abschnitt 4.3)", () => {
 
 describe("Wartezeit im Umkreis (Regel 4)", () => {
   const base = { at: at(0), from: "alt", to: "neu", radiusM: 200, now };
-  it("altes Team + Teams im Umkreis, neuer Mister X nie", () => {
+  it("altes Team + Teams im Umkreis, neuer Agent Nobody nie", () => {
     const positions = { neu: at(0), nah: at(0.001), fern: at(0.003), alt: at(0.01) };
     expect(teamsToLock({ ...base, positions }).sort()).toEqual(["alt", "nah"]);
   });
@@ -81,9 +81,9 @@ describe("Auswertung (Abschnitt 7.10)", () => {
     pauses: [{ from: 100 * MIN, to: 110 * MIN }],
     distM: { A: 5000, B: 7000, C: 100 },
   });
-  it("Sieger ist der letzte Mister X", () => expect(r.winner).toBe("B"));
+  it("Sieger ist der letzte Agent Nobody", () => expect(r.winner).toBe("B"));
   it("rückgängig gemachte Übergaben zählen nicht", () => expect(r.handovers).toBe(3));
-  it("Zeit als Mister X ohne Pausen", () => {
+  it("Zeit als Agent Nobody ohne Pausen", () => {
     expect(r.mrxMs).toEqual({ A: 30 * MIN + 50 * MIN, B: 60 * MIN + 30 * MIN });
     expect(r.durationMs).toBe(170 * MIN);
   });
@@ -94,7 +94,7 @@ describe("Auswertung (Abschnitt 7.10)", () => {
     expect(r.totalDistM).toBe(12_100);
   });
   it("Zeitstrahl in Reihenfolge", () => expect(r.timeline.map(([t]) => t)).toEqual(["A", "B", "A", "B"]));
-  it("Tabelle pro Team (E-76): Strecke, wie oft/lange Mister X, Fänge", () => {
+  it("Tabelle pro Team (E-76): Strecke, wie oft/lange Agent Nobody, Fänge", () => {
     const hs = [
       h("A", 0, "start"),
       h("B", 30, "fang", { from: "A" }),

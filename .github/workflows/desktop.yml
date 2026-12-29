@@ -30,8 +30,8 @@ jobs:
       matrix: >-
         ${{ fromJSON(
           github.event_name == 'push' && !startsWith(github.ref, 'refs/tags/v')
-          && '{"include":[{"name":"Windows","os":"windows-latest","bundle":"nsis","glob":"app/src-tauri/target/release/bundle/nsis/*.exe","ziel":"Mister-X-Setup.exe","args":""}]}'
-          || '{"include":[{"name":"Windows","os":"windows-latest","bundle":"nsis","glob":"app/src-tauri/target/release/bundle/nsis/*.exe","ziel":"Mister-X-Setup.exe","args":""},{"name":"macOS","os":"macos-latest","bundle":"dmg","glob":"app/src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg","ziel":"Mister-X.dmg","args":"--target universal-apple-darwin"},{"name":"Linux","os":"ubuntu-22.04","bundle":"deb","glob":"app/src-tauri/target/release/bundle/deb/*.deb","ziel":"mister-x.deb","args":""}]}'
+          && '{"include":[{"name":"Windows","os":"windows-latest","bundle":"nsis","glob":"app/src-tauri/target/release/bundle/nsis/*.exe","ziel":"Agent-Nobody-Setup.exe","args":""}]}'
+          || '{"include":[{"name":"Windows","os":"windows-latest","bundle":"nsis","glob":"app/src-tauri/target/release/bundle/nsis/*.exe","ziel":"Agent-Nobody-Setup.exe","args":""},{"name":"macOS","os":"macos-latest","bundle":"dmg","glob":"app/src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg","ziel":"Agent-Nobody.dmg","args":"--target universal-apple-darwin"},{"name":"Linux","os":"ubuntu-22.04","bundle":"deb","glob":"app/src-tauri/target/release/bundle/deb/*.deb","ziel":"agent-nobody.deb","args":""}]}'
         ) }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
@@ -85,7 +85,7 @@ jobs:
 
       - uses: actions/upload-artifact@v6
         with:
-          name: mister-x-desktop-${{ matrix.name }}
+          name: agent-nobody-desktop-${{ matrix.name }}
           path: dist-desktop/*
           retention-days: 30
 
@@ -109,7 +109,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@v7
         with:
-          pattern: mister-x-desktop-*
+          pattern: agent-nobody-desktop-*
           path: dist-desktop
           merge-multiple: true
       - uses: softprops/action-gh-release@v3

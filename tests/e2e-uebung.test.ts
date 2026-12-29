@@ -98,14 +98,14 @@ describe("Übungsspiel", { timeout: 60_000 }, () => {
       .toMatch(/^Error: Testfehler für das Protokoll.* – #\/spiel – Browser, /);
   });
 
-  it("Computer-Team fängt Mister X von selbst – Übergabe wie im Spiel (E-83)", async () => {
+  it("Computer-Team fängt Agent Nobody von selbst – Übergabe wie im Spiel (E-83)", async () => {
     const [mrx, jaeger, a, b] = await botIds();
     // Hauptplatz; vor dem Start hinstellen (im Spiel wäre der Sprung „unplausibel“)
     const HP = { lat: 48.3059, lng: 14.2862 };
     await run("setConfig", { config: { headStartMin: 0 } });
     const hinstellen = {
       [mrx!]: HP,
-      [jaeger!]: { lat: HP.lat + 0.0001, lng: HP.lng }, // 11 m – sieht Mister X
+      [jaeger!]: { lat: HP.lat + 0.0001, lng: HP.lng }, // 11 m – sieht Agent Nobody
       [a!]: { lat: HP.lat + 0.004, lng: HP.lng },
       [b!]: { lat: HP.lat - 0.004, lng: HP.lng },
     };

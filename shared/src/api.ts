@@ -63,7 +63,7 @@ export type ApiRequest =
   | { action: "renameTeam"; gameId: string; teamId: string; name: string }
   // Teamgröße (Team selbst oder Spielleitung) und Team aufteilen (Spielleitung): `uids` = Geräte, die ins neue Team wechseln
   | { action: "setTeamSize"; gameId: string; teamId: string; size: number }
-  // Übergabe durch Teams freigeben (Spielleitung): diese Teams bestätigen als Mister X ihren Fang selbst
+  // Übergabe durch Teams freigeben (Spielleitung): diese Teams bestätigen als Agent Nobody ihren Fang selbst
   | { action: "setTeamHandover"; gameId: string; teamIds: string[]; on: boolean }
   | { action: "splitTeam"; gameId: string; teamId: string; name: string; uids: string[]; size?: number }
   // Notfall: Team meldet (mit eigenem Standort, wenn vorhanden); erledigt/Fehlalarm durch Spielleitung, Schiri oder das Team
@@ -293,7 +293,7 @@ export type ApiReason =
 
 /** Ergebnis beim Einlösen eines Bonus-Postens – die App macht daraus den Text in ihrer Sprache */
 export type PostenErgebnis =
-  /** Mister X ist etwa `m` Meter (auf 50 m gerundet; 0 = unter 100 m) in Richtung `richtung` (0 = Norden … 7 = Nordwesten) */
+  /** Agent Nobody ist etwa `m` Meter (auf 50 m gerundet; 0 = unter 100 m) in Richtung `richtung` (0 = Norden … 7 = Nordwesten) */
   | { status: "hinweis"; name: string; m: number; richtung: number }
   /** dieses Team hat den Posten schon eingelöst */
   | { status: "schon"; name: string }
@@ -301,9 +301,9 @@ export type PostenErgebnis =
   | { status: "weit"; name: string; m: number }
   /** kein frischer Standort vom Team */
   | { status: "keinStandort"; name: string }
-  /** Mister X selbst kann keine Posten einlösen */
+  /** Agent Nobody selbst kann keine Posten einlösen */
   | { status: "mrx"; name: string }
-  /** von Mister X gibt es gerade keinen Standort – Posten bleibt gültig */
+  /** von Agent Nobody gibt es gerade keinen Standort – Posten bleibt gültig */
   | { status: "keinMrx"; name: string };
 
 export interface Member {

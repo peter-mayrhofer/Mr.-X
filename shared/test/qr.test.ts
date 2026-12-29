@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { routeFromQr } from "../src/index.ts";
 
 describe("gescannte QR-Codes", () => {
-  it("Mister-X-Links von jeder Adresse → Seite in der App (mit Zugangs-Schlüssel)", () => {
+  it("Agent-Nobody-Links von jeder Adresse → Seite in der App (mit Zugangs-Schlüssel)", () => {
     expect(routeFromQr("https://mister-x.mr-x-ooe.workers.dev/#/beitreten/linz-2027?k=abc123")).toBe("/beitreten/linz-2027?k=abc123");
     expect(routeFromQr("https://localhost/#/staff/schiri?g=linz-2027&k=Xy_9")).toBe("/staff/schiri?g=linz-2027&k=Xy_9");
     expect(routeFromQr("http://192.168.0.5:5173/#/staff/admin?g=linz-2027&k=q")).toBe("/staff/admin?g=linz-2027&k=q");

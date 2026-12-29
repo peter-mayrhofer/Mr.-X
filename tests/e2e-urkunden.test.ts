@@ -48,7 +48,7 @@ describe("Urkunden", () => {
     expect(await urk.locator(".stempel.sieger").count()).toBe(1);
     // „Mission erfüllt“ bekommt jedes Team
     expect(await urk.locator(".stempel.rund").count()).toBe(12);
-    expect(await urk.first().textContent()).toContain("Mister X Linz 2027");
+    expect(await urk.first().textContent()).toContain("Agent Nobody Linz 2027");
     // im Druck: nur die Urkunden, der Rest der App ist ganz weg
     await page.emulateMedia({ media: "print" });
     expect(await page.locator("#app").evaluate((e) => getComputedStyle(e).display)).toBe("none");

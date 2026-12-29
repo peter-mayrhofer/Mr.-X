@@ -86,7 +86,7 @@
   });
   const known = $derived(druck.pw[code] ?? {});
   // Android-App direkt laden (E-77): die APK liegt neben der Web-App am Server
-  const apkUrl = $derived(`${base}mister-x.apk`);
+  const apkUrl = $derived(`${base}agent-nobody.apk`);
   const qr = (s: string) => renderSVG(s, { border: 2, whiteColor: "#fff", blackColor: "#000" });
 
   async function save(kind: SecretKind, value: string | null) {

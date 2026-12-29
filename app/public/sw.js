@@ -16,7 +16,7 @@ self.addEventListener("push", (e) => {
       // App ist offen und sichtbar → sie meldet sich selbst mit Ton und Vibration, keine doppelte Benachrichtigung
       const wins = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
       if (wins.some((w) => w.visibilityState === "visible")) return;
-      await self.registration.showNotification(d.title || "Mister X", {
+      await self.registration.showNotification(d.title || "Agent Nobody", {
         body: d.body || "",
         icon: "/icon-192.png",
         badge: "/icon-192.png",

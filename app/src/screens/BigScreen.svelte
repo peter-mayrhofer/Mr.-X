@@ -83,7 +83,7 @@
       : []),
   ]);
 
-  // Live-Rangliste: Zeit als Mister X (ohne Pausen) und wie oft – dieselbe Rechnung wie die Auswertung
+  // Live-Rangliste: Zeit als Agent Nobody (ohne Pausen) und wie oft – dieselbe Rechnung wie die Auswertung
   const res = $derived(
     st.startedAt
       ? results({

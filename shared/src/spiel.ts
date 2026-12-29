@@ -15,7 +15,7 @@ export interface Sources {
 }
 
 /**
- * Standortquelle für Mister-X-Meldungen (Abschnitt 4.3): Tracker der Fahne > Mister-X-Gerät > Schiri, der der Fahne folgt,
+ * Standortquelle für Agent-Nobody-Meldungen (Abschnitt 4.3): Tracker der Fahne > Agent-Nobody-Gerät > Schiri, der der Fahne folgt,
  * jeweils nur frisch und nicht als GPS-Sprung markiert; sonst der neueste bekannte Standort („letzter“).
  */
 export function bestPosition(s: Sources, now: number, freshMs = FRESH_MS): { pos: Position; src: ReportSource } | null {
@@ -30,8 +30,8 @@ export function bestPosition(s: Sources, now: number, freshMs = FRESH_MS): { pos
 }
 
 /**
- * Regel 4: Wer wartet nach einer Übergabe? Das alte Mister-X-Team und alle Teams mit frischem, plausiblem Standort
- * im Umkreis `radiusM` um den Übergabeort. Das neue Mister-X-Team nie.
+ * Regel 4: Wer wartet nach einer Übergabe? Das alte Agent-Nobody-Team und alle Teams mit frischem, plausiblem Standort
+ * im Umkreis `radiusM` um den Übergabeort. Das neue Agent-Nobody-Team nie.
  */
 export function teamsToLock(o: {
   at: Point | null;
@@ -68,9 +68,9 @@ export function activeMs(a: number, b: number, pauses: Interval[], now = b): num
 export interface Results {
   winner: string | null;
   durationMs: number;
-  /** Zeit als Mister X pro Team (ohne Pausen) */
+  /** Zeit als Agent Nobody pro Team (ohne Pausen) */
   mrxMs: Record<string, number>;
-  /** wie oft Mister X (Start zählt mit) */
+  /** wie oft Agent Nobody (Start zählt mit) */
   mrxCount: Record<string, number>;
   longest: { teamId: string; ms: number } | null;
   most: { teamId: string; count: number } | null;
@@ -81,7 +81,7 @@ export interface Results {
   totalDistM: number;
   /** gelaufene Strecke pro Team (fehlt in Archiven vor E-76) */
   distM?: Record<string, number>;
-  /** Zeitstrahl: wer war wie lange Mister X, in Reihenfolge */
+  /** Zeitstrahl: wer war wie lange Agent Nobody, in Reihenfolge */
   timeline: [string, number][];
 }
 
@@ -98,7 +98,7 @@ function bestFood(food: Record<string, { visits: number; ms: number }>): Results
   return e ? { teamId: e[0], visits: e[1].visits, ms: e[1].ms } : null;
 }
 
-/** Auswertung (Abschnitt 7.10): Sieger = letzter Mister X, längste Zeit, am öftesten, meiste Strecke, Zeitstrahl */
+/** Auswertung (Abschnitt 7.10): Sieger = letzter Agent Nobody, längste Zeit, am öftesten, meiste Strecke, Zeitstrahl */
 export function results(o: {
   handovers: Handover[];
   startedAt: number;
@@ -144,7 +144,7 @@ export interface TeamZeile {
   distM: number | null;
   mrxCount: number;
   mrxMs: number;
-  /** längste Zeit am Stück als Mister X */
+  /** längste Zeit am Stück als Agent Nobody */
   mrxLaengsteMs: number;
   faenge: number;
   gefangen: number;
@@ -152,7 +152,7 @@ export interface TeamZeile {
   sieger: boolean;
 }
 
-/** Tabelle pro Team für die Spielleitung (E-76): Strecke, wie oft und wie lange Mister X, Fänge … – meiste Zeit als Mister X zuerst */
+/** Tabelle pro Team für die Spielleitung (E-76): Strecke, wie oft und wie lange Agent Nobody, Fänge … – meiste Zeit als Agent Nobody zuerst */
 export function teamTabelle(a: { teams: Record<string, Team>; results: Results; handovers: Handover[] }): TeamZeile[] {
   const hs = a.handovers.filter((h) => !h.undoneAt);
   const zahl = (f: (h: Handover) => boolean) => hs.filter(f).length;

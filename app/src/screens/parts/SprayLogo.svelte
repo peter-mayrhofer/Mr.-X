@@ -1,8 +1,8 @@
-<!-- Spray-Logo: Mister X sprüht „MISTER X“ an die Wand und bleibt in der Siegerpose stehen (E-61).
+<!-- Spray-Logo: Agent Nobody sprüht „AGENT NOBODY“ an die Wand und bleibt in der Siegerpose stehen (E-61).
      Spielt einmal (15 s); bei „weniger Bewegung“ steht gleich das fertige Bild da. -->
 <script lang="ts">
   import { onMount } from "svelte";
-  import { bild, DAUER, H, LETTERS, RED, SEGS, W } from "../../lib/sprayLogo.ts";
+  import { bild, DAUER, H, LETTERS, RED, ROT_AB, SEGS, W } from "../../lib/sprayLogo.ts";
 
   let t = $state(0);
   const b = $derived(bild(t));
@@ -47,7 +47,7 @@
   {/if}
 {/snippet}
 
-<svg class="spray" viewBox="80 0 1460 640" role="img" aria-label="Mister X">
+<svg class="spray" viewBox="80 0 1460 640" role="img" aria-label="Agent Nobody">
   <defs>
     <!-- helles Design: weiße Schrift wird nachtblau, das rote X bleibt rot -->
     <filter id="mrx-dunkel" color-interpolation-filters="sRGB">
@@ -83,7 +83,7 @@
   </defs>
   <g>
     <!-- Schriftzug, freigelegt vom Sprühstrahl -->
-    <image class="schrift" href="{basis}logos/mister-x-schrift.png" x="590" y="262" width="930" height="188" mask="url(#mrx-spray)" />
+    <image class="schrift" href="{basis}logos/agent-nobody-schrift.png" x="590" y="262" width="930" height="188" mask="url(#mrx-spray)" />
     {#each b.tropfen as dr, i (i)}
       {#if dr.e > 0 && dr.e < 1 && dr.b - dr.a >= 4}
         {@const rr = Math.min(5.5, (dr.b - dr.a) / 2 + 0.5)}
@@ -91,7 +91,7 @@
           cx={(dr.a + dr.b) / 2}
           cy={394 + (dr.y - 394) * dr.e}
           r={rr * (1 + 0.25 * (1 - dr.e))}
-          fill={dr.letter === 6 ? RED : "currentColor"}
+          fill={dr.letter >= ROT_AB ? RED : "currentColor"}
           opacity={dr.e < 0.8 ? 1 : (1 - (dr.e - 0.8) / 0.2) ** 3}
         />
       {/if}
@@ -105,7 +105,7 @@
         <circle cx="0" cy="-154" r="10" fill="currentColor" />
         <g transform="translate(-5 -142) skewY({b.flaggeSchwung}) scale(1 {b.flaggeDehnung})">
           <g transform="translate(-103.5 0) scale({R.face >= 0 ? 1 : -1} 1) translate(103.5 0)">
-            <image href="{basis}logos/mister-x-fahne.png" x="-207" y="0" width="207" height="135" />
+            <image href="{basis}logos/agent-nobody-fahne.png" x="-207" y="0" width="207" height="135" />
           </g>
         </g>
       </g>
@@ -133,7 +133,7 @@
 
     <!-- Sprühnebel -->
     {#if R.sprayOn > 0.01}
-      {@const farbe = R.letter === 6 ? RED : "currentColor"}
+      {@const farbe = R.letter >= ROT_AB ? RED : "currentColor"}
       <circle cx={R.tg[0]} cy={R.tg[1]} r="34" fill={farbe} opacity={0.1 * R.sprayOn} />
       <circle cx={R.tg[0]} cy={R.tg[1]} r="20" fill={farbe} opacity={0.14 * R.sprayOn} />
       {#each b.nebel as d, i (i)}<circle cx={d.x} cy={d.y} r={d.r} fill={farbe} opacity={d.o} />{/each}

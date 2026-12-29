@@ -56,9 +56,9 @@ describe("Vorlagen und Probelauf (vor dem Start)", () => {
   });
   it("Vorlage speichern, auflisten, nach Änderungen wieder laden, löschen", async () => {
     await ok(admin, "setConfig", { config: { intervalMin: 7, rulesText: "**Treffpunkt** Hauptplatz" } });
-    const { id } = await ok(admin, "templateSave", { name: "Mister X Herbst" });
+    const { id } = await ok(admin, "templateSave", { name: "Agent Nobody Herbst" });
     const { templates } = (await ok(admin, "templateList")) as { templates: { id: string; name: string }[] };
-    expect(templates).toMatchObject([{ id, name: "Mister X Herbst" }]);
+    expect(templates).toMatchObject([{ id, name: "Agent Nobody Herbst" }]);
     // ändern …
     await ok(admin, "setConfig", { config: { intervalMin: 12, rulesText: "" } });
     const field = await val(`games/${G}/field`);

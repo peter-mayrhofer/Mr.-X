@@ -1,5 +1,5 @@
 // Wiederholung als MP4-Video (E-72): eine unsichtbare Karte im Hoch- oder Querformat zeichnet Spielfeld, Sperren und
-// Mister-X-Spur genau wie in der App; Teams, Fangorte und Kopfzeile kommen Bild für Bild darüber. Kodiert wird im
+// Agent-Nobody-Spur genau wie in der App; Teams, Fangorte und Kopfzeile kommen Bild für Bild darüber. Kodiert wird im
 // Gerät (WebCodecs) – kein Server, keine Kosten. Ganzes Spiel = 40 Sekunden Video.
 import { bounds, replayAt, replayTeams, type ArchiveData } from "@mrx/shared";
 import { dauer, uhr } from "../lib/format.ts";
@@ -133,7 +133,7 @@ export async function replayVideo(data: ArchiveData, format: Format, onprogress:
       g.beginPath();
       g.rect(0, kopf * DICHTE, W, H);
       g.clip();
-      // Fangorte: kleine Raute in der Farbe des neuen Mister X
+      // Fangorte: kleine Raute in der Farbe des neuen Agent Nobody
       for (const h of f.catches) {
         const [x, y] = xy(h);
         g.save();
@@ -146,13 +146,13 @@ export async function replayVideo(data: ArchiveData, format: Format, onprogress:
         g.strokeRect(-11, -11, 22, 22);
         g.restore();
       }
-      // alle Teams (Mister X rot mit „X“)
+      // alle Teams (Agent Nobody rot mit „X“)
       for (const p of replayTeams(data, t)) {
         const [x, y] = xy(p);
         const tm = team(p.teamId);
         punkt(x, y, 26, p.teamId === f.mrx ? rot : tm.color, p.teamId === f.mrx ? "X" : tm.short);
       }
-      // letzte Meldung von Mister X: roter Ring
+      // letzte Meldung von Agent Nobody: roter Ring
       const last = f.trail.at(-1);
       if (last) {
         const [x, y] = xy(last);
@@ -165,7 +165,7 @@ export async function replayVideo(data: ArchiveData, format: Format, onprogress:
 
       g.restore();
 
-      // Kopfzeile: Spielname, Uhrzeit und Spieldauer, Mister X (hoch: untereinander, quer: rechts daneben)
+      // Kopfzeile: Spielname, Uhrzeit und Spieldauer, Agent Nobody (hoch: untereinander, quer: rechts daneben)
       const hoch = format === "hoch";
       g.fillStyle = "rgb(0 0 0 / 0.72)";
       g.fillRect(0, 0, W, kopf * DICHTE);

@@ -27,16 +27,16 @@ export function erkenneSystem({ ua, plattform, touchPunkte = 0 }: GeraetInfo): S
 
 /** Feste Dateinamen ohne Versionsnummer, relativ zur Wurzel der Website – Links auf Flyern bleiben gültig */
 export const DOWNLOAD_DATEIEN: Record<DownloadSystem, string> = {
-  android: "mister-x.apk",
-  windows: "download/Mister-X-Setup.exe",
-  mac: "download/Mister-X.dmg",
-  linux: "download/mister-x.deb",
+  android: "agent-nobody.apk",
+  windows: "download/Agent-Nobody-Setup.exe",
+  mac: "download/Agent-Nobody.dmg",
+  linux: "download/agent-nobody.deb",
 };
 
 export const DOWNLOAD_SYSTEME = Object.keys(DOWNLOAD_DATEIEN) as DownloadSystem[];
 
 export interface DownloadDatei {
-  /** Pfad relativ zur Wurzel, z. B. „download/Mister-X-Setup.exe“ */
+  /** Pfad relativ zur Wurzel, z. B. „download/Agent-Nobody-Setup.exe“ */
   datei: string;
   /** Größe in Bytes */
   groesse: number;

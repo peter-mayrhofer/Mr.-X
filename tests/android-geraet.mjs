@@ -168,9 +168,9 @@ try {
   // einen gesetzten Standort nicht von selbst noch einmal
   const first = await until("Standort bei offener App", () => (geo(START.lat, START.lng), val(`positions/${team.teamId}`)), 120_000);
   ok = check("Standort bei offener App (Warteraum)", true, `${first.lat.toFixed(5)}, ${first.lng.toFixed(5)} am Server`) && ok;
-  const service = () => adb("shell", "dumpsys", "notification", "--noredact").includes("Mister X läuft");
+  const service = () => adb("shell", "dumpsys", "notification", "--noredact").includes("Agent Nobody läuft");
   const fgs = await until("Dauer-Benachrichtigung", service, 30_000).catch(() => false);
-  ok = check("Vordergrund-Dienst (Dauer-Benachrichtigung „Mister X läuft“)", fgs, fgs ? "läuft" : "fehlt") && ok;
+  ok = check("Vordergrund-Dienst (Dauer-Benachrichtigung „Agent Nobody läuft“)", fgs, fgs ? "läuft" : "fehlt") && ok;
 
   // 4. App in den Hintergrund (Home-Taste) – das Handy wandert schon im Warteraum in die Tasche –, dann startet die
   // Spielleitung das Spiel; 90 s gehen: Standorte kommen über natives HTTP (im Hintergrund alle 30 s)

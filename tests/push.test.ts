@@ -70,7 +70,7 @@ describe("Wer bekommt welche Benachrichtigung?", () => {
     expect(await val(`games/${G}/push/${team.A!.uid}/sub/endpoint`)).toBe("https://push.example.net/A");
   });
 
-  it("Start: Mister X bekommt „Ihr seid Mister X!“, alle anderen „Das Spiel beginnt!“", async () => {
+  it("Start: Agent Nobody bekommt „Ihr seid Agent Nobody!“, alle anderen „Das Spiel beginnt!“", async () => {
     await api("startGame", { mrx: team.A!.id });
     const o = await outbox();
     expect(pushed(o, PUSH_TITLE.neuerMrx)).toEqual([team.A!.uid]);
@@ -91,7 +91,7 @@ describe("Wer bekommt welche Benachrichtigung?", () => {
     expect(pushed(o, PUSH_TITLE.meldung)).toEqual([team.A!.uid, team.B!.uid].sort());
   });
 
-  it("Übergabe: neuer Mister X, gefangenes Team, Teams im Umkreis, alle übrigen", async () => {
+  it("Übergabe: neuer Agent Nobody, gefangenes Team, Teams im Umkreis, alle übrigen", async () => {
     await Promise.all([
       set(`games/${G}/positions/${team.A!.id}`, at(0)),
       set(`games/${G}/positions/${team.B!.id}`, at(0.0005)),

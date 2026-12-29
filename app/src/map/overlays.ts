@@ -1,4 +1,4 @@
-// Spiel-Ebenen der Karte als GeoJSON: Maske außerhalb, Grenze, gesperrte Bereiche, Mister-X-Spur, Genauigkeitskreis.
+// Spiel-Ebenen der Karte als GeoJSON: Maske außerhalb, Grenze, gesperrte Bereiche, Agent-Nobody-Spur, Genauigkeitskreis.
 import { allowedArea, cutInField, type Field, type Point } from "@mrx/shared";
 import { uhr } from "../lib/format.ts";
 import { T } from "../texte.ts";

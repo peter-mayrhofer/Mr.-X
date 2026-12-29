@@ -75,7 +75,7 @@ export function removeTeam(room: GameRoom, d: D, a: Auth): ApiResults["removeTea
   if (!team) fail("invalid", "Team unbekannt");
   const st = room.d.state;
   if (st.mrx === t && (st.phase === "laeuft" || st.phase === "pause"))
-    fail("conflict", "Mister X kann nicht entfernt werden – zuerst übergeben");
+    fail("conflict", "Agent Nobody kann nicht entfernt werden – zuerst übergeben");
   room.put("teams", t, null);
   room.put("positions", t, null);
   room.put("locks", t, null);

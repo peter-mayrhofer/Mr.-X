@@ -20,7 +20,7 @@
   let spaeter = $state(false);
   // Desktop-App (docs/DESKTOP-APP.md): Adresse des neuen Installers, wenn der Server eine andere Hüllen-Version hat
   // svelte-ignore state_referenced_locally
-  let installer = $state<string | null>(vorschau ? "/download/Mister-X-Setup.exe" : null);
+  let installer = $state<string | null>(vorschau ? "/download/Agent-Nobody-Setup.exe" : null);
 
   onMount(() => {
     if (vorschau) return;
@@ -46,7 +46,7 @@
           {#if installer}
             <button type="button" class="go" onclick={() => void imBrowserOeffnen(installer!)}>{T.update.desktopLaden}</button>
           {:else}
-            <a class="go" href={`${API_URL}/mister-x.apk`}>{T.update.installieren}</a>
+            <a class="go" href={`${API_URL}/agent-nobody.apk`}>{T.update.installieren}</a>
           {/if}
           <button type="button" class="later" onclick={() => (spaeter = true)}>{T.update.spaeter}</button>
         </div>

@@ -35,7 +35,7 @@ export function staffView(as: "schiri" | "admin", phase: StaffView["state"]["pha
   const me = as === "schiri" ? M.staff[0]! : null;
   return {
     gameId: "linz-2027",
-    gameName: "Mister X Linz 2027",
+    gameName: "Agent Nobody Linz 2027",
     field: M.field,
     config: M.config,
     state: {

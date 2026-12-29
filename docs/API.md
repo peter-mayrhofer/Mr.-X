@@ -47,7 +47,7 @@ Authorization: Bearer eyJnIjoibGlueiIsInUiOiJ…
 ```
 
 Antwort bei Erfolg (HTTP 200): `{ "ok": true, "result": { "handoverId": "a1b2c3d4e5f6", "locked": ["Ab9…"] } }`
-Antwort bei Ablehnung: `{ "ok": false, "reason": "conflict", "message": "Mister X hat sich inzwischen geändert" }`
+Antwort bei Ablehnung: `{ "ok": false, "reason": "conflict", "message": "Agent Nobody hat sich inzwischen geändert" }`
 
 **Wiederholen ist sicher:** Jede Anfrage darf eine Kennung `rid` tragen (die App erzeugt sie). Kommt dieselbe Anfrage nach
 einem Netzabbruch nochmal, antwortet der Spielraum mit dem gespeicherten Ergebnis, statt sie nochmal auszuführen.
@@ -107,7 +107,7 @@ einem Netzabbruch nochmal, antwortet der Spielraum mit dem gespeicherten Ergebni
 | `uebungTeams` | Spielleitung (nur Probelauf, vor dem Start) | `anzahl` (1–8) | `{ neu }` – Computer-Teams „Übung n“ (E-78) |
 | `uebungZug` | Spielleitung (nur Probelauf) | `pos` (`{ [teamId]: { lat, lng } }`, nur Computer-Teams) | `{}` |
 | `appFehler` | jedes Mitglied | `text` (≤ 300 Zeichen) | `{}` – Protokoll-Eintrag „Fehler in der App“, höchstens 5 in 10 Min pro Gerät (E-79) |
-| `posten` | Team | `code` | `{ status, name, m?, richtung? }` – `hinweis` (Entfernung zu Mister X auf 50 m, 0 = unter 100 m; Richtung 0–7 ab Norden), `schon`, `weit`, `keinStandort`, `mrx`, `keinMrx` |
+| `posten` | Team | `code` | `{ status, name, m?, richtung? }` – `hinweis` (Entfernung zu Agent Nobody auf 50 m, 0 = unter 100 m; Richtung 0–7 ab Norden), `schon`, `weit`, `keinStandort`, `mrx`, `keinMrx` |
 | `chat` | Team, Schiri, Spielleitung | `text`, `dm?` (Team-Id = Direktkanal) | `{ id }` |
 | `deleteChat` | Spielleitung | `id`, `dm?` | `{}` |
 | `pushSubscribe` | Mitglied | `sub` (Web-Push-Abo; `null` = keins; weglassen = behalten), `prefs` | `{}` |
@@ -138,7 +138,7 @@ Jede Nachricht trägt eine **fortlaufende Nummer** `seq` (pro Verbindung, ab 1) 
 ```json
 { "t": "snap", "seq": 1, "now": 1793122722514, "v": 1, "vapid": "BMQZNyxv8II2…",
   "view": {
-    "info": { "name": "Mister X Linz", "phase": "laeuft", "createdAt": 1793100000000, "spectators": true },
+    "info": { "name": "Agent Nobody Linz", "phase": "laeuft", "createdAt": 1793100000000, "spectators": true },
     "config": { "intervalMin": 10, "headStartMin": 10, "waitMin": 5, "radiusM": 200, "undoMin": 2, "endMinH": 3, "endMaxH": 4, "spectators": true },
     "field": { "name": "Linz Innenstadt", "toleranceM": 20, "base": [[14.27, 48.30], "…"], "cuts": { "norden": { "…": "…" } } },
     "state": { "phase": "laeuft", "mrx": "Ab9…", "nextReportAt": 1793123300000, "rev": 7 },
@@ -156,7 +156,7 @@ im Direktkanal ist die Kennung `"teamId/nachrichtId"`. `applyPatch()` in `shared
 ```json
 { "t": "patch", "seq": 2, "now": 1793122723000, "p": [
   ["reports", "0mvqyhdh2000a1x", { "teamId": "Ab9…", "lat": 48.3059, "lng": 14.2862, "t": 1793122723000, "posAt": 1793122710000, "src": "handy", "kind": "auto" }],
-  ["chat", "0mvqyhdh2001q7c", { "uid": "system", "name": "System", "text": "Mister X wurde gemeldet …", "t": 1793122723000, "kind": "sys", "reportId": "0mvqyhdh2000a1x" }],
+  ["chat", "0mvqyhdh2001q7c", { "uid": "system", "name": "System", "text": "Agent Nobody wurde gemeldet …", "t": 1793122723000, "kind": "sys", "reportId": "0mvqyhdh2000a1x" }],
   ["state", null, { "phase": "laeuft", "mrx": "Ab9…", "lastReportAt": 1793122723000, "nextReportAt": 1793123323000, "rev": 8 }]
 ] }
 ```
@@ -164,7 +164,7 @@ im Direktkanal ist die Kennung `"teamId/nachrichtId"`. `applyPatch()` in `shared
 **Benachrichtigung** für dieses Gerät (dieselbe wie der Web-Push; die Android-App zeigt sie im Hintergrund lokal an):
 
 ```json
-{ "t": "note", "seq": 3, "now": 1793122723000, "n": { "id": "0mvqyhdh2002k9d", "kind": "meldung", "title": "Mister X gemeldet", "body": "Mister X wurde gemeldet …", "t": 1793122723000 } }
+{ "t": "note", "seq": 3, "now": 1793122723000, "n": { "id": "0mvqyhdh2002k9d", "kind": "meldung", "title": "Agent Nobody gemeldet", "body": "Agent Nobody wurde gemeldet …", "t": 1793122723000 } }
 ```
 
 **Abschied** vor dem Schließen – das Gerät verbindet sich dann **nicht** neu, sondern erklärt es:
@@ -235,8 +235,8 @@ Antwort `200 OK` (angenommen), `403` (unbekanntes Gerät), `400` (unvollständig
 ISO; fehlt die Genauigkeit, wird `hdop × 5` bzw. 25 m angenommen. Höchstens ein Punkt alle 5 s pro Gerät; nach dem
 Spielende wird nichts mehr gespeichert, bei Spielende werden alle Tracker-Standorte gelöscht.
 
-**Zuordnung:** `fahne` = Tracker steckt in der Fahne → **erste Standortquelle** für Mister-X-Meldungen und Übergabeort
-(Reihenfolge: Tracker der Fahne > Mister-X-Gerät > Schiri, der der Fahne folgt > letzter bekannter). Team-Id = der
+**Zuordnung:** `fahne` = Tracker steckt in der Fahne → **erste Standortquelle** für Agent-Nobody-Meldungen und Übergabeort
+(Reihenfolge: Tracker der Fahne > Agent-Nobody-Gerät > Schiri, der der Fahne folgt > letzter bekannter). Team-Id = der
 Tracker **ist** der Standort dieses Teams und hat Vorrang vor dem Handy, solange er frisch sendet (≤ 2 Min).
 
 ## 5. Push

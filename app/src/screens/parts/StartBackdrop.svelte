@@ -1,4 +1,4 @@
-<!-- Lebendiger Hintergrund der Startseite: drehende Viertelkreise, ein Mister X auf der Flucht vor drei Jägern, ein rollendes X.
+<!-- Lebendiger Hintergrund der Startseite: drehende Viertelkreise, ein Agent Nobody auf der Flucht vor drei Jägern, ein rollendes X.
      Zwei Fassungen: breit (Laptop) und hoch (Handy). Alles bewegt sich nur per transform/opacity auf eigenen Ebenen
      (Grafikkarte, kein Neuzeichnen) – sonst ruckelt es auf schwächeren Geräten. Bei „Bewegung reduzieren“ steht alles still. -->
 <script lang="ts">
@@ -131,7 +131,7 @@
     }
   }
 
-  /* Jagd: Mister X (rot) auf einer Straßenrunde, die Jäger hinterher. Alles in vw/vh, damit es zur gestrichelten Route passt. */
+  /* Jagd: Agent Nobody (rot) auf einer Straßenrunde, die Jäger hinterher. Alles in vw/vh, damit es zur gestrichelten Route passt. */
   .chase {
     position: absolute;
     inset: 0;

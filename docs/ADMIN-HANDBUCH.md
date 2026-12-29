@@ -1,6 +1,6 @@
 # Handbuch für die Spielleitung
 
-Für alle, die ein Mister-X-Spiel vorbereiten und leiten – **ohne Programmierkenntnisse**. Die Einrichtung des Servers
+Für alle, die ein Agent-Nobody-Spiel vorbereiten und leiten – **ohne Programmierkenntnisse**. Die Einrichtung des Servers
 (einmalig, durch den Organisator) steht in [`BETRIEB.md`](BETRIEB.md). Die Anleitung für die Teams steht in
 [`TEAM-ANLEITUNG.md`](TEAM-ANLEITUNG.md), den Flyer druckst du direkt aus der App (Schritt 1.4).
 
@@ -13,10 +13,10 @@ ersetzen. Alle Bilder: [`docs/screens/`](screens/) (hell, dunkel und Sonnen-Modu
 |---|---|---|
 | **Organisator** | Laptop | legt Spiele an, vergibt das Admin-Passwort, kann jedes Spiel öffnen (`#/verwaltung`) |
 | **Spielleitung** | Laptop (oder Handy) | bereitet das Spiel vor, startet, steuert, beobachtet, beendet |
-| **Schiri** | Handy | begleitet Mister X, trägt Übergaben ein, sieht alle Teams auf der Karte |
-| **Team** | 1–2 Handys pro Team | spielt: jagt Mister X oder ist Mister X |
+| **Schiri** | Handy | begleitet Agent Nobody, trägt Übergaben ein, sieht alle Teams auf der Karte |
+| **Team** | 1–2 Handys pro Team | spielt: jagt Agent Nobody oder ist Agent Nobody |
 | **Großbild** | Laptop am Beamer | zeigt Karte, Countdown, Rangliste, Ereignisse in der Zentrale |
-| **Zuschauer** | Handy (z. B. Eltern) | sieht Mister X, Meldungen und Rangliste – **keine** Standorte der Jäger |
+| **Zuschauer** | Handy (z. B. Eltern) | sieht Agent Nobody, Meldungen und Rangliste – **keine** Standorte der Jäger |
 
 ---
 
@@ -26,7 +26,7 @@ ersetzen. Alle Bilder: [`docs/screens/`](screens/) (hell, dunkel und Sonnen-Modu
 
 1. `https://mister-x.mr-x-ooe.workers.dev/#/verwaltung` öffnen und anmelden: mit **E-Mail und Passwort** deines
    Organisator-Kontos oder als Eigentümer über **„Mit Organisator-Passwort anmelden“**.
-2. **Neues Spiel** → Name (z. B. „Mister X Linz 2027“), Spiel-Code (wird vorgeschlagen, z. B. `linz-2027`),
+2. **Neues Spiel** → Name (z. B. „Agent Nobody Linz 2027“), Spiel-Code (wird vorgeschlagen, z. B. `linz-2027`),
    Vorlage **Linz Innenstadt**, **Steyr**, **Wels** oder ein leeres Feld, **Admin-Passwort** für die Spielleitung
    (mindestens 8 Zeichen) → **Anlegen**.
 3. Das Admin-Passwort an die Spielleitung weitergeben (nicht per Gruppenchat mit Kindern!).
@@ -58,7 +58,7 @@ verschickt keine Mails).
 2. Links (am Handy unten) ist das Menü: **Live, Steuerung, Teams & Zugänge, Spielfeld, Protokoll, Chat, Großbild,
    Archiv**. Das Gerät bleibt 7 Tage angemeldet.
 
-> **Tipp für den Laptop: die Mister-X-App.** Statt im Browser geht alles auch in der eigenen App (Windows, später
+> **Tipp für den Laptop: die Agent-Nobody-App.** Statt im Browser geht alles auch in der eigenen App (Windows, später
 > Mac und Linux). Unter dem Anmelde-Formular und in der Verwaltung steht dafür ein Download-Knopf, sobald die App am
 > Server liegt. Beim ersten Start warnt Windows: **Weitere Informationen → Trotzdem ausführen**. In der App schaltet
 > **F11** auf Vollbild; Links zu anderen Seiten öffnen sich im normalen Browser. Ohne Internet zeigt sie „Keine
@@ -67,7 +67,7 @@ verschickt keine Mails).
 >   eigenen Fenster im Vollbild auf dem zweiten Bildschirm. Gibt es keinen, im Vollbild auf diesem (F11 schaltet um).
 > - **Benachrichtigungen**, wenn die App nicht im Vordergrund ist: neue Nachricht eines Teams, neue Warnungen (auch
 >   gemeldete Übergaben zur Prüfung) und Notfälle; die Taskleiste blinkt.
-> - Gibt es eine neue Version, zeigt die App oben **„Neue Version der Mister-X-App“** – Installer laden und drüber
+> - Gibt es eine neue Version, zeigt die App oben **„Neue Version der Agent-Nobody-App“** – Installer laden und drüber
 >   installieren.
 
 ### 1.3 Spielfeld prüfen
@@ -82,7 +82,7 @@ Du kannst
 - die **Toleranz an Grenzstraßen** einstellen (die Grenzstraßen gehören noch zum Spielfeld),
 - **Bonus-Posten** setzen (Punkt ziehen, Namen geben) und nach dem Speichern **QR-Blätter drucken** – ein A4-Blatt pro
   Posten zum Aufhängen. Jäger-Teams scannen den Code vor Ort (Karte → QR-Knopf) und sehen Richtung und ungefähre
-  Entfernung zu Mister X, einmal pro Team. Der Code gilt nur, wer wirklich dort steht (bis etwa 60 m); im **Protokoll**
+  Entfernung zu Agent Nobody, einmal pro Team. Der Code gilt nur, wer wirklich dort steht (bis etwa 60 m); im **Protokoll**
   steht, welches Team welchen Posten eingelöst hat,
 - ein Spielfeld als **GeoJSON** exportieren und in einem anderen Spiel wieder importieren.
 
@@ -137,7 +137,7 @@ während des Spiels, bekommen alle eine Meldung. Feld leeren und speichern = kei
 ### 1.6 Tracker (optional)
 
 Ein GPS-Tracker oder ein altes Handy mit der kostenlosen App **Traccar Client** kann in der Fahne stecken (dann kommt
-der Standort von Mister X immer von dort) oder ein Team-Handy ersetzen: **Teams & Zugänge → Tracker → Tracker
+der Standort von Agent Nobody immer von dort) oder ein Team-Handy ersetzen: **Teams & Zugänge → Tracker → Tracker
 hinzufügen**, zuordnen (Fahne oder Team) und die angezeigte **Geräte-Kennung** und **Server-Adresse** in Traccar
 eintragen. Details: [`API.md`](API.md) Abschnitt 5a.
 
@@ -147,10 +147,10 @@ Spätestens eine Woche vorher mit 3–5 Handys in der Innenstadt testen: [`FELDT
 
 **Üben ohne Leute:** In der **Steuerung** den **Probelauf** einschalten. Dann erscheint die Karte **Übungsspiel mit
 Computer-Teams**: Anzahl wählen, **Computer-Teams anlegen**, **Loslaufen lassen**. Die Computer-Teams gehen von selbst
-durch die Straßen und Wege – die Jäger zur letzten Meldung von Mister X und suchen von dort aus immer weiter (je länger
-keine neue Meldung kommt, desto größer der Suchkreis), Mister X flieht vor nahen Jägern. Sieht ein Jäger Mister X (unter
-150 m), rennt er hinterher; kommt er auf 20 m heran, ist Mister X gefangen: Die Seite der Spielleitung macht die
-Übergabe wie im echten Spiel (Wartezeit, Meldung, im Protokoll unter deinem Namen). Ist ein echtes Team Mister X, kann
+durch die Straßen und Wege – die Jäger zur letzten Meldung von Agent Nobody und suchen von dort aus immer weiter (je länger
+keine neue Meldung kommt, desto größer der Suchkreis), Agent Nobody flieht vor nahen Jägern. Sieht ein Jäger Agent Nobody (unter
+150 m), rennt er hinterher; kommt er auf 20 m heran, ist Agent Nobody gefangen: Die Seite der Spielleitung macht die
+Übergabe wie im echten Spiel (Wartezeit, Meldung, im Protokoll unter deinem Namen). Ist ein echtes Team Agent Nobody, kann
 es von Computer-Teams ebenfalls gefangen werden. Sie bleiben im Spielfeld und gehen um Sperrgebiete herum. Übergaben, Sperren,
 Sofort-Meldung und Bonus-Posten übst du wie im echten Spiel. Sie laufen nur, solange die Seite der Spielleitung offen
 ist. **Neue Runde vorbereiten** entfernt sie wieder.
@@ -171,13 +171,13 @@ die Computer-Teams stehen, bis du zurückkommst.
    **Team-Passwort** ein. Ein zweites Handy desselben Teams tippt bei „Team gibt es schon“ auf
    **Als Ersatzgerät beitreten**.
 2. Die Teams gehen das kurze **Onboarding** durch: Standort erlauben, Benachrichtigungen erlauben, Akku-Hinweise.
-3. **Schiris** melden sich über **Ich bin Schiri** mit dem Schiri-Code an. Wer Mister X begleitet, schaltet unter
-   **Mehr → Ich begleite Mister X** ein (dann gilt sein Standort, falls das Mister-X-Handy keinen schickt).
+3. **Schiris** melden sich über **Ich bin Schiri** mit dem Schiri-Code an. Wer Agent Nobody begleitet, schaltet unter
+   **Mehr → Ich begleite Agent Nobody** ein (dann gilt sein Standort, falls das Agent-Nobody-Handy keinen schickt).
 4. **Großbild:** Laptop am Beamer, Großbild-Link öffnen (oder als Spielleitung im Menü **Großbild**).
 5. Unter **Live** siehst du, welche Teams angemeldet sind und ob ihr Standort ankommt
    („… hat noch keinen Standort geschickt“ = Handy prüfen lassen).
 6. **Steuerung → Spieltag-Checkliste:** Was die App selbst sieht, hakt sie ab (Spielfeld, Team-Passwort, Teams,
-   Standorte, Akku, Schiri, Begleitung von Mister X, Fahnen-Tracker). Großbild, Regeln erklärt usw. hakst du selbst
+   Standorte, Akku, Schiri, Begleitung von Agent Nobody, Fahnen-Tracker). Großbild, Regeln erklärt usw. hakst du selbst
    ab. Starten geht auch, wenn nicht alles grün ist.
 
 ![Spieltag-Checkliste in der Steuerung](screens/neu/checkliste.jpg)
@@ -186,11 +186,11 @@ die Computer-Teams stehen, bis du zurückkommst.
 
 ## 3. Spiel starten
 
-**Steuerung → Start-Mister-X**: ein Team wählen **oder auslosen** → **Spiel starten** → bestätigen.
+**Steuerung → Start-Agent-Nobody**: ein Team wählen **oder auslosen** → **Spiel starten** → bestätigen.
 
 - Alle Handys zeigen einen Countdown 3-2-1, dann beginnt das Spiel.
-- Mister X läuft los; die Jäger sehen die **Wartezeit** (Vorsprung).
-- Nach dem Vorsprung meldet der Server den Standort von Mister X – danach alle eingestellten Minuten von selbst.
+- Agent Nobody läuft los; die Jäger sehen die **Wartezeit** (Vorsprung).
+- Nach dem Vorsprung meldet der Server den Standort von Agent Nobody – danach alle eingestellten Minuten von selbst.
 - Das **Spielende** liegt zufällig zwischen den eingestellten Zeiten und ist geheim. Unter **Steuerung → Zufallsende**
   kannst du es aufdecken (wird im Protokoll vermerkt, Teams sehen es nicht).
 
@@ -203,15 +203,15 @@ Netz weg ist.
 
 ### 4.1 Live-Übersicht
 
-**Live** zeigt die Karte mit allen Teams, Mister X mit Spur, Schiris, die nächste Meldung und **Warnungen**, z. B.:
+**Live** zeigt die Karte mit allen Teams, Agent Nobody mit Spur, Schiris, die nächste Meldung und **Warnungen**, z. B.:
 
 | Warnung | was tun |
 |---|---|
-| „Mister X ohne Standort seit … Min“ | Mister X anrufen; ein Schiri mit „Ich begleite Mister X“ springt automatisch ein |
-| „Mister X … m vor der Spielfeldgrenze“ / „außerhalb des Spielfelds!“ | Mister X sieht die Warnung selbst; ggf. anrufen |
+| „Agent Nobody ohne Standort seit … Min“ | Agent Nobody anrufen; ein Schiri mit „Ich begleite Agent Nobody“ springt automatisch ein |
+| „Agent Nobody … m vor der Spielfeldgrenze“ / „außerhalb des Spielfelds!“ | Agent Nobody sieht die Warnung selbst; ggf. anrufen |
 | „… ohne Standort seit … Min“ | Handy des Teams prüfen lassen (Akku, Standort erlaubt, App offen) |
 
-Rechts daneben: **Durchsage** an alle (erscheint groß auf allen Handys und dem Großbild) und **Mister X sofort melden**
+Rechts daneben: **Durchsage** an alle (erscheint groß auf allen Handys und dem Großbild) und **Agent Nobody sofort melden**
 (z. B. als Strafe).
 
 ![Live-Übersicht](screens/hell/13-laptop.jpg)
@@ -221,10 +221,10 @@ Rechts daneben: **Durchsage** an alle (erscheint groß auf allen Handys und dem 
 Die Übergabe tragen in der Regel die **Schiris** am Handy ein: **Übergabe** → das fangende Team (das nächste steht
 oben) → Vorschau, wer warten muss → **Fahne an … übergeben** → bestätigen.
 
-- Das fangende Team wird Mister X, die alte Mister-X-Gruppe und alle Teams im Umkreis warten (Standard 5 Min).
+- Das fangende Team wird Agent Nobody, die alte Agent-Nobody-Gruppe und alle Teams im Umkreis warten (Standard 5 Min).
 - Ein Fehler? **Rückgängig** (2 Minuten lang) stellt alles wieder her – alle bekommen eine Erklärung.
 - Doppelt tippen ist ungefährlich: der Server trägt jede Übergabe nur einmal ein.
-- **Ohne Schiri:** Unter **Steuerung → Übergabe durch Teams** gibst du einzelne Teams frei. Ist so ein Team Mister X
+- **Ohne Schiri:** Unter **Steuerung → Übergabe durch Teams** gibst du einzelne Teams frei. Ist so ein Team Agent Nobody
   und wird gefangen, tippt es selbst **„Wir wurden gefangen“**, wählt das fangende Team und bestätigt. Strafübergaben
   und **Rückgängig** bleiben bei Schiris und Spielleitung.
 - **Übergabe prüfen:** Waren die Handys der beiden Teams bei so einer selbst gemeldeten Übergabe mehr als ca. 150 m
@@ -242,7 +242,7 @@ der Bereich ist auf allen Karten schraffiert. **Freigeben** macht es rückgängi
 ### 4.4 Teams
 
 **Teams & Zugänge → Teams**: pro Team **Wartezeit geben/aufheben**, **Umbenennen**, **Entfernen** (das Handy wird
-abgemeldet). Unter **Schiris** siehst du, wer Mister X begleitet.
+abgemeldet). Unter **Schiris** siehst du, wer Agent Nobody begleitet.
 
 ### 4.5 Chat und Postfach
 
@@ -252,7 +252,7 @@ dieses Team. Unpassende Nachrichten kannst du löschen.
 ### 4.6 Pause und Notstopp
 
 - **Pause** (z. B. Regen): Meldungen, Wartezeiten und das Spielende stehen still; **Fortsetzen** macht weiter.
-- **Notstopp** beendet das Spiel sofort; der aktuelle Mister X gewinnt.
+- **Notstopp** beendet das Spiel sofort; der aktuelle Agent Nobody gewinnt.
 
 ### 4.7 Protokoll
 
@@ -266,8 +266,8 @@ Fehlermeldung – hilfreich beim Feldtest, schick sie bei Bedarf an den, der die
 
 Zum geheimen Zeitpunkt (oder per Notstopp) endet das Spiel **automatisch**:
 
-- Alle Handys und das Großbild zeigen die **Auswertung**: Sieger (wer zuletzt Mister X ist), wie lange jedes Team
-  Mister X war, Übergaben, Strecke, Zeitstrahl.
+- Alle Handys und das Großbild zeigen die **Auswertung**: Sieger (wer zuletzt Agent Nobody ist), wie lange jedes Team
+  Agent Nobody war, Übergaben, Strecke, Zeitstrahl.
 - **Live-Standorte werden sofort gelöscht**, die Handys senden keinen Standort mehr.
 - In der Steuerung führt **Auswertung ansehen** zur Auswertung.
 
@@ -276,14 +276,14 @@ Zum geheimen Zeitpunkt (oder per Notstopp) endet das Spiel **automatisch**:
 ## 6. Nach dem Spiel
 
 1. **Urkunden drucken** (Knopf unten in der Auswertung): ein A4-Blatt pro Team mit Teamname, Glückwunsch zur
-   Teilnahme, Spielname und Datum. Das Sieger-Team bekommt den Stempel **Sieger**, wer Mister X war, die Zeit dazu
-   (z. B. „1:12 h als Mister X · 2× die Fahne getragen“). Jedes Team bekommt den Stempel „Mission erfüllt“. Im
+   Teilnahme, Spielname und Datum. Das Sieger-Team bekommt den Stempel **Sieger**, wer Agent Nobody war, die Zeit dazu
+   (z. B. „1:12 h als Agent Nobody · 2× die Fahne getragen“). Jedes Team bekommt den Stempel „Mission erfüllt“. Im
    Druckdialog **Hintergrundgrafiken** einschalten (falls angeboten), damit Kopf und Stadtplan mitgedruckt werden.
-2. **Archiv** (Menü): jeder Lauf mit Sieger. **Wiederholung** mit Zeitschieberegler (wer war wann Mister X, wo wurde
+2. **Archiv** (Menü): jeder Lauf mit Sieger. **Wiederholung** mit Zeitschieberegler (wer war wann Agent Nobody, wo wurde
    gemeldet und gefangen, wo waren alle Teams), **Wärmekarte** (Knopf oben rechts: wo am meisten gelaufen wurde),
    Chat-Verlauf, **Video** (MP4, Hoch- oder Querformat, 40 Sekunden), **Tabelle der Teams (Excel)** (Strecke, wie oft und
-   wie lange Mister X, Fänge … pro Team – auch gleich in der Auswertung),
-   **Als Datei sichern** (JSON) und **Drucken**. Die Wege der Teams gibt es 30 Tage lang, danach nur noch Mister X.
+   wie lange Agent Nobody, Fänge … pro Team – auch gleich in der Auswertung),
+   **Als Datei sichern** (JSON) und **Drucken**. Die Wege der Teams gibt es 30 Tage lang, danach nur noch Agent Nobody.
 3. Für ein neues Spiel mit denselben Einstellungen: **Teams & Zugänge → Zugänge → Neue Runde vorbereiten**. Alle Teams
    und Schiris werden abgemeldet, das Team-Passwort wird gelöscht, Chat und Standorte werden geleert. Das Archiv
    bleibt. Danach ein neues Team-Passwort festlegen (Schritt 1.4).
@@ -306,7 +306,7 @@ nach einem Jahr.
 | „Zu viele Versuche“ | 10 Minuten warten (Schutz gegen Passwort-Raten) |
 | Team-Handy kaputt / Akku leer | anderes Handy mit gleichem Teamnamen → **Als Ersatzgerät beitreten** |
 | Standort eines Teams kommt nicht an | App offen lassen (iPhone/Browser) bzw. Android-App mit Akku-Optimierung aus; Standort erlaubt? |
-| Mister X hat kein Netz | Ein Schiri schaltet „Ich begleite Mister X“ ein – dann gilt sein Standort |
+| Agent Nobody hat kein Netz | Ein Schiri schaltet „Ich begleite Agent Nobody“ ein – dann gilt sein Standort |
 | Übergabe falsch eingetragen | **Rückgängig** innerhalb von 2 Minuten (Schiri oder Spielleitung) |
 | Laptop der Spielleitung fällt aus | Egal: der Server spielt weiter. Auf einem anderen Gerät wieder als Spielleitung anmelden |
 | App zeigt „Neue Version – bitte neu laden“ | einmal neu laden; man bleibt angemeldet |

@@ -1,6 +1,6 @@
 <!--
   „/posten/:spiel/:code“: Bonus-Posten einlösen (E-75). Kommt vom QR-Scanner im Spiel (oder der Kamera-App, wenn das
-  Team im selben Browser angemeldet ist). Zeigt Richtung und ungefähre Entfernung zu Mister X – oder warum nicht.
+  Team im selben Browser angemeldet ist). Zeigt Richtung und ungefähre Entfernung zu Agent Nobody – oder warum nicht.
 -->
 <script lang="ts">
   import { QrCode } from "@lucide/svelte";

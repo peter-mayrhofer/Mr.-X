@@ -1,7 +1,7 @@
 [package]
 name = "mister-x"
 version = "2.0.0-beta.1" # nur Platzhalter – maßgeblich ist app/package.json (tauri.conf.json: "version")
-description = "Mister X – Desktop-Hülle für die Live-Web-App"
+description = "Agent Nobody – Desktop-Hülle für die Live-Web-App"
 edition = "2021"
 rust-version = "1.90" # tauri-plugin-window-state verlangt mindestens 1.90
 

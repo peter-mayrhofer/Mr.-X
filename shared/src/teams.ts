@@ -1,6 +1,6 @@
 // Team-Kürzel und -Farben für Marker. Rein, getestet.
 
-/** Gut unterscheidbare Teamfarben (kein Rot – Rot gehört Mister X, kein reines Blau – Blau ist „wir“) */
+/** Gut unterscheidbare Teamfarben (kein Rot – Rot gehört Agent Nobody, kein reines Blau – Blau ist „wir“) */
 export const TEAM_COLORS = [
   "#7c5cff",
   "#00a3a3",

@@ -20,7 +20,7 @@ type D = Record<string, unknown>;
 const rand = () => crypto.getRandomValues(new Uint32Array(1))[0]! / 2 ** 32;
 const live = (room: GameRoom) => room.d.state.phase === "laeuft" || room.d.state.phase === "pause";
 
-/** Regel 1+2, Regel 12: Mister X festlegen oder auslosen, Startsperre für alle anderen, geheimes Spielende */
+/** Regel 1+2, Regel 12: Agent Nobody festlegen oder auslosen, Startsperre für alle anderen, geheimes Spielende */
 export function startGame(room: GameRoom, d: D, a: Auth): ApiResults["startGame"] {
   const who = room.who(a, ["admin"]);
   const { teams: ts, field, config: cfg } = room.d;
@@ -97,7 +97,7 @@ export function resume(room: GameRoom, _d: D, a: Auth): ApiResults["resume"] {
   return {};
 }
 
-/** Notstopp: sofort beenden, der aktuelle Mister X gewinnt */
+/** Notstopp: sofort beenden, der aktuelle Agent Nobody gewinnt */
 export function stopGame(room: GameRoom, _d: D, a: Auth): ApiResults["stopGame"] {
   const who = room.who(a, ["admin"]);
   if (!finish(room, Date.now(), "notstopp")) fail("wrongPhase", "Das Spiel läuft nicht");
@@ -191,7 +191,7 @@ export function setConfig(room: GameRoom, d: D, a: Auth): ApiResults["setConfig"
   // Schiris bekommen die Standorte neu – ohne bzw. wieder mit den Jägern
   if (changed.includes("refereeHunters")) room.resendPositions();
   if (isLive && changed.includes("intervalMin")) {
-    // Regel 5: nie früher als 1 Min ab jetzt – Mister X hat immer eine Vorwarnung
+    // Regel 5: nie früher als 1 Min ab jetzt – Agent Nobody hat immer eine Vorwarnung
     if (st.lastReportAt) room.setState({ ...st, nextReportAt: nextReportAfterIntervalChange(st.lastReportAt, next.intervalMin, now) });
     room.sys(MELDUNG.intervall(next.intervalMin), now);
     room.notify("spielfeld", { all: true }, PUSH_TITLE.regeln, MELDUNG.intervall(next.intervalMin));
@@ -318,7 +318,7 @@ export function revealEnd(room: GameRoom, _d: D, a: Auth): ApiResults["revealEnd
   return { endAt: room.d.secrets.endAt ?? null };
 }
 
-/** Schiri begleitet Mister X → sein Standort ist Ersatz, wenn das Mister-X-Handy keinen schickt */
+/** Schiri begleitet Agent Nobody → sein Standort ist Ersatz, wenn das Agent-Nobody-Handy keinen schickt */
 export function follow(room: GameRoom, d: D, a: Auth): ApiResults["follow"] {
   const who = room.who(a, ["schiri"]);
   if (who.role !== "schiri") fail("forbidden");

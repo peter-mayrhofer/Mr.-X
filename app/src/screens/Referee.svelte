@@ -1,5 +1,5 @@
 <!--
-  Screen 12: Schiri-Ansicht. Alle Teams live (Mister X hervorgehoben), Distanz der nächsten Jäger,
+  Screen 12: Schiri-Ansicht. Alle Teams live (Agent Nobody hervorgehoben), Distanz der nächsten Jäger,
   Übergabe-Ablauf: Team wählen (nach Nähe sortiert) → Art → Bestätigen; Rückgängig 2 Min lang.
 -->
 <script lang="ts">
@@ -56,7 +56,7 @@
   const teamIds = $derived(Object.keys(view.teams));
   const running = $derived(view.state.phase === "laeuft");
 
-  // nach Nähe sortiert (Abschnitt 7.4) – zum Mister X bzw. zum Schiri selbst, wenn Mister X keinen Standort hat
+  // nach Nähe sortiert (Abschnitt 7.4) – zum Agent Nobody bzw. zum Schiri selbst, wenn Agent Nobody keinen Standort hat
   const anchor = $derived(mrxPos ?? view.me);
   const byDistance = $derived(
     teamIds

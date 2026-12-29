@@ -1,6 +1,6 @@
 // Übungsspiel (E-78): Treiber der Computer-Teams. Er hängt an der Seite der Spielleitung (StaffGamePage), nicht an
 // der Karte „Übungsspiel“ – so laufen die Teams weiter, während man in „Live“ zuschaut.
-// Fang (E-83): Kommt ein Computer-Team auf FANG_M an Mister X heran, macht diese Seite die Übergabe – wie die
+// Fang (E-83): Kommt ein Computer-Team auf FANG_M an Agent Nobody heran, macht diese Seite die Übergabe – wie die
 // Spielleitung von Hand, mit Wartezeit und Meldung.
 // Straßennetz (E-82): aus denselben Kartenkacheln wie die Karte (OpenFreeMap), einmal pro Spielfeld geladen. Bis es da
 // ist (oder ohne Netz) gehen die Teams gerade Schritte.
@@ -85,12 +85,12 @@ function netzFuer(field: Field, locked: string[]): { netz: Netz; gesperrt: Set<n
   return { netz: netz.netz, gesperrt: netz.gesperrt.set };
 }
 
-/** so nah muss ein Computer-Team an Mister X sein, damit es ihn fängt */
+/** so nah muss ein Computer-Team an Agent Nobody sein, damit es ihn fängt */
 const FANG_M = 20;
 /** läuft gerade eine Übergabe? Dann nicht gleich die nächste (die Sicht kommt erst danach neu) */
 let fangt = false;
 
-/** ein Schritt für alle Computer-Teams, eine Anfrage an den Server; ist ein Jäger nah genug, fängt er Mister X */
+/** ein Schritt für alle Computer-Teams, eine Anfrage an den Server; ist ein Jäger nah genug, fängt er Agent Nobody */
 export function uebungTakt(view: StaffView, api: Api) {
   const st = view.state;
   if (st.phase === "pause" || st.phase === "beendet") return;
@@ -100,7 +100,7 @@ export function uebungTakt(view: StaffView, api: Api) {
   const locked = Object.keys(st.cuts ?? {});
   const wartet = (id: string) => (view.locks[id]?.until ?? 0) > now;
   const ziel = trailOf(view).at(-1) ?? null;
-  // Mister X schaut nur auf Jäger, die laufen dürfen – wer nach einem Fang wartet, kann ihn nicht verfolgen
+  // Agent Nobody schaut nur auf Jäger, die laufen dürfen – wer nach einem Fang wartet, kann ihn nicht verfolgen
   const jaeger = Object.entries(view.positions)
     .filter(([id]) => id !== st.mrx && !wartet(id))
     .map(([, p]) => p);
@@ -134,7 +134,7 @@ export function uebungTakt(view: StaffView, api: Api) {
   fangt = true;
   zug
     .then(() => api({ action: "handover", gameId: view.gameId, to: faenger, type: "fang", expectedMrx: alt, requestId: requestId() }))
-    .catch(() => {}) // z. B. Mister X hat inzwischen gewechselt – dann eben nicht
+    .catch(() => {}) // z. B. Agent Nobody hat inzwischen gewechselt – dann eben nicht
     .finally(() => (fangt = false));
 }
 

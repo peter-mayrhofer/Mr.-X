@@ -54,7 +54,7 @@ describe("Übungsspiel mit Computer-Teams", () => {
     expect(await val(`games/${G}/positions/${team.teamId}`)).toBeNull();
   });
 
-  it("Computer-Teams können Mister X werden und das Spiel läuft normal", async () => {
+  it("Computer-Teams können Agent Nobody werden und das Spiel läuft normal", async () => {
     const [[b1]] = await bots();
     await ok(admin, "startGame", { mrx: b1 });
     expect(await val(`games/${G}/state/mrx`)).toBe(b1);

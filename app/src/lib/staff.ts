@@ -63,7 +63,7 @@ export function lockPreview(v: StaffView, to: string, now: number): string[] {
   return teamsToLock({ at, from, to, positions: v.positions, radiusM: v.config.radiusM, now });
 }
 
-/** Mister-X-Spur seit der letzten Übergabe, ohne rückgängig gemachte Meldungen */
+/** Agent-Nobody-Spur seit der letzten Übergabe, ohne rückgängig gemachte Meldungen */
 export const trailOf = (v: Pick<StaffView, "reports" | "state">) =>
   v.reports.filter((r) => !r.void && r.teamId === v.state.mrx && r.t >= (v.state.mrxSince ?? 0));
 

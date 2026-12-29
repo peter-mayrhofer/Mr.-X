@@ -31,7 +31,7 @@ export const fluss = "M-10 22C35 6 70 44 112 30S182 6 222 26";
 export const feld = "M28 58L62 40L110 46L150 38L184 66L178 120L190 160L150 186L96 178L52 190L24 150L36 104Z";
 export const gesperrt = "M24 150L36 104L60 112L66 168L52 190Z";
 
-/** Jagd-Route am rechten Rand (weg vom Text) mit Mister X (rot) und drei Jägern */
+/** Jagd-Route am rechten Rand (weg vom Text) mit Agent Nobody (rot) und drei Jägern */
 export const route = "M180 34L196 70L182 96L198 126L184 150L196 182";
 export const punkte = [
   { x: 198, y: 126, c: "#c51a1a", r: 2.6, mrx: true },

@@ -16,14 +16,17 @@ so wie heute schon die Android-APK (E-44).
 | Pakete | Windows: NSIS-Setup `.exe` · macOS: Universal-`.dmg` · Linux: `.deb` | MSI lehnt die Version `2.0.0-beta.1` ab; AppImage (~80 MB) ist zu groß für den Worker. |
 | Signieren | vorerst unsigniert, Hinweis am Download-Knopf | Windows: SmartScreen → „Weitere Informationen“ → „Trotzdem ausführen“. macOS ohne Apple-Konto (99 $/Jahr, offen): Systemeinstellungen › Datenschutz & Sicherheit › „Dennoch öffnen“. |
 
+**Umbenennung (E-86):** Die Desktop-App heißt jetzt „Agent Nobody“. Steht danach in der Programmliste von Windows
+noch die alte „Mister X“, kann sie deinstalliert werden.
+
 ## Geräteerkennung (`shared/src/geraet.ts`)
 
 ```
 Startseite im Browser
  ├─ läuft schon in der App (Capacitor/Tauri)? → kein Knopf
  ├─ erkenneSystem(): navigator.userAgentData.platform, sonst userAgent
- │    Android → mister-x.apk                Windows → download/Mister-X-Setup.exe
- │    macOS   → download/Mister-X.dmg       Linux   → download/mister-x.deb
+ │    Android → agent-nobody.apk                Windows → download/Agent-Nobody-Setup.exe
+ │    macOS   → download/Agent-Nobody.dmg       Linux   → download/agent-nobody.deb
  │    iPhone/iPad/ChromeOS/unbekannt → kein Knopf (Web-App)
  └─ /downloads.json → Knopf nur, wenn die Datei für dieses System am Server liegt
 ```

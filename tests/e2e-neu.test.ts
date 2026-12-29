@@ -85,9 +85,9 @@ describe("Neue Funktionen in der echten App", { timeout: 60_000 }, () => {
     await admin.getByRole("switch", { name: T.admin.probelauf }).click();
     await expect.poll(() => val(`games/${G}/config/trial`)).toBe(true);
     await visible(admin, T.status.probelauf);
-    await admin.getByLabel(T.admin.vorlageName).fill("Mister X Herbst");
+    await admin.getByLabel(T.admin.vorlageName).fill("Agent Nobody Herbst");
     await admin.getByRole("button", { name: T.admin.vorlageSpeichern }).click();
-    await visible(admin, "Mister X Herbst");
+    await visible(admin, "Agent Nobody Herbst");
     await shot(admin, "steuerung-vorher");
     // Teams sehen den Probelauf im Warteraum
     await visible(phones.Urfahr!.page, T.status.probelauf);
@@ -121,7 +121,7 @@ describe("Neue Funktionen in der echten App", { timeout: 60_000 }, () => {
       }, alpha);
     const arrow = async () =>
       Number((await u.locator(".compass .arrow").evaluate((el) => (el as SVGElement).style.transform)).match(/-?[\d.]+/)![0]);
-    await turn(0); // Handy zeigt nach Norden → Pfeil nach Süden (Mister X wurde südlich gemeldet)
+    await turn(0); // Handy zeigt nach Norden → Pfeil nach Süden (Agent Nobody wurde südlich gemeldet)
     const norm = async () => (((await arrow()) % 360) + 360) % 360;
     await expect.poll(norm).toBeCloseTo(180, 0);
     await visible(u, T.kompass.flach);
@@ -203,7 +203,7 @@ describe("Neue Funktionen in der echten App", { timeout: 60_000 }, () => {
     await visible(t, T.kompass.zumTreffpunkt(T.admin.spielfeldmitte));
   });
 
-  it("Übergabe durch Teams: Spielleitung gibt Traun frei, Traun bestätigt als Mister X den Fang selbst", async () => {
+  it("Übergabe durch Teams: Spielleitung gibt Traun frei, Traun bestätigt als Agent Nobody den Fang selbst", async () => {
     const t = phones.Traun!.page;
     await t.getByRole("button", { name: T.tabs.karte, exact: true }).click();
     expect(await t.getByRole("button", { name: T.gefangen.knopf }).count()).toBe(0); // noch nicht freigegeben
@@ -217,7 +217,7 @@ describe("Neue Funktionen in der echten App", { timeout: 60_000 }, () => {
       ([, x]) => x.name === "Urfahr Minis",
     )![0];
     await expect.poll(() => val(`games/${G}/state/mrx`)).toBe(minis);
-    // das neue Mister-X-Handy sieht seine Szene
+    // das neue Agent-Nobody-Handy sieht seine Szene
     await visible(phones.Urfahr!.page, T.uebergabe.ihrSeidMrx);
     await visible(t, T.uebergabe.erwischt);
     for (const p of [phones.Urfahr!.page, t]) await p.getByRole("button", { name: T.allgemein.ok, exact: true }).click();

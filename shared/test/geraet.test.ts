@@ -56,10 +56,10 @@ describe("erkenneSystem: userAgentData.platform", () => {
 
 describe("passenderDownload / andereDownloads", () => {
   const alle: Downloads = {
-    android: { datei: "mister-x.apk", groesse: 1 },
-    windows: { datei: "download/Mister-X-Setup.exe", groesse: 2 },
-    mac: { datei: "download/Mister-X.dmg", groesse: 3 },
-    linux: { datei: "download/mister-x.deb", groesse: 4 },
+    android: { datei: "agent-nobody.apk", groesse: 1 },
+    windows: { datei: "download/Agent-Nobody-Setup.exe", groesse: 2 },
+    mac: { datei: "download/Agent-Nobody.dmg", groesse: 3 },
+    linux: { datei: "download/agent-nobody.deb", groesse: 4 },
   };
   it("vorhanden → Treffer", () => {
     expect(passenderDownload("windows", alle)).toEqual({ system: "windows", datei: alle.windows });

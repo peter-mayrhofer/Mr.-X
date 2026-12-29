@@ -41,7 +41,7 @@ export interface Field {
   spots?: Spot[];
   /** Treffpunkt für den Sammelruf (fehlt = Mitte des Spielfelds) */
   meet?: MeetPoint;
-  /** Bonus-Posten mit QR-Code (E-75): Jäger scannen vor Ort und bekommen einen Hinweis auf Mister X */
+  /** Bonus-Posten mit QR-Code (E-75): Jäger scannen vor Ort und bekommen einen Hinweis auf Agent Nobody */
   posten?: Posten[];
 }
 
@@ -62,7 +62,7 @@ export interface Config {
   endMinH: number;
   endMaxH: number;
   spectators: boolean;
-  /** Schiris sehen die Standorte der Jäger-Teams live (fehlt = ja). Aus: nur Mister X, andere Schiris und sich selbst. */
+  /** Schiris sehen die Standorte der Jäger-Teams live (fehlt = ja). Aus: nur Agent Nobody, andere Schiris und sich selbst. */
   refereeHunters?: boolean;
   /** eigene Durchsage-Vorlagen der Spielleitung */
   announceTemplates?: string[];
@@ -79,7 +79,7 @@ export interface Team {
   color: string;
   /** wie viele Personen im Team (beim Beitritt angegeben, änderbar) */
   size?: number;
-  /** von der Spielleitung freigegeben: ist das Team Mister X, bestätigt es seinen Fang selbst (ohne Schiri) */
+  /** von der Spielleitung freigegeben: ist das Team Agent Nobody, bestätigt es seinen Fang selbst (ohne Schiri) */
   handover?: boolean;
   /** Computer-Team fürs Übungsspiel (E-78): läuft von selbst, gesteuert vom Browser der Spielleitung */
   uebung?: boolean;
@@ -124,7 +124,7 @@ export interface Position extends Point {
 
 /**
  * Externes Gerät (GPS-Tracker oder altes Handy mit „Traccar Client“, Meilenstein 11). `assign`: „fahne“ = steckt in
- * der Fahne und ist damit immer bei Mister X; Team-Id = Standort dieses Teams (hat Vorrang vor dem Handy); null = frei.
+ * der Fahne und ist damit immer bei Agent Nobody; Team-Id = Standort dieses Teams (hat Vorrang vor dem Handy); null = frei.
  */
 export interface Device {
   name: string;
@@ -162,7 +162,7 @@ export interface Handover {
   /** Teams, die dadurch Wartezeit bekamen */
   locked?: string[];
   reportId?: string;
-  /** Fang von Mister X selbst gemeldet, aber die Standorte passen nicht (zu weit auseinander oder keiner da): bitte prüfen */
+  /** Fang von Agent Nobody selbst gemeldet, aber die Standorte passen nicht (zu weit auseinander oder keiner da): bitte prüfen */
   pruefen?: { distM?: number };
 }
 
@@ -236,7 +236,7 @@ export interface AuditEntry {
   details: string;
 }
 
-/** Zeit und Anzahl als Mister X rechnet `results()` aus den Übergaben – gespeichert wird nur die Strecke */
+/** Zeit und Anzahl als Agent Nobody rechnet `results()` aus den Übergaben – gespeichert wird nur die Strecke */
 export interface TeamStats {
   distM: number;
 }

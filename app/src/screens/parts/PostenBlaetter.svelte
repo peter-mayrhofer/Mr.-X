@@ -21,7 +21,7 @@
   {#each posten as x (x.url)}
     <section class="blatt" aria-hidden="true">
       <p class="band">{D.band}</p>
-      <h1>Mister <span class="x">X</span></h1>
+      <h1>Agent <span class="x">Nobody</span></h1>
       <p class="name">{x.name}</p>
       <!-- eslint-disable-next-line svelte/no-at-html-tags -- SVG aus eigenem Link (uqr) -->
       <div class="qr">{@html renderSVG(x.url, { border: 1, whiteColor: "#fff", blackColor: "#000" })}</div>

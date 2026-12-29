@@ -1,6 +1,6 @@
 <!--
   Hauptansicht für Teams (Screens 6, 7, 8, 10, 11, 22): Vollbild-Karte, Statusleiste, Kartenknöpfe,
-  untere Navigation Karte · Chat · Regeln · Mehr. Mister-X-Modus = rote Farbwelt + Rahmen (Abschnitt 7.3).
+  untere Navigation Karte · Chat · Regeln · Mehr. Agent-Nobody-Modus = rote Farbwelt + Rahmen (Abschnitt 7.3).
 -->
 <script module lang="ts">
   import type { Alert, Config, Field, GameState, Lock, Position, Report, Team } from "@mrx/shared";
@@ -104,7 +104,7 @@
     onarrived?: () => Promise<void>;
     /** Teamgröße ändern */
     onsize?: (n: number) => Promise<void>;
-    /** Mister X bestätigt seinen Fang selbst (wenn die Spielleitung das Team freigegeben hat) */
+    /** Agent Nobody bestätigt seinen Fang selbst (wenn die Spielleitung das Team freigegeben hat) */
     oncaught?: (to: string) => Promise<void>;
   }
 
@@ -148,7 +148,7 @@
   const last = $derived(trail.at(-1));
   const firstReport = $derived(!st.lastReportAt || st.lastReportAt <= (st.startedAt ?? 0));
 
-  // Spielfeld-Warnung (Abschnitt 7.3): Mister X gelb unter 50 m, rot draußen; Jäger nur, wenn sie draußen bzw. im
+  // Spielfeld-Warnung (Abschnitt 7.3): Agent Nobody gelb unter 50 m, rot draußen; Jäger nur, wenn sie draußen bzw. im
   // Sperrgebiet stehen – das Sperrgebiet muss jeder sofort verlassen
   const zoneAll = $derived<ZoneStatus>(zoneOverride ?? (me && st.phase !== "beendet" ? zoneStatus(me, view.field, locked) : "drinnen"));
   const zone = $derived<ZoneStatus>(isMrx ? zoneAll : "drinnen");
@@ -165,7 +165,7 @@
   const gather = $derived(st.gather ?? null);
   const arrivedHere = $derived(!!gather?.arrived?.[view.myTeamId]);
   const openAlert = $derived((view.alerts ?? []).find((a) => !a.done) ?? null);
-  // Kompass: beim Sammelruf zum Treffpunkt, sonst (Jäger) zur letzten Meldung von Mister X
+  // Kompass: beim Sammelruf zum Treffpunkt, sonst (Jäger) zur letzten Meldung von Agent Nobody
   const edgeM = $derived(me && zone === "grenze" ? Math.round(distanceToBoundaryM(me, view.field, locked)) : 0);
 
   const pins = $derived<MapPin[]>([
@@ -614,7 +614,7 @@
     padding: var(--sp-8) var(--gutter);
     text-align: center;
   }
-  /* Mister-X-Modus: roter Rahmen um den ganzen Bildschirm */
+  /* Agent-Nobody-Modus: roter Rahmen um den ganzen Bildschirm */
   .mrx .mapzone::after {
     content: "";
     position: absolute;
